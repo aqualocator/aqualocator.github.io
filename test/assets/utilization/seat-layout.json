@@ -1,0 +1,2736 @@
+{
+ "version": "2026-12-03",
+ "notes": "Seat label centers are in image pixels of each plan image. cap = number of stations. type = office | cube | minicube | shared. Mini cubes: 169-173, 178, 179 (2nd Floor Main) and the mini-cube areas 303a, 304a, 403a (cap = number of mini cubes). 162 is a shared space counted as cube capacity; 46 is a 6-person office.",
+ "plans": [
+  {
+   "id": "main1",
+   "area": "1st Floor – Main",
+   "image": "assets/utilization/floor1-main.png",
+   "width": 1592,
+   "height": 982
+  },
+  {
+   "id": "main2",
+   "area": "2nd Floor – Main",
+   "image": "assets/utilization/floor2-main.png",
+   "width": 1600,
+   "height": 1036
+  },
+  {
+   "id": "add1",
+   "area": "1st Floor – Office Addition",
+   "image": "assets/utilization/floor1-addition.png",
+   "width": 1024,
+   "height": 335
+  },
+  {
+   "id": "add2",
+   "area": "2nd Floor – Office Addition",
+   "image": "assets/utilization/floor2-addition.png",
+   "width": 1024,
+   "height": 318
+  }
+ ],
+ "seats": [
+  {
+   "seat": "1",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 400,
+   "y": 52,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "2",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 498,
+   "y": 52,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "3",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 583,
+   "y": 52,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "4",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 648,
+   "y": 52,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "5",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 722,
+   "y": 52,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "6",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 797,
+   "y": 52,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "7",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1025,
+   "y": 50,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "8",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1114,
+   "y": 50,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "9",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1185,
+   "y": 52,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "10",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1250,
+   "y": 52,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "11",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1318,
+   "y": 52,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "12",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1386,
+   "y": 52,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "13",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1452,
+   "y": 52,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "14",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 556,
+   "y": 160,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "15",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 638,
+   "y": 158,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "17",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 715,
+   "y": 177,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "18",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 768,
+   "y": 150,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "19",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 820,
+   "y": 172,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "20",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 877,
+   "y": 152,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "21",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 935,
+   "y": 170,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "22",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 825,
+   "y": 240,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "23",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 877,
+   "y": 220,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "24",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 935,
+   "y": 240,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "25",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1075,
+   "y": 155,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "26",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1135,
+   "y": 132,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "27",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1193,
+   "y": 153,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "28",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1258,
+   "y": 128,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "29",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1323,
+   "y": 148,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "30",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1075,
+   "y": 205,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "31",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1133,
+   "y": 195,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "32",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1193,
+   "y": 205,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "33",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1260,
+   "y": 193,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "34",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1325,
+   "y": 200,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "35",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1053,
+   "y": 290,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "36",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1118,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "37",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1185,
+   "y": 295,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "38",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1255,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "39",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1315,
+   "y": 290,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "41",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1457,
+   "y": 160,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "42",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1520,
+   "y": 175,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "43",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1460,
+   "y": 290,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "44",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1515,
+   "y": 270,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "45",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 915,
+   "y": 367,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "46",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 912,
+   "y": 508,
+   "cap": 6,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "49",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 996,
+   "y": 500,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "50",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1052,
+   "y": 486,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "51",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1110,
+   "y": 505,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "52",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1165,
+   "y": 488,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "53",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1220,
+   "y": 506,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "54",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1000,
+   "y": 568,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "55",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1054,
+   "y": 548,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "56",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1112,
+   "y": 572,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "57",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1165,
+   "y": 550,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "58",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1224,
+   "y": 568,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "59",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 912,
+   "y": 655,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "60",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 912,
+   "y": 720,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "60a",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 927,
+   "y": 797,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "62",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1016,
+   "y": 708,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "63",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1073,
+   "y": 690,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "64",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1127,
+   "y": 708,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "65",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1184,
+   "y": 692,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "66",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1237,
+   "y": 714,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "67",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1290,
+   "y": 688,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "68",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1348,
+   "y": 708,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "69",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1015,
+   "y": 775,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "70",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1075,
+   "y": 752,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "71",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1128,
+   "y": 772,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "72",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1187,
+   "y": 752,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "73",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1240,
+   "y": 775,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "74",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1291,
+   "y": 750,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "75",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1350,
+   "y": 768,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "76",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1437,
+   "y": 647,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "77",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1437,
+   "y": 715,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "78",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1437,
+   "y": 770,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "79",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1011,
+   "y": 876,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "80",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1080,
+   "y": 872,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "81",
+   "plan": "main1",
+   "area": "1st Floor – Main",
+   "x": 1162,
+   "y": 870,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "82",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 462,
+   "y": 82,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "83",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 546,
+   "y": 82,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "84",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 616,
+   "y": 77,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "85",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 811,
+   "y": 75,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "86",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 876,
+   "y": 57,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "87",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 930,
+   "y": 80,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "88",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 986,
+   "y": 48,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "89",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1040,
+   "y": 80,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "90",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1092,
+   "y": 48,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "91",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1144,
+   "y": 80,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "92",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1199,
+   "y": 48,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "93",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1252,
+   "y": 82,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "94",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1306,
+   "y": 48,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "95",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1364,
+   "y": 70,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "96",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 477,
+   "y": 180,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "97",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 540,
+   "y": 165,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "98",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 599,
+   "y": 182,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "99",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 659,
+   "y": 165,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "100",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 479,
+   "y": 244,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "101",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 538,
+   "y": 220,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "102",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 598,
+   "y": 240,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "103",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 662,
+   "y": 218,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "104",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 781,
+   "y": 174,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "105",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 843,
+   "y": 158,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "106",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 898,
+   "y": 182,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "174",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 956,
+   "y": 157,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "107",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 777,
+   "y": 240,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "108",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 843,
+   "y": 218,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "109",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 898,
+   "y": 240,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "175",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 956,
+   "y": 213,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "110",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1041,
+   "y": 178,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "111",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1101,
+   "y": 158,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "112",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1162,
+   "y": 186,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "113",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1220,
+   "y": 160,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "114",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1283,
+   "y": 186,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "115",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1343,
+   "y": 160,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "116",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1041,
+   "y": 242,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "117",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1101,
+   "y": 218,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "118",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1162,
+   "y": 240,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "119",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1222,
+   "y": 218,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "120",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1283,
+   "y": 240,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "121",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1343,
+   "y": 218,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "128",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1459,
+   "y": 194,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "129",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1464,
+   "y": 255,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "130",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1463,
+   "y": 316,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "162",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 760,
+   "y": 311,
+   "cap": 2,
+   "countsTowardTotals": true,
+   "type": "shared"
+  },
+  {
+   "seat": "122",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 883,
+   "y": 318,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "123",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1007,
+   "y": 325,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "124",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1072,
+   "y": 308,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "125",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1138,
+   "y": 330,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "126",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1198,
+   "y": 310,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "127",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1266,
+   "y": 333,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "176",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1376,
+   "y": 314,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "131",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 877,
+   "y": 394,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "132",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1001,
+   "y": 390,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "133",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1064,
+   "y": 413,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "134",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1122,
+   "y": 383,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "135",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1183,
+   "y": 408,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "136",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1248,
+   "y": 381,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "137",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 878,
+   "y": 490,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "138",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 986,
+   "y": 474,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "139",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1046,
+   "y": 496,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "140",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1106,
+   "y": 474,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "141",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1168,
+   "y": 496,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "142",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1254,
+   "y": 477,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "143",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 876,
+   "y": 551,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "144",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 986,
+   "y": 537,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "145",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1050,
+   "y": 563,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "146",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1106,
+   "y": 537,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "147",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 878,
+   "y": 623,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "148",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 987,
+   "y": 630,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "149",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1046,
+   "y": 607,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "150",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1104,
+   "y": 633,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "151",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 878,
+   "y": 690,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "152",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 989,
+   "y": 693,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "153",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1048,
+   "y": 664,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "154",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1111,
+   "y": 693,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "155",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 872,
+   "y": 762,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "156",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 976,
+   "y": 783,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "158",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1037,
+   "y": 785,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "163",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1100,
+   "y": 784,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "165",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1163,
+   "y": 783,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "167",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1225,
+   "y": 780,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "157",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 975,
+   "y": 838,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "160",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1037,
+   "y": 840,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "164",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1101,
+   "y": 842,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "166",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1163,
+   "y": 840,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "168",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1226,
+   "y": 830,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "169",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1299,
+   "y": 806,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "minicube"
+  },
+  {
+   "seat": "170",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1299,
+   "y": 832,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "minicube"
+  },
+  {
+   "seat": "171",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1300,
+   "y": 862,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "minicube"
+  },
+  {
+   "seat": "161",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1384,
+   "y": 863,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "159",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 877,
+   "y": 848,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "172",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1140,
+   "y": 912,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "minicube"
+  },
+  {
+   "seat": "173",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1140,
+   "y": 938,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "minicube"
+  },
+  {
+   "seat": "178",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1195,
+   "y": 910,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "minicube"
+  },
+  {
+   "seat": "179",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1195,
+   "y": 938,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "minicube"
+  },
+  {
+   "seat": "177",
+   "plan": "main2",
+   "area": "2nd Floor – Main",
+   "x": 1275,
+   "y": 912,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "300",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 123,
+   "y": 87,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "301",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 180,
+   "y": 90,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "302",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 232,
+   "y": 91,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "303",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 287,
+   "y": 91,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "303a",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 365,
+   "y": 65,
+   "cap": 3,
+   "countsTowardTotals": true,
+   "type": "minicube"
+  },
+  {
+   "seat": "304a",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 635,
+   "y": 63,
+   "cap": 3,
+   "countsTowardTotals": true,
+   "type": "minicube"
+  },
+  {
+   "seat": "304",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 693,
+   "y": 86,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "305",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 748,
+   "y": 86,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "306",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 801,
+   "y": 90,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "307",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 849,
+   "y": 54,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "308",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 157,
+   "y": 145,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "309",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 209,
+   "y": 145,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "310",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 262,
+   "y": 145,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "311",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 312,
+   "y": 146,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "312",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 364,
+   "y": 145,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "313",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 418,
+   "y": 146,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "314",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 468,
+   "y": 146,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "315",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 554,
+   "y": 146,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "316",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 604,
+   "y": 146,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "317",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 656,
+   "y": 146,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "318",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 709,
+   "y": 146,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "319",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 760,
+   "y": 146,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "320",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 812,
+   "y": 146,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "321",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 155,
+   "y": 210,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "322",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 208,
+   "y": 211,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "323",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 261,
+   "y": 211,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "324",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 313,
+   "y": 211,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "325",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 366,
+   "y": 211,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "326",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 419,
+   "y": 211,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "327",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 468,
+   "y": 211,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "328",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 555,
+   "y": 211,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "329",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 603,
+   "y": 211,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "330",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 655,
+   "y": 211,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "331",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 708,
+   "y": 210,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "332",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 761,
+   "y": 211,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "333",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 812,
+   "y": 211,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "334",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 152,
+   "y": 274,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "335",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 207,
+   "y": 275,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "336",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 261,
+   "y": 275,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "337",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 314,
+   "y": 274,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "338",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 374,
+   "y": 274,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "339",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 427,
+   "y": 274,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "340",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 487,
+   "y": 274,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "341",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 539,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "342",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 597,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "343",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 651,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "344",
+   "plan": "add1",
+   "area": "1st Floor – Office Addition",
+   "x": 709,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "400",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 179,
+   "y": 87,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "401",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 236,
+   "y": 88,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "402",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 293,
+   "y": 87,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "403",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 344,
+   "y": 86,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "403a",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 469,
+   "y": 63,
+   "cap": 18,
+   "countsTowardTotals": true,
+   "type": "minicube"
+  },
+  {
+   "seat": "404",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 692,
+   "y": 86,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "405",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 745,
+   "y": 88,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "406",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 798,
+   "y": 94,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "407",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 846,
+   "y": 57,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "office"
+  },
+  {
+   "seat": "408",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 127,
+   "y": 149,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "409",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 178,
+   "y": 148,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "410",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 230,
+   "y": 148,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "411",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 283,
+   "y": 147,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "412",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 336,
+   "y": 149,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "413",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 388,
+   "y": 146,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "414",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 441,
+   "y": 148,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "415",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 522,
+   "y": 149,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "416",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 576,
+   "y": 147,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "417",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 628,
+   "y": 143,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "418",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 680,
+   "y": 138,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "419",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 733,
+   "y": 142,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "420",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 785,
+   "y": 144,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "421",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 836,
+   "y": 142,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "422",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 128,
+   "y": 208,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "423",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 179,
+   "y": 207,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "424",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 229,
+   "y": 207,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "425",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 282,
+   "y": 206,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "426",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 335,
+   "y": 208,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "427",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 388,
+   "y": 208,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "428",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 442,
+   "y": 207,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "429",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 523,
+   "y": 208,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "430",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 576,
+   "y": 208,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "431",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 628,
+   "y": 208,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "432",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 684,
+   "y": 207,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "433",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 733,
+   "y": 207,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "434",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 784,
+   "y": 207,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "435",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 836,
+   "y": 206,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "436",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 155,
+   "y": 272,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "437",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 202,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "438",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 262,
+   "y": 272,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "439",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 315,
+   "y": 274,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "440",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 377,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "441",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 428,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "442",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 488,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "443",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 539,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "444",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 599,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "445",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 652,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  },
+  {
+   "seat": "446",
+   "plan": "add2",
+   "area": "2nd Floor – Office Addition",
+   "x": 709,
+   "y": 273,
+   "cap": 1,
+   "countsTowardTotals": true,
+   "type": "cube"
+  }
+ ]
+}

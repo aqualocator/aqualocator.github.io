@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cubicle Utilization — AQUALocator</title>
+    <link rel="icon" href="favicon.ico">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+        @theme {
+            --font-sans: system-ui, sans-serif;
+            --font-display: Inter, sans-serif;
+        }
+    </style>
+
+    <style>
+        /* --- Design tokens (same as index.html) --- */
+        :root {
+            --brand: #29aae2;
+            --brand-dark: #1d8dbf;
+            --surface: #f1f5f9;
+            --card-border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--surface);
+            color: #1f2937;
+        }
+
+        .custom-color-blue {
+            color: #29aae2;
+        }
+
+        /* --- Section cards --- */
+        .ucard {
+            background: #fff;
+            border: 1px solid var(--card-border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+        }
+
+        .cp-field { display:block; font-size:0.875rem; color:#334155; }
+        .cp-field output { float:right; font-weight:600; color:#0f172a; }
+        .cp-field input[type=range] { width:100%; margin-top:0.25rem; accent-color:#1f5fa8; }
+        .cp-btn { font-size:0.8125rem; padding:0.375rem 0.75rem; border:1px solid #cbd5e1; border-radius:9999px; background:#f8fafc; color:#1e293b; }
+        .cp-btn:hover { background:#e2e8f0; }
+        .cp-key { display:inline-block; width:0.75rem; height:0.75rem; border-radius:2px; margin-right:0.25rem; vertical-align:-1px; }
+
+        .ucard h2 {
+            font-size: 1rem;
+            line-height: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        /* --- KPI cards --- */
+        .kpi {
+            background: #f8fafc;
+            border: 1px solid var(--card-border);
+            border-radius: 0.5rem;
+            padding: 0.875rem 1rem;
+        }
+
+        .kpi .num {
+            font-size: 1.875rem;
+            line-height: 2.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .kpi .cap {
+            font-size: 0.75rem;
+            line-height: 1rem;
+            color: #64748b;
+            margin-top: 0.125rem;
+        }
+
+        /* --- Tables --- */
+        .tablewrap {
+            overflow-x: auto;
+        }
+
+        table.ut {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.875rem;
+        }
+
+        table.ut th {
+            text-align: left;
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 2px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        table.ut td {
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+            white-space: nowrap;
+        }
+
+        table.ut tr:last-child td {
+            border-bottom: none;
+        }
+
+        table.ut .numcol {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        table.ut tfoot td {
+            font-weight: 700;
+            color: #0f172a;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        /* --- Stacked bars --- */
+        .bar-track {
+            display: flex;
+            height: 1.75rem;
+            border-radius: 0.375rem;
+            overflow: hidden;
+            background: #f1f5f9;
+        }
+
+        .bar-seg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .bar-seg span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #fff;
+            padding: 0 0.375rem;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        /* --- Legend swatches (hollow circles, like the plan rings) --- */
+        .lg-dot {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 3px solid;
+            background: transparent;
+        }
+
+        /* --- Floor plan cards + tooltip --- */
+        .plan-card {
+            position: relative;
+        }
+
+        .plan-svg circle {
+            cursor: pointer;
+        }
+
+        .seat-tip {
+            position: absolute;
+            z-index: 30;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.25);
+            padding: 0.625rem 0.75rem;
+            font-size: 0.75rem;
+            line-height: 1.25rem;
+            max-width: 15rem;
+            pointer-events: none;
+        }
+
+        .seat-tip .tip-name {
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 0.8125rem;
+        }
+
+        .seat-tip .tip-status {
+            color: #475569;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .seat-tip .tip-person {
+            color: #334155;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .seat-tip .tip-person .tip-dept {
+            color: #94a3b8;
+        }
+
+        /* --- Buttons --- */
+        .btn-csv {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            background: #fff;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-csv:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        /* --- Tooltip for nav (same as index.html) --- */
+        [data-tooltip] {
+            position: relative;
+            cursor: pointer;
+        }
+
+        [data-tooltip]::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) scale(0.8);
+            background-color: #333;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            font-weight: 500;
+            white-space: nowrap;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out, visibility 0.2s;
+            pointer-events: none;
+            margin-bottom: 6px;
+        }
+
+        [data-tooltip].tooltip-bottom::after {
+            bottom: auto;
+            top: 100%;
+            margin-bottom: 0;
+            margin-top: 6px;
+        }
+
+        @media (hover: hover) {
+            [data-tooltip]:hover::after,
+            [data-tooltip]:focus-visible::after {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(-50%) scale(1);
+            }
+        }
+
+        /* --- LOADER (same as index.html) --- */
+        main {
+            position: relative;
+        }
+
+        #loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 200px;
+            height: 100%;
+            background-color: rgba(241, 245, 249, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e0e0e0;
+            border-top: 4px solid var(--brand);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* --- Mobile menu (same as index.html) --- */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        #mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-100">
+
+    <!-- Sticky header (same pattern as index.html) -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 mb-6 sticky top-0 z-30">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 py-3 sm:py-4">
+            <div class="flex items-center space-x-3 sm:space-x-4 min-w-0">
+                <a href="index.html" data-tooltip="Go to the employee directory" class="flex-shrink-0"><img src="aqua-aerobics-logo.png"
+                        alt="Aqua-Aerobic Systems Logo" class="h-9 sm:h-11"></a>
+                <div class="min-w-0">
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold custom-color-blue leading-tight">Cubicle Utilization</h1>
+                    <p class="text-xs sm:text-sm text-gray-500 hidden sm:block">Loves Park HQ seat use from AQUALocator</p>
+                </div>
+            </div>
+
+            <!-- Desktop nav -->
+            <nav class="hidden sm:flex items-center gap-1 sm:gap-2 text-sm flex-shrink-0 -ml-2 sm:ml-0">
+                <a href="index.html"
+                    class="px-2.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition tooltip-bottom"
+                    data-tooltip="Back to the employee directory">Directory</a>
+                <a href="https://form.jotform.com/193454652984168" target="_blank"
+                    class="px-2.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition tooltip-bottom"
+                    data-tooltip="Submit a request to update your profile details">Update&nbsp;Profile</a>
+                <a href="help.html"
+                    class="px-2.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition tooltip-bottom"
+                    data-tooltip="View the AQUALocator help guide">Help</a>
+                <a href="http://www.aqua-aerobic.net/files/aasi_facility_floorplan.pdf" target="_blank"
+                    class="px-2.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition tooltip-bottom"
+                    data-tooltip="View the facility floorplan (PDF) with conference room locations">Conference&nbsp;Rooms</a>
+            </nav>
+
+            <!-- Mobile hamburger button -->
+            <button id="mobile-menu-btn" class="sm:hidden flex items-center justify-center p-2 rounded-md text-slate-600 hover:bg-slate-100 transition" aria-label="Toggle menu">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile menu dropdown -->
+        <nav id="mobile-menu" class="sm:hidden bg-white border-t border-slate-200">
+            <div class="container mx-auto px-4 py-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition">Directory</a>
+                <a href="https://form.jotform.com/193454652984168" target="_blank"
+                    class="block px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition">Update Profile</a>
+                <a href="help.html"
+                    class="block px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition">Help</a>
+                <a href="http://www.aqua-aerobic.net/files/aasi_facility_floorplan.pdf" target="_blank"
+                    class="block px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition">Conference Rooms</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 pb-10 max-w-6xl">
+        <main>
+            <div id="loading-overlay" class="hidden flex-col items-center gap-3">
+                <div class="loader"></div>
+                <p class="text-sm text-slate-600 font-medium">Loading utilization report…</p>
+            </div>
+
+            <div id="report" class="hidden space-y-6">
+
+                <!-- 1. Summary -->
+                <section id="summary" class="ucard">
+                    <h2>Summary</h2>
+                    <div id="summary-error" class="hidden text-center p-4">
+                        <p class="text-red-600 font-semibold text-lg">We are having trouble accessing the employee directory right now. Please try again later.</p>
+                        <p id="summary-error-detail" class="text-sm text-gray-500 mt-2"></p>
+                    </div>
+                    <div id="summary-body">
+                        <p id="summary-sentence" class="text-base sm:text-lg text-slate-800 leading-relaxed"></p>
+                        <p class="text-xs text-slate-500 mt-2">
+                            Live from AQUALocator. Updated <span id="updated-time">…</span>.
+                            A station is one desk: most seat numbers are one station, and the shared cubicle spaces 46, 162, 303a, 304a and 403a hold several.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 2. KPI cards -->
+                <section id="kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                    <div class="kpi"><div class="num" id="kpi-stations">–</div><div class="cap">Stations on plans</div></div>
+                    <div class="kpi"><div class="num" id="kpi-assigned">–</div><div class="cap">Assigned</div></div>
+                    <div class="kpi"><div class="num" id="kpi-open">–</div><div class="cap">Open</div></div>
+                    <div class="kpi"><div class="num" id="kpi-util">–</div><div class="cap">Utilization</div></div>
+                    <div class="kpi"><div class="num" id="kpi-double">–</div><div class="cap">Double-booked seats</div></div>
+                </section>
+
+                <!-- 3. By area -->
+                <section id="by-area" class="ucard">
+                    <h2>Assigned vs. open by floor area</h2>
+                    <div id="by-area-bars" class="space-y-2 mb-4"></div>
+                    <div class="tablewrap">
+                        <table class="ut">
+                            <thead>
+                                <tr><th>Floor area</th><th class="numcol">Stations</th><th class="numcol">Assigned</th><th class="numcol">Open</th><th class="numcol">Utilization</th><th class="numcol">People seated</th></tr>
+                            </thead>
+                            <tbody id="by-area-tbody"></tbody>
+                            <tfoot id="by-area-tfoot"></tfoot>
+                        </table>
+                    </div>
+                </section>
+
+
+                <!-- 3b. Capacity planner -->
+                <section id="capacity" class="ucard">
+                    <h2 style="margin-bottom:0.25rem">Capacity planner: when do we run out of seats?</h2>
+                    <p class="text-sm text-slate-600 mb-4">Start from today's live seat use and change the hiring rate and mix to see when offices, cubes and mini cubes fill up. Starts at the 2026 hiring rate.</p>
+
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button type="button" data-preset="2026" class="cp-btn">2026 pace</button>
+                        <button type="button" data-preset="busiest" class="cp-btn">Busiest 2026 month, every month</button>
+                        <button type="button" data-preset="nodepart" class="cp-btn">2026 hires, no departures</button>
+                        <button type="button" data-preset="max" class="cp-btn">Most hires that fit</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+                        <div class="space-y-3">
+                            <label class="cp-field">Hires per month <output data-for="cp-hires"></output>
+                                <input id="cp-hires" type="range" min="0" max="20" step="0.1"></label>
+                            <label class="cp-field">Departures per month <output data-for="cp-departures"></output>
+                                <input id="cp-departures" type="range" min="0" max="10" step="0.1"></label>
+                            <label class="cp-field">Hires who need a desk <output data-for="cp-desk"></output>
+                                <input id="cp-desk" type="range" min="0" max="100" step="1"></label>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="cp-field">Of those, offices <output data-for="cp-mix-office"></output>
+                                <input id="cp-mix-office" type="range" min="0" max="100" step="1"></label>
+                            <label class="cp-field">Cubes <output data-for="cp-mix-cube"></output>
+                                <input id="cp-mix-cube" type="range" min="0" max="100" step="1"></label>
+                            <label class="cp-field">Mini cubes <output data-for="cp-mix-mini"></output>
+                                <input id="cp-mix-mini" type="range" min="0" max="100" step="1"></label>
+                            <button type="button" id="cp-reset-mix" class="text-xs text-blue-700 underline">Reset desk share and mix to today's seating</button>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="cp-field">Mini cubes we could add <output data-for="cp-extra-mini"></output>
+                                <input id="cp-extra-mini" type="range" min="0" max="60" step="1"></label>
+                            <label class="flex items-start gap-2 text-sm text-slate-700">
+                                <input id="cp-overflow" type="checkbox" checked class="mt-1">
+                                <span>When offices are full, seat office hires in cubes; when cubes are full, use mini cubes</span></label>
+                            <label class="cp-field">Plan through
+                                <input id="cp-target" type="month" class="border border-slate-300 rounded px-2 py-1 text-sm"></label>
+                        </div>
+                    </div>
+
+                    <div id="cp-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4"></div>
+                    <p id="cp-maxline" class="text-sm sm:text-base text-slate-700 mb-3"></p>
+
+                    <div class="flex flex-wrap gap-4 text-xs text-slate-600 mb-1">
+                        <span><span class="cp-key" style="background:#1f3f8f"></span>Offices</span>
+                        <span><span class="cp-key" style="background:#2e9e4f"></span>Cubes</span>
+                        <span><span class="cp-key" style="background:#f08c00"></span>Mini cubes</span>
+                        <span>Open seats left each month; a circle marks the month a type fills up.</span>
+                    </div>
+                    <div id="cp-chart" class="mb-4"></div>
+
+                    <div class="tablewrap">
+                        <table class="ut">
+                            <thead><tr><th>Seat type</th><th class="numcol">Seats</th><th class="numcol">Assigned today</th><th class="numcol">Open today</th><th class="numcol">Share of new desks</th></tr></thead>
+                            <tbody id="cp-tbody"></tbody>
+                        </table>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">
+                        Hiring defaults come from 2026 (Jan&ndash;Nov): 61 hires, 23 departures, busiest month 12 hires. Departures free seats in the same mix as hires.
+                        "Hires who need a desk" starts at today's share of people with an assigned seat (the rest are shop, field service or remote).
+                        Seat types come from seat-layout.json: mini cubes are 169&ndash;173, 178, 179, 303a, 304a and 403a; the shared space 162 counts as cubes.
+                    </p>
+                </section>
+
+                <!-- 4. Floor plans -->
+                <section id="floorplans" class="ucard">
+                    <h2>Floor plans</h2>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span class="lg-dot" style="border-color:#1f3f8f"></span>Assigned</span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span class="lg-dot" style="border-color:#e0218a"></span>Open</span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span class="lg-dot" style="border-color:#f08c00"></span>Double-booked</span>
+                        <span class="text-xs text-slate-500 w-full sm:w-auto">Each seat number is circled by its status, so the number stays readable. Point at or tap a circle to see who is assigned. Larger circles are shared cubicle spaces with several stations.</span>
+                    </div>
+                    <div id="plans" class="space-y-6"></div>
+                </section>
+
+                <!-- 5. Open seats -->
+                <section id="open-seats" class="ucard">
+                    <h2>Open seats by area</h2>
+                    <div class="tablewrap">
+                        <table class="ut">
+                            <thead>
+                                <tr><th>Area</th><th class="numcol">Open stations</th><th>Seat numbers</th></tr>
+                            </thead>
+                            <tbody id="open-seats-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 6. Shared spaces + staff -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                    <section id="shared-seats" class="ucard">
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <h2 style="margin-bottom:0">Shared spaces &amp; double-booked seats</h2>
+                            <button id="csv-shared" class="btn-csv flex-shrink-0" data-tooltip="Download this list as a CSV file">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                                Download CSV
+                            </button>
+                        </div>
+                        <div class="tablewrap">
+                            <table class="ut">
+                                <thead>
+                                    <tr><th>Seat</th><th>Area</th><th>Type</th><th class="numcol">Stations</th><th class="numcol">People</th><th>Names</th></tr>
+                                </thead>
+                                <tbody id="shared-tbody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section id="staff" class="ucard">
+                        <h2>Where everyone else is</h2>
+                        <div class="tablewrap">
+                            <table class="ut">
+                                <thead>
+                                    <tr><th>Location type</th><th class="numcol">People</th></tr>
+                                </thead>
+                                <tbody id="staff-tbody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 7. Follow-up -->
+                <section id="follow-up" class="ucard">
+                    <div class="flex items-start justify-between gap-2 mb-4">
+                        <h2 style="margin-bottom:0">Needs a seat or a fix in AQUALocator</h2>
+                        <button id="csv-followup" class="btn-csv flex-shrink-0" data-tooltip="Download this list as a CSV file">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            Download CSV
+                        </button>
+                    </div>
+                    <div id="followup-empty" class="text-sm text-slate-500">None right now.</div>
+                    <div class="tablewrap hidden" id="followup-tablewrap">
+                        <table class="ut">
+                            <thead>
+                                <tr><th>Name</th><th>Department</th><th>Title</th><th>Issue</th><th>AQUALocator value</th></tr>
+                            </thead>
+                            <tbody id="followup-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 8. Conference rooms -->
+                <section id="conference" class="ucard">
+                    <h2>Conference rooms (reference)</h2>
+                    <img src="assets/utilization/conference-rooms.png" alt="Aqua-Aerobic Systems conference and meeting room directory" class="w-full h-auto rounded-md">
+                    <p class="text-xs text-slate-500 mt-2">Conference and meeting rooms are not counted as workstations.</p>
+                </section>
+
+                <!-- 9. How the numbers were built -->
+                <details class="ucard">
+                    <summary class="cursor-pointer select-none text-sm font-semibold text-slate-700 hover:text-slate-900">How these numbers were built</summary>
+                    <div class="text-sm text-slate-600 leading-relaxed space-y-2 mt-3">
+                        <p><strong class="text-slate-800">Stations.</strong> A station is one desk. Most seat numbers on the floor plans are one station. The shared cubicle spaces 46, 162, 303a, 304a and 403a hold several stations each — their station counts come from <code>assets/utilization/seat-layout.json</code>, so they can be changed without touching this page.</p>
+                        <p><strong class="text-slate-800">Assigned, open, utilization.</strong> For each seat, assigned is the number of stations with someone in them (capped at the seat's station count), and open is what's left. Utilization is assigned ÷ stations, across all four floor plans.</p>
+                        <p><strong class="text-slate-800">Double-booked.</strong> A seat is double-booked when more people are assigned to it than it has stations. The people count can be higher than the assigned-station count because of these seats.</p>
+                        <p><strong class="text-slate-800">Not numbered stations.</strong> Shop floor, field service, remote, CEO, CEO admin and lobby desk positions do not use a numbered station, so they show up under "Where everyone else is" and not in the floor-plan counts.</p>
+                    </div>
+                </details>
+
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        // --- Firebase SDK Imports (same version as index.html) ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { updateCapacityPlanner } from "./assets/utilization/capacity-planner.js";
+
+        // --- Manual Firebase Config (same as index.html) ---
+        const MANUAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyABeCFheLuS08mxfWjCSS2ugXFbLDgnpIE",
+            authDomain: "aqualocator-23714.firebaseapp.com",
+            projectId: "aqualocator-23714",
+            storageBucket: "aqualocator-23714.appspot.com",
+            messagingSenderId: "654848563347",
+            appId: "1:654848563347:web:4702a6f55ccbf7d5edd566",
+            measurementId: "G-5R7XGHVDNH"
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        const LAYOUT_URL = 'assets/utilization/seat-layout.json';
+
+        // --- Ring geometry and colors (from the spec) ---
+        const RING_SPECS = { main1: { r: 23, w: 6 }, main2: { r: 26, w: 6 }, add1: { r: 22, w: 4 }, add2: { r: 21, w: 4 } };
+        const RING_COLORS = { assigned: '#1f3f8f', open: '#e0218a', double: '#f08c00', dupe: '#9a9a9a' };
+        const BAR_ASSIGNED = '#1f5fa8';
+        const BAR_OPEN = '#2e9e4f';
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+
+        // --- State ---
+        let layout = null;          // parsed seat-layout.json
+        let layoutReady = false;
+        let layoutFailed = false;
+        let employees = [];
+        let firstSnapshot = false;
+        let authFailed = false;
+        let model = null;           // last computed model
+        let db, auth;
+
+        // --- DOM ---
+        const loadingOverlay = document.getElementById('loading-overlay');
+        const reportEl = document.getElementById('report');
+
+        // =====================================================
+        // Location parsing (Step 2)
+        // =====================================================
+        function getLocation(emp) {
+            const m = (emp.url || '').match(/src="([^"]+)"/);
+            if (!m) return '';
+            try {
+                const src = m[1].startsWith('http') ? m[1] : 'https://' + m[1];
+                return (new URL(src).searchParams.get('cubicle') || '').trim();
+            } catch { return ''; }
+        }
+
+        // seatIndex: Map of lowercase seat number -> seat entry that counts
+        function classify(raw, seatIndex) {
+            const v = (raw || '').trim();
+            if (v === '') return 'No location set';
+            if (seatIndex.has(v.toLowerCase())) return 'Assigned seat';
+            if (/^[0-9]/.test(v)) return 'Seat not on plans';
+            const key = v.toLowerCase();
+            if (key === 'shop') return 'Shop floor';
+            if (key === 'fieldservice') return 'Field service';
+            if (key === 'remote') return 'Remote';
+            if (key === 'newhire') return 'New hire (no seat yet)';
+            if (key === 'newlayout1') return 'New layout (pending)';
+            return 'Other (' + v + ')';
+        }
+
+        // =====================================================
+        // Compute the numbers (Step 4)
+        // =====================================================
+        function computeModel() {
+            const seatIndex = new Map();
+            if (layout) {
+                for (const s of layout.seats) {
+                    const k = s.seat.toLowerCase();
+                    if (s.countsTowardTotals) seatIndex.set(k, s);
+                }
+            }
+
+            // Assign each employee to a seat key or a location type
+            const peopleBySeat = new Map();
+            const others = []; // { emp, raw, type }
+            for (const emp of employees) {
+                const raw = getLocation(emp);
+                const k = raw.trim().toLowerCase();
+                if (seatIndex.has(k)) {
+                    if (!peopleBySeat.has(k)) peopleBySeat.set(k, []);
+                    peopleBySeat.get(k).push(emp);
+                } else {
+                    others.push({ emp, raw, type: classify(raw, seatIndex) });
+                }
+            }
+
+            // Per-seat stats
+            const seatStats = [];
+            if (layout) {
+                for (const s of layout.seats) {
+                    if (s.countsTowardTotals) {
+                        const people = peopleBySeat.get(s.seat.toLowerCase()) || [];
+                        const count = people.length;
+                        const used = Math.min(count, s.cap);
+                        const open = s.cap - used;
+                        const status = count === 0 ? 'open' : (count > s.cap ? 'double' : 'assigned');
+                        seatStats.push({ seat: s, count, used, open, status, people });
+                    } else {
+                        seatStats.push({ seat: s, count: 0, used: 0, open: 0, status: 'dupe', people: [] });
+                    }
+                }
+            }
+
+            // Per-area + totals (seats that count toward totals only)
+            const areaOrder = layout ? layout.plans.map(p => p.area) : [];
+            const byArea = new Map();
+            for (const area of areaOrder) byArea.set(area, { area, stations: 0, assigned: 0, open: 0, people: 0, openSeats: [], shared: [], double: [] });
+            let stations = 0, assigned = 0, open = 0, peopleSeated = 0, doubleSeats = 0;
+
+            for (const st of seatStats) {
+                const a = byArea.get(st.seat.area);
+                if (!a) continue;
+                a.stations += st.seat.cap;
+                a.assigned += st.used;
+                a.open += st.open;
+                a.people += st.count;
+                if (st.open > 0) a.openSeats.push(st);
+                if (st.seat.cap > 1) a.shared.push(st);
+                if (st.count > st.seat.cap) a.double.push(st);
+            }
+            for (const st of seatStats) {
+                stations += st.seat.cap;
+                assigned += st.used;
+                peopleSeated += st.count;
+                if (st.count > st.seat.cap) doubleSeats++;
+            }
+            open = stations - assigned;
+            const utilization = stations > 0 ? (assigned / stations) * 100 : 0;
+
+            // Shared spaces + double-booked list (Step 4 lists)
+            const sharedList = [];
+            for (const st of seatStats) {
+                if (st.seat.cap > 1) sharedList.push({ st, type: 'Shared space' });
+            }
+            for (const st of seatStats) {
+                if (st.count > st.seat.cap && st.seat.cap === 1) sharedList.push({ st, type: 'Double-booked' });
+            }
+            sharedList.sort((a, b) => a.st.seat.seat.localeCompare(b.st.seat.seat, undefined, { numeric: true, sensitivity: 'base' }));
+
+            // Where everyone else is (largest first)
+            const typeCounts = new Map();
+            for (const o of others) typeCounts.set(o.type, (typeCounts.get(o.type) || 0) + 1);
+            const staffList = [...typeCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+            // Needs a seat or a fix
+            const ISSUE_TYPES = new Set(['Seat not on plans', 'No location set', 'New hire (no seat yet)', 'New layout (pending)']);
+            const followUp = others
+                .filter(o => ISSUE_TYPES.has(o.type))
+                .sort((a, b) => (a.emp.name || '').localeCompare(b.emp.name || ''));
+            for (const f of followUp) f.name = (f.emp.name || '').trim();
+
+            return {
+                layout, seatStats, byArea, areaOrder,
+                totals: { stations, assigned, open, utilization, peopleSeated, doubleSeats },
+                sharedList, staffList, followUp, others, peopleBySeat,
+                layoutFailed,
+            };
+        }
+
+        // =====================================================
+        // Render helpers (all employee data via textContent)
+        // =====================================================
+        function el(tag, className, text) {
+            const n = document.createElement(tag);
+            if (className) n.className = className;
+            if (text !== undefined) n.textContent = text;
+            return n;
+        }
+
+        function renderSummary(m) {
+            const sentence = document.getElementById('summary-sentence');
+            sentence.textContent = '';
+            const b = (t) => { const s = document.createElement('strong'); s.textContent = t; s.className = 'font-bold text-slate-900'; return s; };
+            sentence.appendChild(document.createTextNode('Of the '));
+            sentence.appendChild(b(String(m.totals.stations)));
+            sentence.appendChild(document.createTextNode(' stations on the four floor plans, '));
+            sentence.appendChild(b(String(m.totals.assigned)));
+            sentence.appendChild(document.createTextNode(' have someone assigned and '));
+            sentence.appendChild(b(String(m.totals.open)));
+            sentence.appendChild(document.createTextNode(' are open, so '));
+            sentence.appendChild(b(m.totals.utilization.toFixed(1) + '%'));
+            sentence.appendChild(document.createTextNode(' of stations are in use.'));
+            document.getElementById('updated-time').textContent =
+                new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+        }
+
+        function renderKpis(m) {
+            document.getElementById('kpi-stations').textContent = m.totals.stations;
+            document.getElementById('kpi-assigned').textContent = m.totals.assigned;
+            document.getElementById('kpi-open').textContent = m.totals.open;
+            document.getElementById('kpi-util').textContent = m.totals.utilization.toFixed(1) + '%';
+            document.getElementById('kpi-double').textContent = m.totals.doubleSeats;
+        }
+
+        function renderByArea(m) {
+            const bars = document.getElementById('by-area-bars');
+            bars.textContent = '';
+            const tbody = document.getElementById('by-area-tbody');
+            tbody.textContent = '';
+            const tfoot = document.getElementById('by-area-tfoot');
+            tfoot.textContent = '';
+
+            for (const a of m.areaOrder) {
+                const info = m.byArea.get(a);
+                const pct = info.stations > 0 ? (info.assigned / info.stations) * 100 : 0;
+
+                // bar row
+                const row = el('div', 'flex items-center gap-2');
+                const label = el('div', 'w-24 sm:w-36 flex-shrink-0 text-xs sm:text-sm text-slate-600 truncate', a);
+                row.appendChild(label);
+                const track = el('div', 'bar-track flex-1');
+                const segA = el('div', 'bar-seg');
+                segA.style.width = pct + '%';
+                segA.style.background = BAR_ASSIGNED;
+                if (pct >= 9) segA.appendChild(el('span', '', String(info.assigned)));
+                track.appendChild(segA);
+                if (info.open > 0) {
+                    const segO = el('div', 'bar-seg');
+                    segO.style.flex = '1';
+                    segO.style.background = BAR_OPEN;
+                    const openPct = info.stations > 0 ? (info.open / info.stations) * 100 : 0;
+                    if (openPct >= 9) segO.appendChild(el('span', '', String(info.open)));
+                    track.appendChild(segO);
+                }
+                row.appendChild(track);
+                row.appendChild(el('div', 'w-12 text-right text-xs sm:text-sm font-semibold text-slate-700', pct.toFixed(1) + '%'));
+                bars.appendChild(row);
+
+                // table row
+                const tr = document.createElement('tr');
+                for (const v of [a, info.stations, info.assigned, info.open, pct.toFixed(1) + '%', info.people]) {
+                    tr.appendChild(el('td', v === a ? '' : 'numcol', String(v)));
+                }
+                tbody.appendChild(tr);
+            }
+
+            const t = m.totals;
+            const tr = document.createElement('tr');
+            for (const v of ['Total', t.stations, t.assigned, t.open, t.utilization.toFixed(1) + '%', t.peopleSeated]) {
+                tr.appendChild(el('td', v === 'Total' ? '' : 'numcol', String(v)));
+            }
+            tfoot.appendChild(tr);
+        }
+
+        function seatStatusLine(st) {
+            if (st.status === 'dupe') return 'Duplicate label on plan – not counted';
+            if (st.seat.cap > 1) {
+                if (st.count === 0) return 'Open';
+                if (st.count > st.seat.cap) return 'Double-booked';
+                return st.used + ' of ' + st.seat.cap + ' stations assigned';
+            }
+            if (st.count === 0) return 'Open';
+            if (st.count > st.seat.cap) return 'Double-booked';
+            return 'Assigned';
+        }
+
+        function showTip(card, tip, st, clientX, clientY) {
+            tip.textContent = '';
+            const name = el('div', 'tip-name');
+            name.appendChild(document.createTextNode('Seat ' + st.seat.seat));
+            if (st.seat.cap > 1) name.appendChild(document.createTextNode(' (shared space, ' + st.seat.cap + ' stations)'));
+            tip.appendChild(name);
+            tip.appendChild(el('div', 'tip-status', seatStatusLine(st)));
+            const people = st.status === 'dupe' ? [] : st.people;
+            for (const emp of people) {
+                const line = el('div', 'tip-person');
+                line.appendChild(document.createTextNode(emp.name || 'Employee'));
+                if (emp.dept) {
+                    const d = el('span', 'tip-dept', '  ·  ' + emp.dept);
+                    line.appendChild(d);
+                }
+                tip.appendChild(line);
+            }
+
+            tip.classList.remove('hidden');
+            const rect = card.getBoundingClientRect();
+            const tw = tip.offsetWidth, th = tip.offsetHeight;
+            let x = clientX - rect.left + 12;
+            let y = clientY - rect.top + 12;
+            if (x + tw > rect.width - 8) x = clientX - rect.left - tw - 12;   // flip left
+            if (y + th > rect.height - 8) y = clientY - rect.top - th - 12;  // flip up
+            x = Math.max(8, x);
+            y = Math.max(8, y);
+            tip.style.left = x + 'px';
+            tip.style.top = y + 'px';
+        }
+
+        function hideTips() {
+            for (const tip of document.querySelectorAll('.seat-tip')) tip.classList.add('hidden');
+        }
+
+        function renderPlans(m) {
+            const wrap = document.getElementById('plans');
+            wrap.textContent = '';
+            if (!m.layout) {
+                wrap.appendChild(el('p', 'text-sm text-slate-500', 'Floor plan layout could not be loaded.'));
+                return;
+            }
+            const plans = [...m.layout.plans];
+
+            for (const plan of plans) {
+                const spec = RING_SPECS[plan.id] || { r: 22, w: 4 };
+                const info = m.byArea.get(plan.area) || { assigned: 0, open: 0, stations: 0 };
+                const pct = info.stations > 0 ? ((info.assigned / info.stations) * 100).toFixed(1) : '0.0';
+
+                const card = el('div', 'plan-card ucard');
+                const head = el('div', 'flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3');
+                head.appendChild(el('h3', 'text-base font-semibold text-slate-800', plan.area));
+                head.appendChild(el('span', 'text-sm text-slate-500', info.assigned + ' assigned · ' + info.open + ' open · ' + pct + '%'));
+                card.appendChild(head);
+
+                const svg = document.createElementNS(SVG_NS, 'svg');
+                svg.setAttribute('viewBox', '0 0 ' + plan.width + ' ' + plan.height);
+                svg.setAttribute('width', '100%');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.setAttribute('class', 'plan-svg block');
+                svg.setAttribute('role', 'img');
+                svg.setAttribute('aria-label', 'Floor plan of ' + plan.area + ' with seat status rings');
+
+                const img = document.createElementNS(SVG_NS, 'image');
+                img.setAttribute('href', plan.image);
+                img.setAttribute('x', '0');
+                img.setAttribute('y', '0');
+                img.setAttribute('width', String(plan.width));
+                img.setAttribute('height', String(plan.height));
+                img.setAttribute('preserveAspectRatio', 'none');
+                svg.appendChild(img);
+
+                for (const st of m.seatStats) {
+                    if (st.seat.plan !== plan.id) continue;
+                    const c = document.createElementNS(SVG_NS, 'circle');
+                    let r = spec.r;
+                    let color = RING_COLORS.assigned;
+                    let w = spec.w;
+                    if (st.status === 'open') color = RING_COLORS.open;
+                    else if (st.status === 'double') color = RING_COLORS.double;
+                    else if (st.status === 'dupe') { color = RING_COLORS.dupe; c.setAttribute('stroke-dasharray', '6 4'); }
+                    if (st.seat.cap > 1 && st.status !== 'dupe') r = r * 1.4;
+                    c.setAttribute('cx', String(st.seat.x));
+                    c.setAttribute('cy', String(st.seat.y));
+                    c.setAttribute('r', String(r));
+                    c.setAttribute('fill', 'none');
+                    c.setAttribute('stroke', color);
+                    c.setAttribute('stroke-width', String(w));
+                    c.setAttribute('pointer-events', 'all');
+
+                    const tip = el('div', 'seat-tip hidden');
+                    tip.style.position = 'absolute';
+                    card.appendChild(tip);
+
+                    c.addEventListener('pointerenter', (e) => showTip(card, tip, st, e.clientX, e.clientY));
+                    c.addEventListener('pointermove', (e) => { if (!tip.classList.contains('hidden')) showTip(card, tip, st, e.clientX, e.clientY); });
+                    c.addEventListener('pointerleave', () => tip.classList.add('hidden'));
+                    c.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (tip.classList.contains('hidden')) showTip(card, tip, st, e.clientX, e.clientY);
+                        else tip.classList.add('hidden');
+                    });
+
+                    svg.appendChild(c);
+                }
+                card.appendChild(svg);
+                wrap.appendChild(card);
+            }
+
+            // Hide any tip when tapping/clicking outside the plans
+            document.removeEventListener('pointerdown', hideTips);
+            document.addEventListener('pointerdown', hideTips);
+        }
+
+        function renderOpenSeats(m) {
+            const tbody = document.getElementById('open-seats-tbody');
+            tbody.textContent = '';
+            for (const area of m.areaOrder) {
+                const info = m.byArea.get(area);
+                const tr = document.createElement('tr');
+                tr.appendChild(el('td', '', area));
+                tr.appendChild(el('td', 'numcol', String(info.open)));
+                const seats = info.openSeats
+                    .map(st => st.seat.cap > 1 ? st.seat.seat + ' (' + st.open + ' of ' + st.seat.cap + ')' : st.seat.seat)
+                    .join(',  ');
+                const td = el('td', '', seats || '—');
+                td.style.whiteSpace = 'normal';
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+            }
+        }
+
+        function renderShared(m) {
+            const tbody = document.getElementById('shared-tbody');
+            tbody.textContent = '';
+            for (const row of m.sharedList) {
+                const st = row.st;
+                const tr = document.createElement('tr');
+                tr.appendChild(el('td', 'font-semibold text-slate-800', st.seat.seat));
+                tr.appendChild(el('td', '', st.seat.area));
+                tr.appendChild(el('td', '', row.type));
+                tr.appendChild(el('td', 'numcol', String(st.seat.cap)));
+                tr.appendChild(el('td', 'numcol', String(st.count)));
+                tr.appendChild(el('td', '', st.people.map(p => p.name || 'Employee').join(',  ') || '—'));
+                tbody.appendChild(tr);
+            }
+        }
+
+        function renderStaff(m) {
+            const tbody = document.getElementById('staff-tbody');
+            tbody.textContent = '';
+            for (const [type, count] of m.staffList) {
+                const tr = document.createElement('tr');
+                tr.appendChild(el('td', '', type));
+                tr.appendChild(el('td', 'numcol', String(count)));
+                tbody.appendChild(tr);
+            }
+        }
+
+        function renderFollowUp(m) {
+            const empty = document.getElementById('followup-empty');
+            const wrap = document.getElementById('followup-tablewrap');
+            const tbody = document.getElementById('followup-tbody');
+            tbody.textContent = '';
+            empty.classList.toggle('hidden', m.followUp.length > 0);
+            wrap.classList.toggle('hidden', m.followUp.length === 0);
+            for (const f of m.followUp) {
+                const tr = document.createElement('tr');
+                tr.appendChild(el('td', 'font-semibold text-slate-800', f.emp.name || 'Employee'));
+                tr.appendChild(el('td', '', f.emp.dept || '—'));
+                tr.appendChild(el('td', '', f.emp.title || '—'));
+                tr.appendChild(el('td', '', f.type));
+                tr.appendChild(el('td', '', f.raw === '' ? '(blank)' : f.raw));
+                tbody.appendChild(tr);
+            }
+        }
+
+        function renderAll() {
+            if (!layoutReady) return;
+            model = computeModel();
+            renderSummary(model);
+            renderKpis(model);
+            renderByArea(model);
+            renderPlans(model);
+            renderOpenSeats(model);
+            renderShared(model);
+            renderStaff(model);
+            renderFollowUp(model);
+            try { updateCapacityPlanner(model); } catch (e) { console.error('Capacity planner', e); }
+            loadingOverlay.classList.add('hidden');
+            loadingOverlay.classList.remove('flex', 'flex-col');
+            reportEl.classList.remove('hidden');
+        }
+
+        // =====================================================
+        // CSV downloads (Step 8)
+        // =====================================================
+        function csvEscape(v) {
+            const s = String(v == null ? '' : v);
+            return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        }
+
+        function downloadCSV(filename, header, rows) {
+            const lines = [header.map(csvEscape).join(','), ...rows.map(r => r.map(csvEscape).join(','))];
+            const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function csvShared() {
+            if (!model) return;
+            downloadCSV('shared-and-double-booked-seats.csv',
+                ['seat', 'area', 'type', 'stations', 'people', 'names'],
+                model.sharedList.map(r => [
+                    r.st.seat.seat, r.st.seat.area, r.type, r.st.seat.cap, r.st.count,
+                    r.st.people.map(p => p.name || 'Employee').join('; ')
+                ]));
+        }
+
+        function csvFollowUp() {
+            if (!model) return;
+            downloadCSV('needs-a-seat-or-a-fix.csv',
+                ['name', 'department', 'title', 'issue', 'aqualocator value'],
+                model.followUp.map(f => [f.emp.name || 'Employee', f.emp.dept || '', f.emp.title || '', f.type, f.raw]));
+        }
+
+        // =====================================================
+        // Firebase init + listener (same flow as index.html, read-only)
+        // =====================================================
+        function showAuthError(message) {
+            authFailed = true;
+            const errBox = document.getElementById('summary-error');
+            document.getElementById('summary-error-detail').textContent = 'Technical details: Could not sign in to Firebase. ' + message;
+            errBox.classList.remove('hidden');
+            loadingOverlay.classList.add('hidden');
+            loadingOverlay.classList.remove('flex', 'flex-col');
+            reportEl.classList.remove('hidden');
+        }
+
+        function initializeFirebaseApp() {
+            try {
+                const app = initializeApp(MANUAL_FIREBASE_CONFIG);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                setLogLevel('error');
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        setupFirebaseListener();
+                    } else {
+                        try {
+                            if (initialAuthToken) {
+                                await signInWithCustomToken(auth, initialAuthToken);
+                            } else {
+                                await signInAnonymously(auth);
+                            }
+                        } catch (signInError) {
+                            showAuthError(signInError.message || String(signInError));
+                        }
+                    }
+                });
+            } catch (error) {
+                showAuthError(error.message || String(error));
+            }
+        }
+
+        function setupFirebaseListener() {
+            if (!auth.currentUser || !db) return;
+
+            const collectionPath = `artifacts/${appId}/public/data/employees`;
+            const q = collection(db, collectionPath);
+
+            onSnapshot(q, (snapshot) => {
+                const rawEmployees = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                employees = rawEmployees.filter(emp => emp.responsibilities !== 'XXX');
+                firstSnapshot = true;
+                if (layoutReady) renderAll();
+            }, (error) => {
+                showAuthError('Could not fetch employee data. ' + (error.message || String(error)));
+            });
+        }
+
+        // =====================================================
+        // Layout load (Step 3) + boot
+        // =====================================================
+        async function loadLayout() {
+            try {
+                const res = await fetch(LAYOUT_URL, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                layout = await res.json();
+                layoutReady = true;
+                if (firstSnapshot) renderAll();
+            } catch (e) {
+                layoutFailed = true;
+                layoutReady = true; // layout stage is done (failed) — proceed with what we can show
+                if (firstSnapshot) renderAll();
+            }
+        }
+
+        // --- Mobile menu (same as index.html) ---
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target) && mobileMenu.classList.contains('open')) {
+                mobileMenu.classList.toggle('open');
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('open')) mobileMenu.classList.toggle('open');
+        });
+
+        // --- CSV buttons ---
+        document.getElementById('csv-shared').addEventListener('click', csvShared);
+        document.getElementById('csv-followup').addEventListener('click', csvFollowUp);
+
+        // --- Boot ---
+        loadLayout();
+        initializeFirebaseApp();
+    </script>
+
+</body>
+
+</html>
