@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:claude.ai)",
+      "Bash(node /tmp/vp.mjs \"#1f5fa8,#2e9e4f\" --mode light)"
+    ]
+  }
+}
