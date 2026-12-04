@@ -2382,10 +2382,36 @@
             }
             blank();
 
-            push('Seat-type fit (role vs. current seat kind)');
-            push('name', 'title', 'currently in', 'policy says');
-            for (const r of (m.fitReview || [])) {
-                push(r.emp.name || 'Employee', r.emp.title || '', r.type, r.expected);
+            push('Capacity planner — how long until we are full?');
+            const h = hiring || HIRING_FALLBACK;
+            push('hiring data', h.source === 'fallback'
+                ? 'baked-in 2026 actuals (' + h.hires + ' hires / ' + h.departures + ' departures)'
+                : 'live · ' + h.year + ': ' + h.hires + ' hires / ' + h.departures + ' departures' + (h.asOf ? ', as of ' + h.asOf : ''));
+            if (live) {
+                const inp = readInputs();
+                const targetIdx = monthsAhead(inp.target);
+                const months = Math.min(120, Math.max(48, targetIdx + 12));
+                const sim = simulate(inp, months);
+                push('scenario', preset === 'custom' ? 'custom sliders' : preset);
+                push('hires per month', inp.hires);
+                push('departures per month', inp.depart);
+                push('net growth per month', sim.net);
+                push('new-hire mix', 'offices ' + Math.round(inp.mix.office * 100) + '% · cubicles ' + Math.round(inp.mix.cube * 100) + '% · mini cubicles ' + Math.round(inp.mix.mini * 100) + '%');
+                push('mini-cubicle spillover', inp.overflow ? 'on' : 'off');
+                push('plan through', inp.target);
+                push('seat type', 'capacity', 'assigned', 'open', 'full by');
+                for (const t of CP_TYPES) {
+                    push(t.label, live.cap[t.key], live.used[t.key], live.open[t.key],
+                        sim.fullAt[t.key] != null ? monthLabel(sim.fullAt[t.key]) : 'not filling within ' + months + ' months');
+                }
+                push('Out of space (all seats)', sim.total != null ? monthLabel(sim.total) : 'not filling within ' + months + ' months');
+                const mh = maxHiresPerMonth(inp);
+                if (mh != null) push('Max hires/mo that still fits through plan month', round1(mh), 'at ' + round1(inp.depart) + ' departures/mo');
+                blank();
+                push('Monthly hiring — ' + h.year);
+                push('month', 'hires', 'departures');
+                for (const bm of (h.byMonth || [])) push(bm.month, bm.hires, bm.departures);
+                push('TOTAL', h.hires, h.departures);
             }
 
             const blob = new Blob([L.join('\n')], { type: 'text/csv;charset=utf-8' });
