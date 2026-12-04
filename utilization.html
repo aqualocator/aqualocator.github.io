@@ -858,8 +858,6 @@
                         <p id="summary-sentence" class="text-base sm:text-lg text-slate-800 leading-relaxed"></p>
                         <p class="text-xs text-slate-500 mt-2">
                             Live from AQUALocator. Updated <span id="updated-time">…</span>.
-                            A station is one desk: most seat numbers are one station, and the shared cubicle spaces 46,
-                            162, 303a, 304a and 403a hold several.
                         </p>
                     </div>
                 </section>
@@ -874,19 +872,23 @@
                             the floor plans are one station. The shared cubicle spaces 46, 162, 303a, 304a and 403a hold
                             several stations each — their station counts come from
                             <code>assets/utilization/seat-layout.json</code>, so they can be changed without touching
-                            this page.</p>
+                            this page.
+                        </p>
                         <p><strong class="text-slate-800">Assigned, open, utilization.</strong> For each seat,
                             <em>assigned</em> counts a station as in-use when someone's home seat is on it (capped at
                             the seat's station count) — even if that person is remote, out, or the desk is physically
                             empty that day. A reserved seat is not a spare one, so it stays counted as assigned.
                             <em>Open</em> means no one's home seat is on it, so it's genuinely available. Utilization is
-                            assigned ÷ stations, across all four floor plans.</p>
+                            assigned ÷ stations, across all four floor plans.
+                        </p>
                         <p><strong class="text-slate-800">Double-booked.</strong> A seat is double-booked when more
                             people are assigned to it than it has stations. The people count can be higher than the
                             assigned-station count because of these seats.</p>
                         <p><strong class="text-slate-800">Seat types.</strong> Every numbered seat is classified as an
-                            <em>office</em> (single-occupant room), a <em>mini cubicle</em>, or a <em>cubicle</em> (open desk)
-                            in <code>assets/utilization/seat-layout.json</code> under <code>types</code>.</p>
+                            <em>office</em> (single-occupant room), a <em>mini cubicle</em>, or a <em>cubicle</em> (open
+                            desk)
+                            in <code>assets/utilization/seat-layout.json</code> under <code>types</code>.
+                        </p>
                         <p><strong class="text-slate-800">Not numbered stations.</strong> Shop floor, field service,
                             remote, CEO, CEO admin and lobby desk positions do not use a numbered station, so they show
                             up under "Where everyone else is" and not in the floor-plan counts.</p>
@@ -943,7 +945,8 @@
                 <section id="planner" class="ucard">
                     <div class="mb-4">
                         <h2 style="margin-bottom:0">Capacity planner — how long until we're full?</h2>
-                        <p class="text-sm text-slate-500 mt-1">Modeled by seat type, using mini cubicles as a buffer before
+                        <p class="text-sm text-slate-500 mt-1">Modeled by seat type, using mini cubicles as a buffer
+                            before
                             we hit capacity. Change the hiring numbers below to compare rates.</p>
                         <p class="text-sm mt-1">
                             <a class="font-medium text-blue-700 hover:underline" target="_blank" rel="noopener"
@@ -963,17 +966,20 @@
 
                         <!-- quick scenarios -->
                         <div class="flex flex-wrap items-center gap-2 mb-4">
-                            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Quick scenarios</span>
+                            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Quick
+                                scenarios</span>
                             <button type="button" class="cp-scenario" data-preset="2026"
                                 title="Average 2026 hires and departures per month">2026 rate</button>
                             <button type="button" class="cp-scenario" data-preset="worst"
-                                title="The busiest 2026 month (most hires) sustained — the worst case">Worst case</button>
+                                title="The busiest 2026 month (most hires) sustained — the worst case">Worst
+                                case</button>
                             <button type="button" class="cp-scenario" data-preset="steady"
                                 title="Hire only to replace departures — no net growth">Steady state</button>
                             <button type="button" class="cp-scenario" data-preset="freeze"
                                 title="No hiring, attrition only — seats open up">Hiring freeze</button>
                             <button type="button" class="cp-scenario" data-preset="max"
-                                title="Work backwards: the most hires that still fit by the target month">Max that fits</button>
+                                title="Work backwards: the most hires that still fit by the target month">Max that
+                                fits</button>
                         </div>
 
                         <!-- rate sliders -->
@@ -1009,7 +1015,8 @@
                             <div class="cp-mix-head">
                                 <span>New-hire mix — what share of new hires take each seat type</span>
                                 <button type="button" id="cp-reset-mix" class="cp-reset"
-                                    title="Reset the mix to the actual share of current hires by seat type">Reset to actual mix</button>
+                                    title="Reset the mix to the actual share of current hires by seat type">Reset to
+                                    actual mix</button>
                             </div>
                             <div class="cp-mix">
                                 <div>
@@ -1048,12 +1055,17 @@
                             </div>
                         </div>
 
-                        <div class="cp-note mb-4">The hiring rate loads <strong>live from the shared data source</strong>
-                            (falling back to the baked-in 2026 actuals if it isn't there) — you can still drag the sliders to
+                        <div class="cp-note mb-4">The hiring rate loads <strong>live from the shared data
+                                source</strong>
+                            (falling back to the baked-in 2026 actuals if it isn't there) — you can still drag the
+                            sliders to
                             model any other rate. The mix defaults to the <strong>actual share of current hires by seat
-                            type</strong>; adjust it to change the assumptions. <strong>Seat-type rule:</strong> Supervisor
-                            &amp; above → office (except Project/Product Managers, who take a cubicle unless supervising);
-                            HR / payroll → office (confidential); Project/Product Managers → cubicle; interns, contractors
+                                type</strong>; adjust it to change the assumptions. <strong>Seat-type rule:</strong>
+                            Supervisor
+                            &amp; above → office (except Project/Product Managers, who take a cubicle unless
+                            supervising);
+                            HR / payroll → office (confidential); Project/Product Managers → cubicle; interns,
+                            contractors
                             &amp; remote → mini cubicle; everyone else → cubicle.</div>
 
                         <!-- KPIs -->
@@ -1126,17 +1138,20 @@
                     <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4">
                         <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Seat type</span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><svg
-                                width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><rect x="1.5" y="1.5"
-                                    width="12" height="12" rx="2.5" fill="#475569" fill-opacity="0.14" stroke="#475569"
-                                    stroke-width="2" /></svg>Office</span>
+                                width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">
+                                <rect x="1.5" y="1.5" width="12" height="12" rx="2.5" fill="#475569" fill-opacity="0.14"
+                                    stroke="#475569" stroke-width="2" />
+                            </svg>Office</span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><svg
-                                width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><circle cx="7.5" cy="7.5"
-                                    r="5.5" fill="#475569" fill-opacity="0.14" stroke="#475569"
-                                    stroke-width="2" /></svg>Cubicle</span>
+                                width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">
+                                <circle cx="7.5" cy="7.5" r="5.5" fill="#475569" fill-opacity="0.14" stroke="#475569"
+                                    stroke-width="2" />
+                            </svg>Cubicle</span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><svg
-                                width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><polygon points="7.5,1.5 1.5,13 13.5,13"
-                                    fill="#475569" fill-opacity="0.14" stroke="#475569"
-                                    stroke-width="2" /></svg>Mini cubicle</span>
+                                width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">
+                                <polygon points="7.5,1.5 1.5,13 13.5,13" fill="#475569" fill-opacity="0.14"
+                                    stroke="#475569" stroke-width="2" />
+                            </svg>Mini cubicle</span>
                         <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 sm:ml-2">Status</span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span
                                 class="lg-dot" style="border-color:#1f3f8f"></span>Assigned</span>
@@ -1144,9 +1159,12 @@
                                 class="lg-dot" style="border-color:#e0218a"></span>Open</span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span
                                 class="lg-dot" style="border-color:#f08c00"></span>Double-booked</span>
-                        <span class="text-xs text-slate-500 w-full">Each seat's <strong>shape</strong> is its type and its
-                            <strong>ring color</strong> is its status, so the seat number stays readable. Point at or tap a
-                            marker to see who is assigned. Larger markers are shared cubicle spaces with several stations.</span>
+                        <span class="text-xs text-slate-500 w-full">Each seat's <strong>shape</strong> is its type and
+                            its
+                            <strong>ring color</strong> is its status, so the seat number stays readable. Point at or
+                            tap a
+                            marker to see who is assigned. Larger markers are shared cubicle spaces with several
+                            stations.</span>
                     </div>
                     <div id="plans" class="space-y-6"></div>
                 </section>
