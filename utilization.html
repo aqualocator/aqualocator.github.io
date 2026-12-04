@@ -379,6 +379,12 @@
             box-shadow: none;
         }
 
+        /* any planner slider (rate + mix) picks up the brand accent */
+        #planner input[type="range"] {
+            accent-color: var(--brand);
+            cursor: pointer;
+        }
+
         .cp-val {
             font-size: 1.1rem;
             font-weight: 700;
@@ -443,6 +449,180 @@
             border: 1px solid #fde68a;
             border-radius: 0.5rem;
             padding: 0.5rem 0.75rem;
+        }
+
+        /* data-source line (live hiring rate) */
+        .cp-src {
+            font-size: 0.72rem;
+            line-height: 1.45;
+            color: #065f46;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 0.5rem;
+            padding: 0.45rem 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .cp-src .live-dot {
+            display: inline-block;
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 999px;
+            background: #16a34a;
+            margin-right: 0.35rem;
+            vertical-align: middle;
+        }
+
+        .cp-src .live-dot.fallback {
+            background: #f59e0b;
+        }
+
+        /* mix controls */
+        .cp-mix {
+            display: grid;
+            gap: 0.75rem;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        @media (max-width: 560px) {
+            .cp-mix {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cp-mix-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 0.3rem;
+        }
+
+        .cp-reset {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--brand-dark);
+            background: #eef7fc;
+            border: 1px solid #d5ecf7;
+            border-radius: 999px;
+            padding: 0.15rem 0.55rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .cp-reset:hover {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #fff;
+        }
+
+        /* overflow toggle + plan-through month */
+        .cp-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .cp-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+            background: #f8fafc;
+            border: 1px solid var(--card-border);
+            border-radius: 0.5rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .cp-check input {
+            width: 1rem;
+            height: 1rem;
+            accent-color: var(--brand);
+            cursor: pointer;
+        }
+
+        .cp-target {
+            margin-left: auto;
+        }
+
+        .cp-target label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #475569;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .cp-target input {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.375rem;
+            padding: 0.45rem 0.6rem;
+            background: #fff;
+        }
+
+        .cp-target input:focus {
+            outline: none;
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(41, 170, 226, 0.18);
+        }
+
+        /* scenario active state */
+        .cp-scenario.active {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #fff;
+        }
+
+        /* the "answer" panel (runway + worked backwards) */
+        .cp-maxline {
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: #0f172a;
+            background: #eef7fc;
+            border: 1px solid #cbe6f5;
+            border-left: 4px solid var(--brand);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            margin: 0.75rem 0;
+        }
+
+        .cp-maxline strong {
+            color: #0b3d5c;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cp-maxline .over {
+            color: #b91c1c;
+        }
+
+        .cp-maxline .under {
+            color: #166534;
+        }
+
+        .cp-maxline .row {
+            margin-bottom: 0.35rem;
+        }
+
+        .cp-maxline .row:last-child {
+            margin-bottom: 0;
+        }
+
+        .cp-legend .sw {
+            width: 20px;
+            height: 3px;
+            border-radius: 2px;
+            display: inline-block;
         }
 
         .fit-badge {
@@ -684,6 +864,35 @@
                     </div>
                 </section>
 
+                <!-- How the numbers were built (placed up front so the numbers read with context) -->
+                <details class="ucard">
+                    <summary
+                        class="cursor-pointer select-none text-sm font-semibold text-slate-700 hover:text-slate-900">How
+                        these numbers were built</summary>
+                    <div class="text-sm text-slate-600 leading-relaxed space-y-2 mt-3">
+                        <p><strong class="text-slate-800">Stations.</strong> A station is one desk. Most seat numbers on
+                            the floor plans are one station. The shared cubicle spaces 46, 162, 303a, 304a and 403a hold
+                            several stations each — their station counts come from
+                            <code>assets/utilization/seat-layout.json</code>, so they can be changed without touching
+                            this page.</p>
+                        <p><strong class="text-slate-800">Assigned, open, utilization.</strong> For each seat,
+                            <em>assigned</em> counts a station as in-use when someone's home seat is on it (capped at
+                            the seat's station count) — even if that person is remote, out, or the desk is physically
+                            empty that day. A reserved seat is not a spare one, so it stays counted as assigned.
+                            <em>Open</em> means no one's home seat is on it, so it's genuinely available. Utilization is
+                            assigned ÷ stations, across all four floor plans.</p>
+                        <p><strong class="text-slate-800">Double-booked.</strong> A seat is double-booked when more
+                            people are assigned to it than it has stations. The people count can be higher than the
+                            assigned-station count because of these seats.</p>
+                        <p><strong class="text-slate-800">Seat types.</strong> Every numbered seat is classified as an
+                            <em>office</em> (single-occupant room), a <em>mini cubicle</em>, or a <em>cubicle</em> (open desk)
+                            in <code>assets/utilization/seat-layout.json</code> under <code>types</code>.</p>
+                        <p><strong class="text-slate-800">Not numbered stations.</strong> Shop floor, field service,
+                            remote, CEO, CEO admin and lobby desk positions do not use a numbered station, so they show
+                            up under "Where everyone else is" and not in the floor-plan counts.</p>
+                    </div>
+                </details>
+
                 <!-- 2. KPI cards -->
                 <section id="kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                     <div class="kpi">
@@ -740,110 +949,147 @@
 
                     <div id="planner-empty" class="text-sm text-slate-500">Waiting for data…</div>
                     <div id="planner-body" class="hidden">
+                        <!-- live hiring-rate source (read-only; falls back to baked-in 2026) -->
+                        <div class="cp-src" id="cp-src">
+                            <span class="live-dot" id="cp-src-dot"></span>
+                            <span id="cp-src-text">Loading hiring rate…</span>
+                        </div>
+
                         <!-- quick scenarios -->
                         <div class="flex flex-wrap items-center gap-2 mb-4">
                             <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Quick scenarios</span>
-                            <button type="button" class="cp-scenario" data-hires="6" data-depart="1"
-                                title="Aggressive hiring — the worst case">Worst case</button>
-                            <button type="button" class="cp-scenario" data-hires="4" data-depart="1"
-                                title="Sustained growth">Growth</button>
-                            <button type="button" class="cp-scenario" data-hires="2" data-depart="2"
-                                title="Replace-as-you-lose — no net growth">Steady state</button>
-                            <button type="button" class="cp-scenario" data-hires="0" data-depart="1"
-                                title="No hiring, attrition only">Hiring freeze</button>
+                            <button type="button" class="cp-scenario" data-preset="2026"
+                                title="Average 2026 hires and departures per month">2026 rate</button>
+                            <button type="button" class="cp-scenario" data-preset="worst"
+                                title="The busiest 2026 month (most hires) sustained — the worst case">Worst case</button>
+                            <button type="button" class="cp-scenario" data-preset="steady"
+                                title="Hire only to replace departures — no net growth">Steady state</button>
+                            <button type="button" class="cp-scenario" data-preset="freeze"
+                                title="No hiring, attrition only — seats open up">Hiring freeze</button>
+                            <button type="button" class="cp-scenario" data-preset="max"
+                                title="Work backwards: the most hires that still fit by the target month">Max that fits</button>
                         </div>
 
-                        <!-- inputs (sliders) -->
+                        <!-- rate sliders -->
                         <div class="planner-grid mb-4">
                             <div class="planner-field">
                                 <div class="flex items-baseline justify-between">
                                     <label for="cp-hires">New hires / month</label>
-                                    <span class="cp-val" id="cp-hires-val">2</span>
+                                    <span class="cp-val" id="cp-hires-val">–</span>
                                 </div>
-                                <input id="cp-hires" type="range" min="0" max="12" step="1" value="2"
+                                <input id="cp-hires" type="range" min="0" max="24" step="0.1" value="5.1"
                                     aria-describedby="cp-hires-range">
-                                <span class="unit" id="cp-hires-range">drag 0 – 12 people joining per month</span>
+                                <span class="unit" id="cp-hires-range">0 – 24 people joining per month</span>
                             </div>
                             <div class="planner-field">
                                 <div class="flex items-baseline justify-between">
                                     <label for="cp-depart">Departures / month</label>
-                                    <span class="cp-val" id="cp-depart-val">1</span>
+                                    <span class="cp-val" id="cp-depart-val">–</span>
                                 </div>
-                                <input id="cp-depart" type="range" min="0" max="8" step="1" value="1"
+                                <input id="cp-depart" type="range" min="0" max="16" step="0.1" value="2.1"
                                     aria-describedby="cp-depart-range">
-                                <span class="unit" id="cp-depart-range">drag 0 – 8 people leaving per month</span>
+                                <span class="unit" id="cp-depart-range">0 – 16 people leaving per month</span>
                             </div>
                             <div class="planner-field">
-                                <label>Net adds / month</label>
+                                <label>Net seats / month</label>
                                 <div class="kpi" style="padding:0.5rem 0.875rem"><span class="num" id="cp-net"
                                         style="font-size:1.5rem">–</span></div>
                                 <span class="unit">hires minus departures</span>
                             </div>
                         </div>
 
-                        <div class="cp-note mb-4">The hiring numbers above are an <strong>editable estimate</strong>.
-                            Aqua-Aerobics' real 2026 hiring rate &amp; office/cubicle/mini-cubicle mix live in the Epicor
-                            <em>AquaEmployeeStatus</em> report (intranet), not in this site — set them to your 2026
-                            actuals (worst case = most hires) to see your true runway. <strong>Seat-type rule:</strong>
-                            Supervisor &amp; above → office (except Project/Product Managers, who take a cubicle unless
-                            supervising); HR / payroll → office (confidential); Project/Product Managers → cubicle;
-                            interns, contractors &amp; remote → mini cubicle; everyone else → cubicle.</div>
+                        <!-- new-hire mix (who takes which seat type) -->
+                        <div class="mb-4">
+                            <div class="cp-mix-head">
+                                <span>New-hire mix — what share of new hires take each seat type</span>
+                                <button type="button" id="cp-reset-mix" class="cp-reset"
+                                    title="Reset the mix to the actual share of current hires by seat type">Reset to actual mix</button>
+                            </div>
+                            <div class="cp-mix">
+                                <div>
+                                    <div class="flex items-baseline justify-between text-xs text-slate-600">
+                                        <label for="cp-mix-office">Offices</label>
+                                        <span class="cp-val" id="cp-mix-office-val" style="font-size:0.85rem">–</span>
+                                    </div>
+                                    <input id="cp-mix-office" type="range" min="0" max="100" step="1" value="25">
+                                </div>
+                                <div>
+                                    <div class="flex items-baseline justify-between text-xs text-slate-600">
+                                        <label for="cp-mix-cube">Cubicles</label>
+                                        <span class="cp-val" id="cp-mix-cube-val" style="font-size:0.85rem">–</span>
+                                    </div>
+                                    <input id="cp-mix-cube" type="range" min="0" max="100" step="1" value="70">
+                                </div>
+                                <div>
+                                    <div class="flex items-baseline justify-between text-xs text-slate-600">
+                                        <label for="cp-mix-mini">Mini cubicles</label>
+                                        <span class="cp-val" id="cp-mix-mini-val" style="font-size:0.85rem">–</span>
+                                    </div>
+                                    <input id="cp-mix-mini" type="range" min="0" max="100" step="1" value="5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- spillover + planning horizon -->
+                        <div class="cp-row mb-4">
+                            <label class="cp-check">
+                                <input type="checkbox" id="cp-overflow" checked>
+                                <span>Use mini cubicles as overflow before we're full</span>
+                            </label>
+                            <div class="cp-target">
+                                <label for="cp-target">Plan through</label>
+                                <input type="month" id="cp-target">
+                            </div>
+                        </div>
+
+                        <div class="cp-note mb-4">The hiring rate loads <strong>live from the shared data source</strong>
+                            (falling back to the baked-in 2026 actuals if it isn't there) — you can still drag the sliders to
+                            model any other rate. The mix defaults to the <strong>actual share of current hires by seat
+                            type</strong>; adjust it to change the assumptions. <strong>Seat-type rule:</strong> Supervisor
+                            &amp; above → office (except Project/Product Managers, who take a cubicle unless supervising);
+                            HR / payroll → office (confidential); Project/Product Managers → cubicle; interns, contractors
+                            &amp; remote → mini cubicle; everyone else → cubicle.</div>
 
                         <!-- KPIs -->
-                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
                             <div class="cp-kpi">
                                 <div class="n" id="cp-open">–</div>
                                 <div class="c">Open stations today</div>
                             </div>
                             <div class="cp-kpi">
-                                <div class="n" id="cp-util-office">–</div>
-                                <div class="c">Offices — utilization</div>
-                                <div class="sub" id="cp-util-office-sub"></div>
+                                <div class="n" id="cp-full-office">–</div>
+                                <div class="c">Offices full by</div>
+                                <div class="sub" id="cp-full-office-sub"></div>
                             </div>
                             <div class="cp-kpi">
-                                <div class="n" id="cp-util-cube">–</div>
-                                <div class="c">Cubicles — utilization</div>
-                                <div class="sub" id="cp-util-cube-sub"></div>
+                                <div class="n" id="cp-full-cube">–</div>
+                                <div class="c">Cubicles full by</div>
+                                <div class="sub" id="cp-full-cube-sub"></div>
                             </div>
                             <div class="cp-kpi">
-                                <div class="n" id="cp-util-mini">–</div>
-                                <div class="c">Mini cubicles — utilization</div>
-                                <div class="sub" id="cp-util-mini-sub"></div>
-                            </div>
-                            <div class="cp-kpi">
-                                <div class="n" id="cp-regular">–</div>
-                                <div class="c">Months → offices + cubicles full</div>
-                                <div class="sub" id="cp-regular-sub"></div>
+                                <div class="n" id="cp-full-mini">–</div>
+                                <div class="c">Mini cubicles full by</div>
+                                <div class="sub" id="cp-full-mini-sub"></div>
                             </div>
                             <div class="cp-kpi">
                                 <div class="n" id="cp-all">–</div>
-                                <div class="c">Months → every desk full</div>
+                                <div class="c">Out of space by</div>
                                 <div class="sub" id="cp-all-sub"></div>
-                            </div>
-                            <div class="cp-kpi">
-                                <div class="n" id="cp-buffer">–</div>
-                                <div class="c">Mini cubicles buffer</div>
-                                <div class="sub" id="cp-buffer-sub"></div>
                             </div>
                         </div>
 
-                        <!-- chart -->
-                        <div class="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
-                            <span class="font-semibold text-slate-700">Projected seats in use</span>
-                            <span class="inline-flex items-center gap-1.5"><svg width="20" height="8"
-                                    aria-hidden="true">
-                                    <line x1="0" y1="4" x2="20" y2="4" stroke="#1f5fa8" stroke-width="2.5" />
-                                </svg> 2026 rate</span>
-                            <span class="inline-flex items-center gap-1.5"><svg width="20" height="8"
-                                    aria-hidden="true">
-                                    <line x1="0" y1="4" x2="20" y2="4" stroke="#94a3b8" stroke-width="2"
-                                        stroke-dasharray="5 3" />
-                                </svg> half rate</span>
-                            <span class="inline-flex items-center gap-1.5"><svg width="20" height="8"
-                                    aria-hidden="true">
-                                    <line x1="0" y1="4" x2="20" y2="4" stroke="#f08c00" stroke-width="2"
-                                        stroke-dasharray="2 3" />
-                                </svg> double rate</span>
+                        <!-- worked backwards: the max hiring rate that fits through the plan month -->
+                        <div class="cp-maxline" id="cp-maxline" role="note"></div>
+
+                        <!-- chart legend -->
+                        <div class="cp-legend mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+                            <span class="font-semibold text-slate-700">Open seats left</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="sw"
+                                    style="background:#257de0"></span>Offices</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="sw"
+                                    style="background:#f47230"></span>Cubicles</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="sw"
+                                    style="background:#00b894"></span>Mini cubicles</span>
                         </div>
                         <div id="cp-chart" class="w-full"></div>
                         <p class="text-xs text-slate-500 mt-2" id="cp-chart-caption"></p>
@@ -857,7 +1103,8 @@
                                         <th class="numcol">Capacity</th>
                                         <th class="numcol">Assigned</th>
                                         <th class="numcol">Open</th>
-                                        <th>Seats</th>
+                                        <th class="numcol">Mix</th>
+                                        <th>Full by</th>
                                     </tr>
                                 </thead>
                                 <tbody id="cp-pools-tbody"></tbody>
@@ -1004,39 +1251,6 @@
                     </p>
                 </section>
 
-                <!-- 9. How the numbers were built -->
-                <details class="ucard">
-                    <summary
-                        class="cursor-pointer select-none text-sm font-semibold text-slate-700 hover:text-slate-900">How
-                        these numbers were built</summary>
-                    <div class="text-sm text-slate-600 leading-relaxed space-y-2 mt-3">
-                        <p><strong class="text-slate-800">Stations.</strong> A station is one desk. Most seat numbers on
-                            the floor plans are one station. The shared cubicle spaces 46, 162, 303a, 304a and 403a hold
-                            several stations each — their station counts come from
-                            <code>assets/utilization/seat-layout.json</code>, so they can be changed without touching
-                            this page.</p>
-                        <p><strong class="text-slate-800">Assigned, open, utilization.</strong> For each seat,
-                            <em>assigned</em> counts a station as in-use when someone's home seat is on it (capped at
-                            the seat's station count) — even if that person is remote, out, or the desk is physically
-                            empty that day. A reserved seat is not a spare one, so it stays counted as assigned.
-                            <em>Open</em> means no one's home seat is on it, so it's genuinely available. Utilization is
-                            assigned ÷ stations, across all four floor plans.</p>
-                        <p><strong class="text-slate-800">Double-booked.</strong> A seat is double-booked when more
-                            people are assigned to it than it has stations. The people count can be higher than the
-                            assigned-station count because of these seats.</p>
-                        <p><strong class="text-slate-800">Seat types.</strong> Every numbered seat is classified as an
-                            <em>office</em> (single-occupant room), a <em>mini cubicle</em>, or a <em>cubicle</em> (open desk)
-                            in <code>assets/utilization/seat-layout.json</code> under <code>types</code>. The two bottom
-                            seats on the 2nd Floor – Main were mislabeled 174/175 on the drawing; they are really seats
-                            <strong>178</strong> and <strong>179</strong> and count as mini cubicles. The big 1st-floor
-                            suite <strong>46</strong> holds 6 mini cubicles, and 169–173, 303a, 304a and 403a are the other
-                            mini cubicle spaces. Seat 177 is an office.</p>
-                        <p><strong class="text-slate-800">Not numbered stations.</strong> Shop floor, field service,
-                            remote, CEO, CEO admin and lobby desk positions do not use a numbered station, so they show
-                            up under "Where everyone else is" and not in the floor-plan counts.</p>
-                    </div>
-                </details>
-
             </div>
         </main>
     </div>
@@ -1079,6 +1293,10 @@
         let authFailed = false;
         let model = null;           // last computed model
         let db, auth;
+        let hiring = null;          // normalized hiring data (live doc or HIRING_FALLBACK)
+        let live = null;            // {cap, used, open, mix} read off the current model
+        let cpInited = false;       // planner controls initialized once
+        let preset = '2026';        // active preset; 'custom' once a slider is dragged
 
         // --- DOM ---
         const loadingOverlay = document.getElementById('loading-overlay');
@@ -1581,16 +1799,299 @@
         }
         const TYPE_LABEL = { office: 'office', cube: 'cubicle', mini: 'mini cubicle' };
 
-        function fmtMonths(x) {
-            if (!isFinite(x)) return 'never';
-            if (x < 1) return '<1 mo';
-            return Math.round(x) + ' mo';
+        // ---- Capacity planner: seat-type palette + baked-in 2026 hiring data ----
+        const CP_TYPES = [
+            { key: 'office', label: 'Offices', color: '#257de0' },
+            { key: 'cube', label: 'Cubicles', color: '#f47230' },
+            { key: 'mini', label: 'Mini cubicles', color: '#00b894' },
+        ];
+        const round1 = (x) => Math.round(x * 10) / 10;
+        // Baked-in 2026 actuals (Jan–Dec, from the HiringRates report) — used if the
+        // live hiring data source is empty or absent.
+        const HIRING_FALLBACK = {
+            year: 2026, asOf: '2026-12', hires: 61, departures: 25, net: 36, months: 12,
+            avgHires: 61 / 12, avgDepart: 25 / 12, peakHires: 12, peakMonth: '2026-06',
+            byMonth: [
+                { month: '2026-01', hires: 7, departures: 6 },
+                { month: '2026-02', hires: 2, departures: 1 },
+                { month: '2026-03', hires: 6, departures: 2 },
+                { month: '2026-04', hires: 7, departures: 1 },
+                { month: '2026-05', hires: 7, departures: 2 },
+                { month: '2026-06', hires: 12, departures: 1 },
+                { month: '2026-07', hires: 4, departures: 5 },
+                { month: '2026-08', hires: 7, departures: 4 },
+                { month: '2026-09', hires: 1, departures: 0 },
+                { month: '2026-10', hires: 7, departures: 1 },
+                { month: '2026-11', hires: 1, departures: 2 },
+                { month: '2026-12', hires: 0, departures: 0 },
+            ],
+            source: 'fallback',
+        };
+
+        // Live seat usage + default new-hire mix, read off the current model
+        function liveFromModel(m) {
+            const cap = { office: m.pools.office.stations, cube: m.pools.cube.stations, mini: m.pools.mini.stations };
+            const used = { office: m.pools.office.assigned, cube: m.pools.cube.assigned, mini: m.pools.mini.assigned };
+            const open = { office: m.pools.office.open, cube: m.pools.cube.open, mini: m.pools.mini.open };
+            const totalUsed = used.office + used.cube + used.mini;
+            const mix = totalUsed > 0
+                ? { office: used.office / totalUsed, cube: used.cube / totalUsed, mini: used.mini / totalUsed }
+                : { office: 0, cube: 1, mini: 0 };
+            return { cap, used, open, mix };
         }
-        function fmtMonthsPrecise(x) {
-            if (!isFinite(x)) return 'never';
-            if (x < 1) return 'under a month';
-            const v = Math.round(x * 10) / 10;
-            return (Number.isInteger(v) ? v : v.toFixed(1)) + (v === 1 ? ' month' : ' months');
+
+        // Normalize a hiring doc (or fall back) to the shape the planner expects
+        function normalizeHiring(d) {
+            if (!d || (d.hires == null && !(d.byMonth && d.byMonth.length))) return HIRING_FALLBACK;
+            const bm = d.byMonth || [];
+            const months = d.months || bm.length || 12;
+            const hires = d.hires != null ? d.hires : bm.reduce((s, x) => s + (x.hires || 0), 0);
+            const departures = d.departures != null ? d.departures : bm.reduce((s, x) => s + (x.departures || 0), 0);
+            if (!isFinite(hires) || hires < 0 || !isFinite(departures) || departures < 0) return HIRING_FALLBACK;
+            let peakHires = d.peakHires != null ? d.peakHires : (bm.length ? Math.max(...bm.map((x) => x.hires || 0)) : round1(hires / months));
+            let peakMonth = d.peakMonth;
+            if (!peakMonth && bm.length) { let bi = 0; bm.forEach((x, i) => { if ((x.hires || 0) > (bm[bi].hires || 0)) bi = i; }); peakMonth = bm[bi].month; }
+            return {
+                year: d.year, asOf: d.asOf, hires, departures, net: hires - departures, months,
+                avgHires: hires / months, avgDepart: departures / months, peakHires, peakMonth, byMonth: bm,
+                source: d.source || 'live',
+            };
+        }
+
+        // Live hiring rate -> Firestore (READ-ONLY); fall back to 2026 actuals if absent
+        function setupHiringListener() {
+            if (!auth.currentUser || !db) return;
+            const path = `artifacts/${appId}/public/data/hiring`;
+            onSnapshot(collection(db, path), (snapshot) => {
+                let best = null, bestYr = -1;
+                for (const doc of snapshot.docs) {
+                    const d = { id: doc.id, ...doc.data() };
+                    const yr = d.year || parseInt(doc.id, 10) || 0;
+                    if (yr > bestYr) { bestYr = yr; best = d; }
+                }
+                hiring = normalizeHiring(best);
+                renderSrc();
+                if (cpInited) { if (preset !== 'custom') applyPreset(preset); else recalc(); }
+            }, () => { hiring = HIRING_FALLBACK; renderSrc(); });
+        }
+
+        function renderSrc() {
+            const h = hiring || HIRING_FALLBACK;
+            const dot = document.getElementById('cp-src-dot');
+            const txt = document.getElementById('cp-src-text');
+            if (!dot || !txt) return;
+            if (h.source === 'fallback') {
+                dot.classList.add('fallback');
+                txt.textContent = 'Hiring rate: baked-in 2026 actuals (' + h.hires + ' hires / ' + h.departures + ' departures). No live data yet — the sliders below are editable.';
+            } else {
+                dot.classList.remove('fallback');
+                const asOf = h.asOf ? ' · as of ' + h.asOf : '';
+                txt.textContent = 'Live hiring rate · ' + h.year + ': ' + h.hires + ' hires / ' + h.departures + ' departures (' + (h.net >= 0 ? '+' : '') + h.net + ' net), avg ' + h.avgHires.toFixed(1) + '/mo' + asOf;
+            }
+        }
+
+        // ---- Planner math ----
+        function monthsAhead(ym) {
+            const now = new Date();
+            const parts = (ym || '').split('-').map(Number);
+            const y = parts[0], mo = parts[1];
+            if (!y || !mo) return 0;
+            return (y - now.getFullYear()) * 12 + (mo - 1 - now.getMonth());
+        }
+        function monthLabel(i) {
+            const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + i);
+            return d.toLocaleString('en-US', { month: 'short', year: 'numeric' });
+        }
+        function readInputs() {
+            const g = (id) => parseFloat(document.getElementById(id).value) || 0;
+            const office = g('cp-mix-office'), cube = g('cp-mix-cube'), mini = g('cp-mix-mini');
+            const sum = office + cube + mini || 1;
+            return {
+                hires: g('cp-hires'), depart: g('cp-depart'),
+                mix: { office: office / sum, cube: cube / sum, mini: mini / sum },
+                overflow: document.getElementById('cp-overflow').checked,
+                target: document.getElementById('cp-target').value,
+            };
+        }
+        function fmtRate(id, v) {
+            const x = parseFloat(v);
+            if (id === 'cp-hires' || id === 'cp-depart') return (Number.isInteger(x) ? x : x.toFixed(1)) + '/mo · ' + Math.round(x * 12) + '/yr';
+            return Math.round(x) + '%';
+        }
+        function refreshLabels() {
+            for (const id of ['cp-hires', 'cp-depart', 'cp-mix-office', 'cp-mix-cube', 'cp-mix-mini']) {
+                const out = document.getElementById(id + '-val');
+                if (out) out.textContent = fmtRate(id, document.getElementById(id).value);
+            }
+            const net = (parseFloat(document.getElementById('cp-hires').value) || 0) - (parseFloat(document.getElementById('cp-depart').value) || 0);
+            const netEl = document.getElementById('cp-net');
+            netEl.textContent = (net >= 0 ? '+' : '') + (Number.isInteger(net) ? net : net.toFixed(1)) + ' /mo';
+            netEl.style.color = net > 0 ? '' : (net < 0 ? '#166534' : '');
+        }
+        function simulate(inp, months) {
+            const net = inp.hires - inp.depart;
+            const o = { office: live.open.office, cube: live.open.cube, mini: live.open.mini };
+            const series = { office: [o.office], cube: [o.cube], mini: [o.mini] };
+            const fullAt = { office: null, cube: null, mini: null };
+            for (let i = 1; i <= months; i++) {
+                o.office -= net * inp.mix.office;
+                o.cube -= net * inp.mix.cube;
+                o.mini -= net * inp.mix.mini;
+                if (inp.overflow) {
+                    if (o.office < 0) { o.cube += o.office; o.office = 0; }   // office hires spill into cubicles
+                    if (o.cube < 0) { o.mini += o.cube; o.cube = 0; }        // cubicle hires spill into mini
+                }
+                series.office.push(o.office); series.cube.push(o.cube); series.mini.push(o.mini);
+                if (fullAt.office == null && o.office <= 0 && live.open.office > 0) fullAt.office = i;
+                if (fullAt.cube == null && o.cube <= 0 && live.open.cube > 0) fullAt.cube = i;
+                if (fullAt.mini == null && o.mini <= 0 && live.open.mini > 0) fullAt.mini = i;
+            }
+            let total = null;
+            if (inp.overflow) {
+                for (let i = 1; i <= months; i++) { if (series.office[i] <= 0 && series.cube[i] <= 0 && series.mini[i] <= 0) { total = i; break; } }
+            } else {
+                const c = [fullAt.office, fullAt.cube, fullAt.mini].filter((v) => v != null);
+                if (c.length) total = Math.min(...c);
+            }
+            return { net, series, fullAt, total };
+        }
+        function maxHiresPerMonth(inp) {
+            const months = monthsAhead(inp.target);
+            if (months <= 0) return null;
+            const open = { office: live.open.office, cube: live.open.cube, mini: live.open.mini };
+            let seatsPerMonth;
+            if (inp.overflow) {
+                seatsPerMonth = (open.office + open.cube + open.mini) / months;
+            } else {
+                seatsPerMonth = Infinity;
+                for (const k of ['office', 'cube', 'mini']) { if (inp.mix[k] > 0) seatsPerMonth = Math.min(seatsPerMonth, open[k] / (inp.mix[k] * months)); }
+            }
+            if (!isFinite(seatsPerMonth)) return null;
+            return seatsPerMonth + inp.depart; // seats also free up from departures
+        }
+        function applyPreset(name) {
+            if (!live) return;
+            const h = hiring || HIRING_FALLBACK;
+            let hires, depart;
+            if (name === '2026') { hires = h.avgHires; depart = h.avgDepart; }
+            else if (name === 'worst') { hires = h.peakHires; depart = h.avgDepart; }
+            else if (name === 'steady') { hires = h.avgHires; depart = h.avgHires; }
+            else if (name === 'freeze') { hires = 0; depart = h.avgDepart; }
+            else if (name === 'max') { const ri = readInputs(); const r = maxHiresPerMonth(ri); hires = r != null ? Math.max(0, r) : h.avgHires; depart = ri.depart; }
+            else { return; }
+            preset = name;
+            document.getElementById('cp-hires').value = Math.min(24, Math.max(0, round1(hires)));
+            document.getElementById('cp-depart').value = Math.min(16, Math.max(0, round1(depart)));
+            updatePresetButtons();
+            recalc();
+        }
+        function setMixToActual() {
+            const set = (id, v) => { document.getElementById(id).value = Math.max(0, Math.min(100, Math.round(v))); };
+            set('cp-mix-office', live.mix.office * 100);
+            set('cp-mix-cube', live.mix.cube * 100);
+            set('cp-mix-mini', live.mix.mini * 100);
+        }
+        function updatePresetButtons() {
+            document.querySelectorAll('.cp-scenario').forEach((b) => b.classList.toggle('active', b.dataset.preset === preset));
+        }
+
+        // ---- Planner render ----
+        function recalc() {
+            if (!live) return;
+            refreshLabels();
+            const inp = readInputs();
+            const targetIdx = monthsAhead(inp.target);
+            const months = Math.min(120, Math.max(48, targetIdx + 12));
+            const sim = simulate(inp, months);
+            drawChart(sim, months, targetIdx);
+            renderPlannerKpis(sim, inp, targetIdx, months);
+            renderMaxLine(inp, targetIdx);
+            renderPoolsTable(inp, sim);
+            chartCaption(inp, sim, targetIdx, months);
+        }
+        function renderPlannerKpis(sim, inp, targetIdx, months) {
+            const openTotal = live.open.office + live.open.cube + live.open.mini;
+            document.getElementById('cp-open').textContent = String(Math.round(openTotal));
+            const idFor = { office: 'cp-full-office', cube: 'cp-full-cube', mini: 'cp-full-mini' };
+            for (const t of CP_TYPES) {
+                const id = idFor[t.key];
+                const n = document.getElementById(id), sub = document.getElementById(id + '-sub');
+                const fi = sim.fullAt[t.key];
+                if (fi != null) { n.textContent = monthLabel(fi); n.style.color = fi <= targetIdx ? '#b91c1c' : ''; sub.textContent = Math.round(live.open[t.key]) + ' of ' + live.cap[t.key] + ' open today'; }
+                else if (sim.net > 0) { n.textContent = monthLabel(months) + '+'; n.style.color = ''; sub.textContent = Math.round(live.open[t.key]) + ' open today, keeps filling'; }
+                else { n.textContent = 'Not filling'; n.style.color = ''; sub.textContent = live.open[t.key] > 0 ? Math.round(live.open[t.key]) + ' open, growing' : 'already full'; }
+            }
+            const all = document.getElementById('cp-all'), allSub = document.getElementById('cp-all-sub');
+            const ft = sim.total;
+            if (ft != null) { all.textContent = monthLabel(ft); all.style.color = ft <= targetIdx ? '#b91c1c' : ''; allSub.textContent = (sim.net >= 0 ? '+' : '') + round1(sim.net) + ' net seats/mo at this mix'; }
+            else if (sim.net > 0) { all.textContent = monthLabel(months) + '+'; all.style.color = ''; allSub.textContent = 'beyond the ' + months + '-month window'; }
+            else { all.textContent = 'Not filling'; all.style.color = ''; allSub.textContent = 'seats are opening up'; }
+        }
+        function renderMaxLine(inp, targetIdx) {
+            const box = document.getElementById('cp-maxline');
+            box.textContent = '';
+            const row = document.createElement('div');
+            row.className = 'row';
+            if (targetIdx <= 0) { row.textContent = 'Pick a "Plan through" month after this month to see the most new hires that would fit.'; box.appendChild(row); return; }
+            const maxH = maxHiresPerMonth(inp);
+            if (maxH == null) {
+                row.textContent = 'At the current mix a seat type has zero new-hire share, so there is no finite cap before ' + monthLabel(targetIdx) + '. Add some mix to that type to get a number.';
+            } else {
+                row.textContent = '';
+                row.appendChild(document.createTextNode('To seat every new hire through '));
+                row.appendChild(el('strong', '', monthLabel(targetIdx)));
+                row.appendChild(document.createTextNode(' at '));
+                row.appendChild(el('strong', '', inp.depart.toFixed(1) + ' departures/mo'));
+                row.appendChild(document.createTextNode(', hiring can run at most '));
+                row.appendChild(el('strong', '', maxH.toFixed(1) + '/mo (' + Math.round(maxH * 12) + '/yr)'));
+                const diff = inp.hires - maxH;
+                const over = diff > 0.05;
+                row.appendChild(document.createTextNode(' — the rate above is '));
+                row.appendChild(el('strong', over ? 'over' : 'under', Math.abs(diff).toFixed(1) + (over ? ' over that limit' : ' under it')));
+                row.appendChild(document.createTextNode(over ? ' — expect a crunch before ' + monthLabel(targetIdx) + '.' : ' — everyone gets a seat by ' + monthLabel(targetIdx) + '.'));
+            }
+            box.appendChild(row);
+        }
+        function renderPoolsTable(inp, sim) {
+            const tbody = document.getElementById('cp-pools-tbody');
+            const tfoot = document.getElementById('cp-pools-tfoot');
+            tbody.textContent = ''; tfoot.textContent = '';
+            const notes = { office: 'single-occupant rooms — Supervisor & above, HR, payroll', cube: 'open desks — everyone else, Project/Product Managers', mini: 'shared mini cubicle spaces — interns, contractors, remote' };
+            for (const t of CP_TYPES) {
+                const tr = document.createElement('tr');
+                const td0 = el('td', 'font-semibold text-slate-800', t.label);
+                td0.title = notes[t.key];
+                tr.appendChild(td0);
+                tr.appendChild(el('td', 'numcol', String(live.cap[t.key])));
+                tr.appendChild(el('td', 'numcol', String(live.used[t.key])));
+                tr.appendChild(el('td', 'numcol', String(Math.round(live.open[t.key]))));
+                tr.appendChild(el('td', 'numcol', Math.round(inp.mix[t.key] * 100) + '%'));
+                const fi = sim.fullAt[t.key];
+                tr.appendChild(el('td', fi != null ? '' : 'text-slate-500', fi != null ? monthLabel(fi) : (sim.net > 0 ? 'later' : 'not filling')));
+                tbody.appendChild(tr);
+            }
+            const cSum = live.cap.office + live.cap.cube + live.cap.mini;
+            const uSum = live.used.office + live.used.cube + live.used.mini;
+            const oSum = live.open.office + live.open.cube + live.open.mini;
+            const tr = document.createElement('tr');
+            tr.appendChild(el('td', 'font-bold text-slate-900', 'Total'));
+            tr.appendChild(el('td', 'numcol', String(cSum)));
+            tr.appendChild(el('td', 'numcol', String(uSum)));
+            tr.appendChild(el('td', 'numcol', String(Math.round(oSum))));
+            tr.appendChild(el('td', 'numcol', '100%'));
+            const ft = sim.total;
+            tr.appendChild(el('td', 'font-bold text-slate-900', ft != null ? monthLabel(ft) : (sim.net > 0 ? 'later' : 'not filling')));
+            tfoot.appendChild(tr);
+        }
+        function chartCaption(inp, sim, targetIdx, months) {
+            const cap = document.getElementById('cp-chart-caption');
+            if (sim.net <= 0) { cap.textContent = 'At ' + inp.hires.toFixed(1) + ' hires and ' + inp.depart.toFixed(1) + ' departures a month, headcount is ' + (sim.net < 0 ? 'shrinking' : 'flat') + ' — seats are opening up, not filling.'; return; }
+            const parts = [];
+            for (const t of CP_TYPES) { const fi = sim.fullAt[t.key]; if (fi != null) parts.push(t.label.toLowerCase() + ' run out ~' + monthLabel(fi)); }
+            const ft = sim.total;
+            let s = parts.length ? parts.join(', ') + (ft != null ? ' — and every seat is taken ~' + monthLabel(ft) : '') + '.' : 'No seat type runs out within ' + monthLabel(months) + ' at this rate.';
+            if (targetIdx > 0 && ft != null) s += ' That ' + (ft <= targetIdx ? 'is before' : 'is after') + ' your plan-through month (' + monthLabel(targetIdx) + ').';
+            cap.textContent = s;
         }
 
         function renderPlanner(m) {
@@ -1601,95 +2102,18 @@
             body.classList.remove('hidden');
             updatePlanner(m);
         }
-
         function updatePlanner(m) {
-            const hires = Math.max(0, parseInt(document.getElementById('cp-hires').value, 10) || 0);
-            const depart = Math.max(0, parseInt(document.getElementById('cp-depart').value, 10) || 0);
-            const H = hires - depart;
-            const hv = document.getElementById('cp-hires-val'); if (hv) hv.textContent = String(hires);
-            const dv = document.getElementById('cp-depart-val'); if (dv) dv.textContent = String(depart);
-            const netEl = document.getElementById('cp-net');
-            netEl.textContent = (H >= 0 ? '+' : '') + H + '/mo';
-            netEl.style.color = H > 0 ? '' : (H < 0 ? '#2e9e4f' : '');
-
-            const office = m.pools.office, cube = m.pools.cube, mini = m.pools.mini;
-            const regularCap = office.stations + cube.stations;
-            const totalCap = regularCap + mini.stations;
-            const regularFree = office.open + cube.open;
-            const totalFree = m.totals.open;
-            const base = m.totals.assigned;
-
-            const monthsReg = H > 0 ? regularFree / H : Infinity;
-            const monthsAll = H > 0 ? totalFree / H : Infinity;
-            const bufferMonths = H > 0 ? Math.max(0, monthsAll - monthsReg) : Infinity;
-
-            document.getElementById('cp-open').textContent = String(totalFree);
-            setUtilKpi('cp-util-office', office);
-            setUtilKpi('cp-util-cube', cube);
-            setUtilKpi('cp-util-mini', mini);
-            setMonthKpi('cp-regular', monthsReg, regularFree, 'open office/cubicle seats now', endLabel(monthsReg));
-            setMonthKpi('cp-all', monthsAll, totalFree, 'open seats now (incl. mini cubicles)', endLabel(monthsAll));
-            document.getElementById('cp-buffer').textContent = fmtMonths(bufferMonths);
-            document.getElementById('cp-buffer-sub').textContent = mini.open + ' of ' + mini.stations + ' mini cubicles open · ' + endLabel(monthsAll);
-
-            drawPlannerChart(m, { base, regularCap, totalCap, H, monthsReg, monthsAll, regularFree, totalFree });
-            renderPoolsTable(m);
-            document.getElementById('cp-chart-caption').textContent =
-                (H > 0
-                    ? 'At a net ' + H + '/month, offices + cubicles run out after ~' + fmtMonthsPrecise(monthsReg) +
-                    ', then the mini cubicles buy ~' + fmtMonthsPrecise(bufferMonths) + ' more (every desk full ~' + fmtMonthsPrecise(monthsAll) + ').'
-                    : 'At a net ' + (H) + '/month there is ' + (H < 0 ? 'shrinking headcount — seats are opening up, not filling.' : 'no net growth, so no capacity crunch at this rate.'));
-        }
-
-        function setMonthKpi(id, months, free, label, end) {
-            document.getElementById(id).textContent = fmtMonths(months);
-            const base = free + ' ' + label;
-            document.getElementById(id + '-sub').textContent = end ? base + ' · ' + end : base;
-        }
-
-        function setUtilKpi(id, p) {
-            document.getElementById(id).textContent = pct(p.assigned, p.stations);
-            document.getElementById(id + '-sub').textContent = p.assigned + ' of ' + p.stations + ' assigned';
-        }
-
-        function pct(n, d) {
-            return d > 0 ? Math.round((n / d) * 100) + '%' : '0%';
-        }
-
-        function endLabel(months) {
-            if (!isFinite(months)) return 'no crunch — seats are opening up';
-            const d = new Date();
-            d.setMonth(d.getMonth() + Math.round(months));
-            return 'by ' + d.toLocaleString('en-US', { month: 'short', year: 'numeric' });
-        }
-
-        function renderPoolsTable(m) {
-            const tbody = document.getElementById('cp-pools-tbody');
-            const tfoot = document.getElementById('cp-pools-tfoot');
-            tbody.textContent = ''; tfoot.textContent = '';
-            const rows = [
-                ['Offices', m.pools.office, 'single-occupant rooms — Supervisor & above, HR, payroll'],
-                ['Cubicles', m.pools.cube, 'open desks — everyone else, Project/Product Managers'],
-                ['Mini cubicles', m.pools.mini, 'shared mini cubicle spaces — interns, contractors, remote'],
-            ];
-            for (const [label, p, note] of rows) {
-                const tr = document.createElement('tr');
-                const td0 = el('td', 'font-semibold text-slate-800', label);
-                td0.title = note;
-                tr.appendChild(td0);
-                tr.appendChild(el('td', 'numcol', String(p.stations)));
-                tr.appendChild(el('td', 'numcol', String(p.assigned)));
-                tr.appendChild(el('td', 'numcol', String(p.open)));
-                tr.appendChild(el('td', 'numcol', String(p.seats.length)));
-                tbody.appendChild(tr);
+            live = liveFromModel(m);
+            if (!cpInited) {
+                setMixToActual();
+                document.getElementById('cp-overflow').checked = true;
+                const ny = new Date().getFullYear() + 1;
+                document.getElementById('cp-target').value = ny + '-12';
+                cpInited = true;
+                applyPreset('2026');
+                return;
             }
-            const tr = document.createElement('tr');
-            tr.appendChild(el('td', 'font-bold text-slate-900', 'Total'));
-            tr.appendChild(el('td', 'numcol', String(m.totals.stations)));
-            tr.appendChild(el('td', 'numcol', String(m.totals.assigned)));
-            tr.appendChild(el('td', 'numcol', String(m.totals.open)));
-            tr.appendChild(el('td', 'numcol', String(m.seatStats.length)));
-            tfoot.appendChild(tr);
+            recalc();
         }
 
         // ---- SVG chart helpers (plain SVG, no library) ----
@@ -1718,102 +2142,110 @@
             return ticks;
         }
 
-        function drawPlannerChart(m, d) {
+        function drawChart(sim, months, targetIdx) {
             const host = document.getElementById('cp-chart');
             host.textContent = '';
             host.style.position = 'relative';
 
-            const W = 720, Hh = 300;
-            const M = { l: 46, r: 14, t: 20, b: 34 };
+            const W = 720, Hh = 320;
+            const M = { l: 46, r: 16, t: 18, b: 34 };
             const pw = W - M.l - M.r, ph = Hh - M.t - M.b;
-            const base = d.base, regularCap = d.regularCap, totalCap = d.totalCap, H = d.H;
 
-            const horizon = H > 0 ? Math.min(Math.max((d.totalFree / H) * 1.25 + 2, 8), 60) : 24;
-            const yMax = (Math.max(totalCap, base + H * horizon) * 1.06) || 1;
+            const allVals = [...sim.series.office, ...sim.series.cube, ...sim.series.mini];
+            const yMax = Math.max(10, Math.ceil(Math.max(...allVals) / 10) * 10);
+            let yMin = Math.min(0, Math.floor(Math.min(...allVals) / 10) * 10);
+            // keep the shortfall band proportional so a small dip doesn't flatten the chart
+            yMin = Math.max(yMin, -Math.max(20, Math.round(yMax / 3 / 10) * 10));
 
-            const xOf = t => M.l + (t / horizon) * pw;
-            const yOf = v => M.t + ph - (v / yMax) * ph;
+            const xOf = (i) => M.l + (i / months) * pw;
+            const yOf = (v) => M.t + (1 - (v - yMin) / (yMax - yMin)) * ph;
 
             const svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + Hh, width: '100%' });
             svg.style.width = '100%';
             svg.style.height = 'auto';
             svg.setAttribute('role', 'img');
-            svg.setAttribute('aria-label', 'Projected seats in use over time against office, cubicle and mini cubicle capacity');
+            svg.setAttribute('aria-label', 'Open seats left by month for offices, cubicles and mini cubicles');
 
-            // gridlines + axes
-            for (const v of niceTicks(0, yMax, 5)) {
+            // gridlines + y labels
+            for (const v of niceTicks(yMin, yMax, 6)) {
                 const y = yOf(v);
-                svg.appendChild(svgEl('line', { x1: M.l, y1: y, x2: M.l + pw, y2: y, stroke: '#eef2f7', 'stroke-width': 1 }));
+                svg.appendChild(svgEl('line', { x1: M.l, y1: y, x2: M.l + pw, y2: y, stroke: v === 0 ? '#94a3b8' : '#eef2f7', 'stroke-width': v === 0 ? 1.5 : 1 }));
                 const lab = svgEl('text', { x: M.l - 8, y: y + 3, 'text-anchor': 'end', 'font-size': 11, fill: '#64748b' });
                 lab.textContent = v;
                 svg.appendChild(lab);
             }
-            for (const t of niceTicks(0, horizon, 6)) {
-                const x = xOf(t);
-                svg.appendChild(svgEl('line', { x1: x, y1: M.t, x2: x, y2: M.t + ph, stroke: '#f6f8fb', 'stroke-width': 1 }));
-                const lab = svgEl('text', { x: x, y: M.t + ph + 16, 'text-anchor': 'middle', 'font-size': 11, fill: '#64748b' });
-                lab.textContent = Math.round(t) + ' mo';
-                svg.appendChild(lab);
+
+            // below-zero shading (short of that seat type)
+            if (yMin < 0) {
+                svg.appendChild(svgEl('rect', { x: M.l, y: yOf(0), width: pw, height: Math.max(0, yOf(yMin) - yOf(0)), fill: '#fee2e2', opacity: 0.5 }));
+                svgText(svg, M.l + 6, yOf(0) + 14, 'Below zero = short of that seat type', '#b91c1c', 'start', 600);
             }
 
-            // mini-cube buffer band (between regular capacity and total capacity)
-            if (totalCap > regularCap) {
-                const yTop = yOf(totalCap), yBot = yOf(regularCap);
-                svg.appendChild(svgEl('rect', { x: M.l, y: yTop, width: pw, height: Math.max(0, yBot - yTop), fill: '#2e9e4f', opacity: 0.13 }));
-            }
-            // capacity reference lines
-            svg.appendChild(svgEl('line', { x1: M.l, y1: yOf(regularCap), x2: M.l + pw, y2: yOf(regularCap), stroke: '#2e9e4f', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }));
-            svg.appendChild(svgEl('line', { x1: M.l, y1: yOf(totalCap), x2: M.l + pw, y2: yOf(totalCap), stroke: '#1d6b39', 'stroke-width': 1.5 }));
-            svgText(svg, M.l + 6, yOf(totalCap) - 6, 'all desks: ' + totalCap, '#1d6b39', 'start', 600);
-            svgText(svg, M.l + 6, yOf(regularCap) - 6, 'offices + cubicles: ' + regularCap, '#2e9e4f', 'start', 600);
-
-            // projected seats-in-use line
-            const endVal = base + H * horizon;
-            svg.appendChild(svgEl('line', { x1: xOf(0), y1: yOf(base), x2: xOf(horizon), y2: yOf(Math.min(endVal, yMax)), stroke: '#1f5fa8', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
-            // start dot (now)
-            svg.appendChild(svgEl('circle', { cx: xOf(0), cy: yOf(base), r: 4.5, fill: '#1f5fa8', stroke: '#fff', 'stroke-width': 1.5 }));
-
-            // crossover markers + direct labels
-            if (H > 0) {
-                if (d.monthsReg <= horizon) {
-                    svg.appendChild(svgEl('circle', { cx: xOf(d.monthsReg), cy: yOf(regularCap), r: 5, fill: '#fff', stroke: '#1f5fa8', 'stroke-width': 2.5 }));
-                    svgText(svg, xOf(d.monthsReg), yOf(regularCap) - 10, 'full ~' + Math.round(d.monthsReg) + ' mo', '#0f172a', 'middle', 700);
-                }
-                if (d.monthsAll > 0 && d.monthsAll <= horizon) {
-                    svg.appendChild(svgEl('circle', { cx: xOf(d.monthsAll), cy: yOf(totalCap), r: 5, fill: '#fff', stroke: '#1f5fa8', 'stroke-width': 2.5 }));
-                    svgText(svg, xOf(d.monthsAll), yOf(totalCap) + 16, 'full ~' + Math.round(d.monthsAll) + ' mo', '#0f172a', 'middle', 700);
+            // x labels: Now + each January
+            for (let i = 0; i <= months; i++) {
+                const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + i);
+                if (i === 0 || (d.getMonth() === 0 && i >= 2)) {
+                    svg.appendChild(svgEl('line', { x1: xOf(i), y1: M.t + ph, x2: xOf(i), y2: M.t + ph + 4, stroke: '#94a3b8' }));
+                    const lab = svgEl('text', { x: xOf(i), y: M.t + ph + 16, 'text-anchor': 'middle', 'font-size': 11, fill: '#64748b' });
+                    lab.textContent = i === 0 ? 'Now' : String(d.getFullYear());
+                    svg.appendChild(lab);
                 }
             }
 
-            // hover: crosshair + tooltip
+            // target marker (plan-through month)
+            if (targetIdx > 0 && targetIdx <= months) {
+                svg.appendChild(svgEl('line', { x1: xOf(targetIdx), x2: xOf(targetIdx), y1: M.t, y2: M.t + ph, stroke: '#64748b', 'stroke-dasharray': '4 4' }));
+                svgText(svg, xOf(targetIdx) + 4, M.t + 10, 'plan through ' + monthLabel(targetIdx), '#475569', 'start', 600);
+            }
+
+            // lines + crossing dots
+            for (const t of CP_TYPES) {
+                const pts = sim.series[t.key].map((v, i) => xOf(i).toFixed(1) + ',' + yOf(v).toFixed(1)).join(' ');
+                svg.appendChild(svgEl('polyline', { points: pts, fill: 'none', stroke: t.color, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+                const fi = sim.fullAt[t.key];
+                if (fi != null) {
+                    svg.appendChild(svgEl('circle', { cx: xOf(fi), cy: yOf(sim.series[t.key][fi]), r: 4.5, fill: '#fff', stroke: t.color, 'stroke-width': 2.5 }));
+                }
+            }
+
+            // hover: crosshair + per-series tooltip
             const cross = svgEl('line', { x1: 0, y1: M.t, x2: 0, y2: M.t + ph, stroke: '#94a3b8', 'stroke-width': 1, 'stroke-dasharray': '4 3', visibility: 'hidden' });
             svg.appendChild(cross);
+            const dots = CP_TYPES.map((t) => svgEl('circle', { r: 4, fill: t.color, stroke: '#fff', 'stroke-width': 1.5, visibility: 'hidden' }));
+            dots.forEach((dt) => svg.appendChild(dt));
             const capture = svgEl('rect', { x: M.l, y: M.t, width: pw, height: ph, fill: 'transparent', 'pointer-events': 'all' });
             svg.appendChild(capture);
 
             const tip = document.createElement('div');
-            tip.style.cssText = 'position:absolute;display:none;pointer-events:none;background:#0f172a;color:#f8fafc;padding:6px 9px;border-radius:8px;font-size:12px;line-height:1.35;box-shadow:0 6px 20px rgba(15,23,42,.28);max-width:220px;white-space:normal;z-index:20';
+            tip.style.cssText = 'position:absolute;display:none;pointer-events:none;background:#0f172a;color:#f8fafc;padding:6px 9px;border-radius:8px;font-size:12px;line-height:1.35;box-shadow:0 6px 20px rgba(15,23,42,.28);max-width:240px;z-index:20';
             host.appendChild(tip);
 
             function onMove(evt) {
                 const rect = svg.getBoundingClientRect();
                 const vx = (evt.clientX - rect.left) * (W / rect.width);
-                const t = Math.max(0, Math.min(horizon, ((vx - M.l) / pw) * horizon));
-                const cx = xOf(t);
+                const fi = Math.max(0, Math.min(months, Math.round(((vx - M.l) / pw) * months)));
+                const cx = xOf(fi);
                 cross.setAttribute('x1', cx); cross.setAttribute('x2', cx);
                 cross.setAttribute('visibility', 'visible');
-                const val = base + H * t;
-                let status = 'under capacity';
-                if (val > totalCap) status = 'over full capacity — need more space';
-                else if (val > regularCap) status = 'using the mini cubicles';
-                const l1 = document.createElement('div');
-                l1.style.cssText = 'font-weight:600';
-                l1.textContent = (t < 0.5 ? 'now' : Math.round(t) + ' mo from now') + ' · ' + Math.round(val) + ' seats in use';
-                const l2 = document.createElement('div');
-                l2.style.color = '#cbd5e1';
-                l2.textContent = status;
+                const head = document.createElement('div');
+                head.style.cssText = 'font-weight:600;margin-bottom:3px';
+                head.textContent = fi === 0 ? 'Now' : monthLabel(fi);
                 tip.textContent = '';
-                tip.appendChild(l1); tip.appendChild(l2);
+                tip.appendChild(head);
+                for (let k = 0; k < CP_TYPES.length; k++) {
+                    const t = CP_TYPES[k];
+                    const v = sim.series[t.key][fi];
+                    dots[k].setAttribute('cx', cx);
+                    dots[k].setAttribute('cy', yOf(v));
+                    dots[k].setAttribute('visibility', 'visible');
+                    const row = document.createElement('div');
+                    row.style.cssText = 'display:flex;align-items:center;gap:6px';
+                    const sw = document.createElement('span');
+                    sw.style.cssText = 'width:8px;height:8px;border-radius:2px;display:inline-block;background:' + t.color;
+                    row.appendChild(sw);
+                    row.appendChild(document.createTextNode(t.label + ': ' + Math.round(v) + (v < -0.5 ? ' (short ' + Math.round(-v) + ')' : v > 0.5 ? ' open' : ' full')));
+                    tip.appendChild(row);
+                }
                 tip.style.display = 'block';
                 const hostRect = host.getBoundingClientRect();
                 let lx = evt.clientX - hostRect.left + 12;
@@ -1825,7 +2257,7 @@
             }
             capture.addEventListener('pointermove', onMove);
             capture.addEventListener('pointerenter', onMove);
-            capture.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); tip.style.display = 'none'; });
+            capture.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); dots.forEach((dt) => dt.setAttribute('visibility', 'hidden')); tip.style.display = 'none'; });
 
             host.appendChild(svg);
         }
@@ -2019,6 +2451,9 @@
             }, (error) => {
                 showAuthError('Could not fetch employee data. ' + (error.message || String(error)));
             });
+
+            // Hiring rate is a separate READ-ONLY collection (written by an internal job)
+            setupHiringListener();
         }
 
         // =====================================================
@@ -2058,19 +2493,22 @@
         document.getElementById('btn-pdf').addEventListener('click', () => window.print());
 
         // --- Planner inputs (live re-project on change) ---
-        const cpHires = document.getElementById('cp-hires');
-        const cpDepart = document.getElementById('cp-depart');
-        const onPlannerInput = () => { if (model) updatePlanner(model); };
-        cpHires.addEventListener('input', onPlannerInput);
-        cpDepart.addEventListener('input', onPlannerInput);
+        const onPlannerInput = () => { if (model && cpInited) { preset = 'custom'; updatePresetButtons(); recalc(); } };
+        for (const id of ['cp-hires', 'cp-depart', 'cp-mix-office', 'cp-mix-cube', 'cp-mix-mini']) {
+            const n = document.getElementById(id);
+            n.addEventListener('input', onPlannerInput);
+        }
+        document.getElementById('cp-overflow').addEventListener('change', onPlannerInput);
+        document.getElementById('cp-target').addEventListener('change', onPlannerInput);
 
-        // --- Scenario presets (set both sliders, then re-project) ---
+        // --- Reset mix to the actual new-hire mix ---
+        document.getElementById('cp-reset-mix').addEventListener('click', () => {
+            if (model && cpInited) { setMixToActual(); preset = 'custom'; updatePresetButtons(); recalc(); }
+        });
+
+        // --- Scenario presets ---
         document.querySelectorAll('.cp-scenario').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                cpHires.value = btn.dataset.hires;
-                cpDepart.value = btn.dataset.depart;
-                if (model) updatePlanner(model);
-            });
+            btn.addEventListener('click', () => { if (model) applyPreset(btn.dataset.preset); });
         });
 
         // --- Boot ---

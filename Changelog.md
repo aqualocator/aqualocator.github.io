@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.12] - 2026-12-04
+
+### Added
+- **Capacity planner — full simulation** (`utilization.html`) — Interactive "how fast do we run out of space?" planner that simulates, month by month, when **offices**, **cubicles**, and **mini cubicles** fill and when the building runs out of seats entirely, with optional spillover into mini cubicles as the last resort:
+  - **Five scenario presets** — 2026 actuals, worst case (peak hiring month), steady (hires ≈ departures), hire freeze, and "max that fits" — plus free sliders for monthly hires, monthly departures, and the office / cubicle / mini cubicle **seat mix** (defaults to the actual mix, with a "reset to actual" button) and a plan-through month.
+  - **Worked-backwards answer** — the maximum hiring rate (per month and per year) that still has a seat for every new hire through the chosen plan month, shown as over/under vs. the rate set.
+  - **Runway KPIs** — open seats today, each seat type's "full by" month, and "out of space by" (red when within the plan horizon).
+  - **Open-seats-left chart** — three series (offices, cubicles, mini cubicles) in a colorblind-safe blue/orange/aqua palette, with below-zero shortfall shading, a plan-month marker, crossing dots, and a hover crosshair + per-series tooltip.
+  - **Pools table** — capacity / assigned / open / mix / full-by per seat type with a total row.
+- **Live hiring-rate feed** (`utilization.html`) — the planner reads the newest yearly hiring doc (hires, departures, monthly breakdown, peak month) from the Firestore collection `artifacts/{app}/public/data/hiring` (read-only; written by an internal generator job), with a live/fallback source indicator. Falls back to baked-in 2026 actuals (61 hires / 25 departures, Jan–Dec monthly) when the collection is empty or unavailable.
+
+### Changed
+- **Planner section rebuilt** (`utilization.html`) — the earlier static duration-KPI layout (months-to-full, mini-cubicle buffer) is now the interactive simulation above; the previous KPIs fold into the new runway cards.
+- Cleaned up now-unused helper functions from the page.
+
 ## [3.11] - 2026-12-04
 
 ### Added
