@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.11] - 2026-12-04
+
+### Added
+- **Capacity planner utilization KPIs** (`utilization.html`) — Three new KPI cards showing the current utilization percentage of **offices**, **cubicles**, and **mini cubicles** (each with an "N of M assigned" sub-line), computed from the per-seat type pools.
+- **End-date on duration KPIs** (`utilization.html`) — The "Months → offices + cubicles full", "Months → every desk full", and "Mini cubicles buffer" KPIs now include a projected **month/year** the crunch hits (e.g. "by Mar 2027"); degrades to "no crunch — seats are opening up" when net growth is ≤ 0.
+- **Floor-plan seat-type legend** (`utilization.html`) — The floor-plan maps now encode seat **type by shape** (square = office, circle = cubicle, triangle = mini cubicle) with the existing **ring color** encoding status (assigned / open / double-booked), so the seat number stays readable. A legend explains both encodings, and the seat tooltip names the seat type.
+
+### Changed
+- **Terminology** (`utilization.html`) — Renamed "cubes" to "cubicles" and "mini-cube" to "mini cubicle(s)" throughout the user-facing text (KPI captions, planner notes, chart/tooltip labels, and CSV export).
+- **Font theme block** (`index.html`) — Removed the inline `<style type="text/tailwindcss">` `@theme` block (the `--font-sans` / `--font-display` token overrides).
+
 ## [3.10] - 2026-12-02
 
 ### Added
