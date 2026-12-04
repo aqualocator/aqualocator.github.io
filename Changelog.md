@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.13] - 2026-12-04
+
+### Added
+- **AquaEmployeeStatus report link** (`utilization.html`) — Under the Capacity Planner header: "Hiring rates & employee status" links to the SSRS report (`aquaerprep/ReportServer … /ITReports/AquaEmployeeStatus`) the planner's hiring numbers come from; opens in a new tab.
+
+### Changed
+- **CSV report export** (`utilization.html`) — The full "CSV report" download now ends with a **Capacity planner — how long until we are full?** section (scenario, hiring rate, seat mix, spillover, plan month, per-type full-by runway, out-of-space date, max hires/mo that fits, and the monthly hiring breakdown) instead of the old "Seat-type fit (role vs. current seat kind)" section. It reuses the planner's live inputs, so it matches what is on screen.
+
 ## [3.12] - 2026-12-04
 
 ### Added
