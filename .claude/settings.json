@@ -5,7 +5,8 @@
       "Bash(node /tmp/vp.mjs \"#1f5fa8,#2e9e4f\" --mode light)",
       "Bash(node \"C:\\\\Users\\\\CKonkol\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\bundled-skills\\\\2.1.334\\\\1a70e49b21709dc3b5be8b0d85b772d6\\\\dataviz\\\\scripts\\\\validate_palette.js\" \"#1f3f8f,#2e9e4f,#f08c00\" --mode light)",
       "Read(//c/Users/CKonkol/AppData/Local/Temp/claude/bundled-skills/2.1.334/1a70e49b21709dc3b5be8b0d85b772d6/dataviz/references/**)",
-      "Bash(node data/seed-hiring.mjs)"
+      "Bash(node data/seed-hiring.mjs)",
+      "Bash(echo \"exit: $?\")"
     ]
   }
 }

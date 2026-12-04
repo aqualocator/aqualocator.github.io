@@ -471,10 +471,41 @@
             background: #16a34a;
             margin-right: 0.35rem;
             vertical-align: middle;
+            animation: cp-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes cp-pulse {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.35;
+                transform: scale(0.75);
+            }
         }
 
         .cp-src .live-dot.fallback {
             background: #f59e0b;
+            animation: none;
+        }
+
+        .cp-src .cp-src-link {
+            margin-top: 0.35rem;
+            font-size: 0.72rem;
+            color: #475569;
+        }
+
+        .cp-src .cp-src-link a {
+            color: var(--brand-dark);
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .cp-src .cp-src-link a:hover {
+            color: var(--brand);
         }
 
         /* mix controls */
@@ -948,12 +979,6 @@
                         <p class="text-sm text-slate-500 mt-1">Modeled by seat type, using mini cubicles as a buffer
                             before
                             we hit capacity. Change the hiring numbers below to compare rates.</p>
-                        <p class="text-sm mt-1">
-                            <a class="font-medium text-blue-700 hover:underline" target="_blank" rel="noopener"
-                                href="http://aquaerprep/ReportServer/Pages/ReportViewer.aspx?%2fITReports%2fAquaEmployeeStatus&amp;rs:Command=Render&amp;rs:ClearSession=true">Hiring
-                                rates &amp; employee status</a> — the AquaEmployeeStatus report these numbers come from
-                            (opens in a new tab).
-                        </p>
                     </div>
 
                     <div id="planner-empty" class="text-sm text-slate-500">Waiting for data…</div>
@@ -962,6 +987,11 @@
                         <div class="cp-src" id="cp-src">
                             <span class="live-dot" id="cp-src-dot"></span>
                             <span id="cp-src-text">Loading hiring rate…</span>
+                            <div class="cp-src-link">
+                                Source: <a target="_blank" rel="noopener"
+                                    href="http://aquaerprep/ReportServer/Pages/ReportViewer.aspx?%2fITReports%2fAquaEmployeeStatus&amp;rs:Command=Render&amp;rs:ClearSession=true">Hiring
+                                    rates &amp; employee status</a> (opens in a new tab)
+                            </div>
                         </div>
 
                         <!-- quick scenarios -->
