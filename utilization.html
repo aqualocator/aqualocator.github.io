@@ -368,6 +368,53 @@
             font-weight: 500;
         }
 
+        /* range sliders (planner inputs) */
+        .planner-field input[type="range"] {
+            width: 100%;
+            margin: 0.35rem 0 0.2rem;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            height: 1.1rem;
+            background: transparent;
+            accent-color: var(--brand);
+            cursor: pointer;
+        }
+
+        .planner-field input[type="range"]:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+        .cp-val {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--brand-dark);
+            font-variant-numeric: tabular-nums;
+            background: #eef7fc;
+            border: 1px solid #d5ecf7;
+            border-radius: 999px;
+            padding: 0.02rem 0.6rem;
+        }
+
+        .cp-scenario {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #334155;
+            background: #f8fafc;
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            padding: 0.28rem 0.75rem;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .cp-scenario:hover {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #fff;
+        }
+
         .cp-kpi {
             background: #f8fafc;
             border: 1px solid var(--card-border);
@@ -700,17 +747,38 @@
 
                     <div id="planner-empty" class="text-sm text-slate-500">Waiting for data…</div>
                     <div id="planner-body" class="hidden">
-                        <!-- inputs -->
+                        <!-- quick scenarios -->
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Quick scenarios</span>
+                            <button type="button" class="cp-scenario" data-hires="6" data-depart="1"
+                                title="Aggressive hiring — the worst case">Worst case</button>
+                            <button type="button" class="cp-scenario" data-hires="4" data-depart="1"
+                                title="Sustained growth">Growth</button>
+                            <button type="button" class="cp-scenario" data-hires="2" data-depart="2"
+                                title="Replace-as-you-lose — no net growth">Steady state</button>
+                            <button type="button" class="cp-scenario" data-hires="0" data-depart="1"
+                                title="No hiring, attrition only">Hiring freeze</button>
+                        </div>
+
+                        <!-- inputs (sliders) -->
                         <div class="planner-grid mb-4">
                             <div class="planner-field">
-                                <label for="cp-hires">New hires / month</label>
-                                <input id="cp-hires" type="number" min="0" step="1" value="2" inputmode="numeric">
-                                <span class="unit">people joining per month</span>
+                                <div class="flex items-baseline justify-between">
+                                    <label for="cp-hires">New hires / month</label>
+                                    <span class="cp-val" id="cp-hires-val">2</span>
+                                </div>
+                                <input id="cp-hires" type="range" min="0" max="12" step="1" value="2"
+                                    aria-describedby="cp-hires-range">
+                                <span class="unit" id="cp-hires-range">drag 0 – 12 people joining per month</span>
                             </div>
                             <div class="planner-field">
-                                <label for="cp-depart">Departures / month</label>
-                                <input id="cp-depart" type="number" min="0" step="1" value="1" inputmode="numeric">
-                                <span class="unit">people leaving per month</span>
+                                <div class="flex items-baseline justify-between">
+                                    <label for="cp-depart">Departures / month</label>
+                                    <span class="cp-val" id="cp-depart-val">1</span>
+                                </div>
+                                <input id="cp-depart" type="range" min="0" max="8" step="1" value="1"
+                                    aria-describedby="cp-depart-range">
+                                <span class="unit" id="cp-depart-range">drag 0 – 8 people leaving per month</span>
                             </div>
                             <div class="planner-field">
                                 <label>Net adds / month</label>
@@ -787,17 +855,6 @@
                                 <tbody id="cp-pools-tbody"></tbody>
                                 <tfoot id="cp-pools-tfoot"></tfoot>
                             </table>
-                        </div>
-
-                        <!-- seat-type fit review -->
-                        <div class="mt-5">
-                            <div class="flex items-baseline gap-2 flex-wrap">
-                                <h3 class="text-sm font-semibold text-slate-800">Who's in the wrong kind of space?</h3>
-                                <span class="text-xs text-slate-500"><span id="fit-count">0</span> people sit in a seat
-                                    type their role doesn't call for (per office / cube / mini-cube policy).</span>
-                            </div>
-                            <div id="fit-wrap" class="mt-2"></div>
-                            <div id="fit-list"></div>
                         </div>
                     </div>
                 </section>
@@ -1477,13 +1534,14 @@
             empty.classList.add('hidden');
             body.classList.remove('hidden');
             updatePlanner(m);
-            renderFitReview(m);
         }
 
         function updatePlanner(m) {
             const hires = Math.max(0, parseInt(document.getElementById('cp-hires').value, 10) || 0);
             const depart = Math.max(0, parseInt(document.getElementById('cp-depart').value, 10) || 0);
             const H = hires - depart;
+            const hv = document.getElementById('cp-hires-val'); if (hv) hv.textContent = String(hires);
+            const dv = document.getElementById('cp-depart-val'); if (dv) dv.textContent = String(depart);
             const netEl = document.getElementById('cp-net');
             netEl.textContent = (H >= 0 ? '+' : '') + H + '/mo';
             netEl.style.color = H > 0 ? '' : (H < 0 ? '#2e9e4f' : '');
@@ -1546,33 +1604,6 @@
             tr.appendChild(el('td', 'numcol', String(m.totals.open)));
             tr.appendChild(el('td', 'numcol', String(m.seatStats.length)));
             tfoot.appendChild(tr);
-        }
-
-        function renderFitReview(m) {
-            const list = document.getElementById('fit-list');
-            const count = document.getElementById('fit-count');
-            const wrap = document.getElementById('fit-wrap');
-            if (!list || !wrap) return;
-            list.textContent = '';
-            const list2 = (m.fitReview || []).slice(0, 40);
-            count.textContent = String((m.fitReview || []).length);
-            if (!list2.length) {
-                const p = el('p', 'text-sm text-slate-500', 'Everyone is sitting in the kind of space their role calls for. ');
-                wrap.appendChild(p);
-                return;
-            }
-            for (const r of list2) {
-                const row = el('div', 'flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm py-1 border-b border-slate-100');
-                row.appendChild(el('span', 'font-medium text-slate-800', r.emp.name || 'Employee'));
-                if (r.emp.title) row.appendChild(el('span', 'text-slate-500', '· ' + r.emp.title));
-                const badge = el('span', 'fit-badge', 'in ' + TYPE_LABEL[r.type]);
-                row.appendChild(badge);
-                row.appendChild(el('span', 'text-slate-400', '→ rule says ' + TYPE_LABEL[r.expected]));
-                list.appendChild(row);
-            }
-            if ((m.fitReview || []).length > list2.length) {
-                list.appendChild(el('p', 'text-xs text-slate-400 mt-1', '…and ' + ((m.fitReview.length) - list2.length) + ' more in the CSV report.'));
-            }
         }
 
         // ---- SVG chart helpers (plain SVG, no library) ----
@@ -1946,6 +1977,15 @@
         const onPlannerInput = () => { if (model) updatePlanner(model); };
         cpHires.addEventListener('input', onPlannerInput);
         cpDepart.addEventListener('input', onPlannerInput);
+
+        // --- Scenario presets (set both sliders, then re-project) ---
+        document.querySelectorAll('.cp-scenario').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                cpHires.value = btn.dataset.hires;
+                cpDepart.value = btn.dataset.depart;
+                if (model) updatePlanner(model);
+            });
+        });
 
         // --- Boot ---
         loadLayout();
