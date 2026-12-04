@@ -259,6 +259,7 @@
         }
 
         @media (hover: hover) {
+
             [data-tooltip]:hover::after,
             [data-tooltip]:focus-visible::after {
                 opacity: 1;
@@ -528,13 +529,16 @@
 
     <!-- Sticky header (same pattern as index.html) -->
     <header class="bg-white/95 backdrop-blur border-b border-slate-200 mb-6 sticky top-0 z-30">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 py-3 sm:py-4">
+        <div
+            class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 py-3 sm:py-4">
             <div class="flex items-center space-x-3 sm:space-x-4 min-w-0">
-                <a href="index.html" data-tooltip="Go to the employee directory" class="flex-shrink-0"><img src="aqua-aerobics-logo.png"
-                        alt="Aqua-Aerobic Systems Logo" class="h-9 sm:h-11"></a>
+                <a href="index.html" data-tooltip="Go to the employee directory" class="flex-shrink-0"><img
+                        src="aqua-aerobics-logo.png" alt="Aqua-Aerobic Systems Logo" class="h-9 sm:h-11"></a>
                 <div class="min-w-0">
-                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold custom-color-blue leading-tight">Cubicle Utilization</h1>
-                    <p class="text-xs sm:text-sm text-gray-500 hidden sm:block">Loves Park HQ seat use from AQUALocator</p>
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold custom-color-blue leading-tight">Cubicle
+                        Utilization</h1>
+                    <p class="text-xs sm:text-sm text-gray-500 hidden sm:block">Loves Park HQ seat use from AQUALocator
+                    </p>
                 </div>
             </div>
 
@@ -555,8 +559,11 @@
             </nav>
 
             <!-- Mobile hamburger button -->
-            <button id="mobile-menu-btn" class="sm:hidden flex items-center justify-center p-2 rounded-md text-slate-600 hover:bg-slate-100 transition" aria-label="Toggle menu">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <button id="mobile-menu-btn"
+                class="sm:hidden flex items-center justify-center p-2 rounded-md text-slate-600 hover:bg-slate-100 transition"
+                aria-label="Toggle menu">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
             </button>
@@ -565,13 +572,16 @@
         <!-- Mobile menu dropdown -->
         <nav id="mobile-menu" class="sm:hidden bg-white border-t border-slate-200">
             <div class="container mx-auto px-4 py-3 space-y-1">
-                <a href="index.html" class="block px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition">Directory</a>
+                <a href="index.html"
+                    class="block px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition">Directory</a>
                 <a href="https://form.jotform.com/193454652984168" target="_blank"
-                    class="block px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition">Update Profile</a>
+                    class="block px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition">Update
+                    Profile</a>
                 <a href="help.html"
                     class="block px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition">Help</a>
                 <a href="http://www.aqua-aerobic.net/files/aasi_facility_floorplan.pdf" target="_blank"
-                    class="block px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition">Conference Rooms</a>
+                    class="block px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition">Conference
+                    Rooms</a>
             </div>
         </nav>
     </header>
@@ -579,9 +589,11 @@
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 pb-10 max-w-6xl">
 
         <div id="print-header" class="print-only">
-            <h1 style="font-size:1.5rem;font-weight:700;color:#0f172a;margin:0 0 0.25rem;">Cubicle Utilization Report</h1>
+            <h1 style="font-size:1.5rem;font-weight:700;color:#0f172a;margin:0 0 0.25rem;">Cubicle Utilization Report
+            </h1>
             <p style="font-size:0.85rem;color:#475569;margin:0;">Aqua-Aerobic Systems — Loves Park HQ</p>
-            <p style="font-size:0.75rem;color:#94a3b8;margin:0.25rem 0 0.75rem;">Live from AQUALocator (employee directory) · Generated <span id="print-date">…</span></p>
+            <p style="font-size:0.75rem;color:#94a3b8;margin:0.25rem 0 0.75rem;">Live from AQUALocator (employee
+                directory) · Generated <span id="print-date">…</span></p>
         </div>
 
         <main>
@@ -596,11 +608,20 @@
                 <div class="export-bar">
                     <span class="text-sm text-slate-500 mr-1">Export this report</span>
                     <button id="csv-report" class="btn-export" data-tooltip="Download the whole report as a CSV file">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
                         CSV report
                     </button>
-                    <button id="btn-pdf" class="btn-export primary" data-tooltip="Opens the print dialog — choose “Save as PDF”">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9l-5-5H7a2 2 0 00-2 2v14a2 2 0 002 2zm5-13v5m0 0l-2.5-2.5M12 13l2.5-2.5" /></svg>
+                    <button id="btn-pdf" class="btn-export primary"
+                        data-tooltip="Opens the print dialog — choose “Save as PDF”">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M7 21h10a2 2 0 002-2V9l-5-5H7a2 2 0 00-2 2v14a2 2 0 002 2zm5-13v5m0 0l-2.5-2.5M12 13l2.5-2.5" />
+                        </svg>
                         PDF report
                     </button>
                 </div>
@@ -609,25 +630,42 @@
                 <section id="summary" class="ucard">
                     <h2>Summary</h2>
                     <div id="summary-error" class="hidden text-center p-4">
-                        <p class="text-red-600 font-semibold text-lg">We are having trouble accessing the employee directory right now. Please try again later.</p>
+                        <p class="text-red-600 font-semibold text-lg">We are having trouble accessing the employee
+                            directory right now. Please try again later.</p>
                         <p id="summary-error-detail" class="text-sm text-gray-500 mt-2"></p>
                     </div>
                     <div id="summary-body">
                         <p id="summary-sentence" class="text-base sm:text-lg text-slate-800 leading-relaxed"></p>
                         <p class="text-xs text-slate-500 mt-2">
                             Live from AQUALocator. Updated <span id="updated-time">…</span>.
-                            A station is one desk: most seat numbers are one station, and the shared cubicle spaces 46, 162, 303a, 304a and 403a hold several.
+                            A station is one desk: most seat numbers are one station, and the shared cubicle spaces 46,
+                            162, 303a, 304a and 403a hold several.
                         </p>
                     </div>
                 </section>
 
                 <!-- 2. KPI cards -->
                 <section id="kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-                    <div class="kpi"><div class="num" id="kpi-stations">–</div><div class="cap">Stations on plans</div></div>
-                    <div class="kpi"><div class="num" id="kpi-assigned">–</div><div class="cap">Assigned</div></div>
-                    <div class="kpi"><div class="num" id="kpi-open">–</div><div class="cap">Open</div></div>
-                    <div class="kpi"><div class="num" id="kpi-util">–</div><div class="cap">Utilization</div></div>
-                    <div class="kpi"><div class="num" id="kpi-double">–</div><div class="cap">Double-booked seats</div></div>
+                    <div class="kpi">
+                        <div class="num" id="kpi-stations">–</div>
+                        <div class="cap">Stations on plans</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="num" id="kpi-assigned">–</div>
+                        <div class="cap">Assigned</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="num" id="kpi-open">–</div>
+                        <div class="cap">Open</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="num" id="kpi-util">–</div>
+                        <div class="cap">Utilization</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="num" id="kpi-double">–</div>
+                        <div class="cap">Double-booked seats</div>
+                    </div>
                 </section>
 
                 <!-- 3. By area -->
@@ -637,7 +675,14 @@
                     <div class="tablewrap">
                         <table class="ut">
                             <thead>
-                                <tr><th>Floor area</th><th class="numcol">Stations</th><th class="numcol">Assigned</th><th class="numcol">Open</th><th class="numcol">Utilization</th><th class="numcol">People seated</th></tr>
+                                <tr>
+                                    <th>Floor area</th>
+                                    <th class="numcol">Stations</th>
+                                    <th class="numcol">Assigned</th>
+                                    <th class="numcol">Open</th>
+                                    <th class="numcol">Utilization</th>
+                                    <th class="numcol">People seated</th>
+                                </tr>
                             </thead>
                             <tbody id="by-area-tbody"></tbody>
                             <tfoot id="by-area-tfoot"></tfoot>
@@ -649,7 +694,8 @@
                 <section id="planner" class="ucard">
                     <div class="mb-4">
                         <h2 style="margin-bottom:0">Capacity planner — how long until we're full?</h2>
-                        <p class="text-sm text-slate-500 mt-1">Modeled by seat type, using mini cubes as a buffer before we hit capacity. Change the hiring numbers below to compare rates.</p>
+                        <p class="text-sm text-slate-500 mt-1">Modeled by seat type, using mini cubes as a buffer before
+                            we hit capacity. Change the hiring numbers below to compare rates.</p>
                     </div>
 
                     <div id="planner-empty" class="text-sm text-slate-500">Waiting for data…</div>
@@ -668,27 +714,60 @@
                             </div>
                             <div class="planner-field">
                                 <label>Net adds / month</label>
-                                <div class="kpi" style="padding:0.5rem 0.875rem"><span class="num" id="cp-net" style="font-size:1.5rem">–</span></div>
+                                <div class="kpi" style="padding:0.5rem 0.875rem"><span class="num" id="cp-net"
+                                        style="font-size:1.5rem">–</span></div>
                                 <span class="unit">hires minus departures</span>
                             </div>
                         </div>
 
-                        <div class="cp-note mb-4">The hiring numbers above are an <strong>editable estimate</strong>. Aqua-Aerobics' real 2026 hiring rate &amp; office/cube/mini-cube mix live in the Epicor <em>AquaEmployeeStatus</em> report (intranet), not in this site — set them to your 2026 actuals (worst case = most hires) to see your true runway. <strong>Seat-type rule:</strong> Supervisor &amp; above → office (except Project/Product Managers, who take a cube unless supervising); HR / payroll → office (confidential); Project/Product Managers → cube; interns, contractors &amp; remote → mini-cube; everyone else → cube.</div>
+                        <div class="cp-note mb-4">The hiring numbers above are an <strong>editable estimate</strong>.
+                            Aqua-Aerobics' real 2026 hiring rate &amp; office/cube/mini-cube mix live in the Epicor
+                            <em>AquaEmployeeStatus</em> report (intranet), not in this site — set them to your 2026
+                            actuals (worst case = most hires) to see your true runway. <strong>Seat-type rule:</strong>
+                            Supervisor &amp; above → office (except Project/Product Managers, who take a cube unless
+                            supervising); HR / payroll → office (confidential); Project/Product Managers → cube;
+                            interns, contractors &amp; remote → mini-cube; everyone else → cube.</div>
 
                         <!-- KPIs -->
                         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
-                            <div class="cp-kpi"><div class="n" id="cp-open">–</div><div class="c">Open stations today</div></div>
-                            <div class="cp-kpi"><div class="n" id="cp-regular">–</div><div class="c">Months → offices + cubes full</div><div class="sub" id="cp-regular-sub"></div></div>
-                            <div class="cp-kpi"><div class="n" id="cp-all">–</div><div class="c">Months → every desk full</div><div class="sub" id="cp-all-sub"></div></div>
-                            <div class="cp-kpi"><div class="n" id="cp-buffer">–</div><div class="c">Mini-cube buffer</div><div class="sub" id="cp-buffer-sub"></div></div>
+                            <div class="cp-kpi">
+                                <div class="n" id="cp-open">–</div>
+                                <div class="c">Open stations today</div>
+                            </div>
+                            <div class="cp-kpi">
+                                <div class="n" id="cp-regular">–</div>
+                                <div class="c">Months → offices + cubes full</div>
+                                <div class="sub" id="cp-regular-sub"></div>
+                            </div>
+                            <div class="cp-kpi">
+                                <div class="n" id="cp-all">–</div>
+                                <div class="c">Months → every desk full</div>
+                                <div class="sub" id="cp-all-sub"></div>
+                            </div>
+                            <div class="cp-kpi">
+                                <div class="n" id="cp-buffer">–</div>
+                                <div class="c">Mini-cube buffer</div>
+                                <div class="sub" id="cp-buffer-sub"></div>
+                            </div>
                         </div>
 
                         <!-- chart -->
                         <div class="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
                             <span class="font-semibold text-slate-700">Projected seats in use</span>
-                            <span class="inline-flex items-center gap-1.5"><svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#1f5fa8" stroke-width="2.5" /></svg> 2026 rate</span>
-                            <span class="inline-flex items-center gap-1.5"><svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3" /></svg> half rate</span>
-                            <span class="inline-flex items-center gap-1.5"><svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#f08c00" stroke-width="2" stroke-dasharray="2 3" /></svg> double rate</span>
+                            <span class="inline-flex items-center gap-1.5"><svg width="20" height="8"
+                                    aria-hidden="true">
+                                    <line x1="0" y1="4" x2="20" y2="4" stroke="#1f5fa8" stroke-width="2.5" />
+                                </svg> 2026 rate</span>
+                            <span class="inline-flex items-center gap-1.5"><svg width="20" height="8"
+                                    aria-hidden="true">
+                                    <line x1="0" y1="4" x2="20" y2="4" stroke="#94a3b8" stroke-width="2"
+                                        stroke-dasharray="5 3" />
+                                </svg> half rate</span>
+                            <span class="inline-flex items-center gap-1.5"><svg width="20" height="8"
+                                    aria-hidden="true">
+                                    <line x1="0" y1="4" x2="20" y2="4" stroke="#f08c00" stroke-width="2"
+                                        stroke-dasharray="2 3" />
+                                </svg> double rate</span>
                         </div>
                         <div id="cp-chart" class="w-full"></div>
                         <p class="text-xs text-slate-500 mt-2" id="cp-chart-caption"></p>
@@ -697,7 +776,13 @@
                         <div class="tablewrap mt-5">
                             <table class="ut">
                                 <thead>
-                                    <tr><th>Seat type</th><th class="numcol">Capacity</th><th class="numcol">Assigned</th><th class="numcol">Open</th><th>Seats</th></tr>
+                                    <tr>
+                                        <th>Seat type</th>
+                                        <th class="numcol">Capacity</th>
+                                        <th class="numcol">Assigned</th>
+                                        <th class="numcol">Open</th>
+                                        <th>Seats</th>
+                                    </tr>
                                 </thead>
                                 <tbody id="cp-pools-tbody"></tbody>
                                 <tfoot id="cp-pools-tfoot"></tfoot>
@@ -708,7 +793,8 @@
                         <div class="mt-5">
                             <div class="flex items-baseline gap-2 flex-wrap">
                                 <h3 class="text-sm font-semibold text-slate-800">Who's in the wrong kind of space?</h3>
-                                <span class="text-xs text-slate-500"><span id="fit-count">0</span> people sit in a seat type their role doesn't call for (per office / cube / mini-cube policy).</span>
+                                <span class="text-xs text-slate-500"><span id="fit-count">0</span> people sit in a seat
+                                    type their role doesn't call for (per office / cube / mini-cube policy).</span>
                             </div>
                             <div id="fit-wrap" class="mt-2"></div>
                             <div id="fit-list"></div>
@@ -720,10 +806,16 @@
                 <section id="floorplans" class="ucard">
                     <h2>Floor plans</h2>
                     <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4">
-                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span class="lg-dot" style="border-color:#1f3f8f"></span>Assigned</span>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span class="lg-dot" style="border-color:#e0218a"></span>Open</span>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span class="lg-dot" style="border-color:#f08c00"></span>Double-booked</span>
-                        <span class="text-xs text-slate-500 w-full sm:w-auto">Each seat number is circled by its status, so the number stays readable. Point at or tap a circle to see who is assigned. Larger circles are shared cubicle spaces with several stations, and the 169–173 / 178 / 179 / 303a / 304a / 403a spaces are mini cubes.</span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span
+                                class="lg-dot" style="border-color:#1f3f8f"></span>Assigned</span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span
+                                class="lg-dot" style="border-color:#e0218a"></span>Open</span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span
+                                class="lg-dot" style="border-color:#f08c00"></span>Double-booked</span>
+                        <span class="text-xs text-slate-500 w-full sm:w-auto">Each seat number is circled by its status,
+                            so the number stays readable. Point at or tap a circle to see who is assigned. Larger
+                            circles are shared cubicle spaces with several stations, and the 169–173 / 178 / 179 / 303a
+                            / 304a / 403a spaces are mini cubes.</span>
                     </div>
                     <div id="plans" class="space-y-6"></div>
                 </section>
@@ -734,7 +826,11 @@
                     <div class="tablewrap">
                         <table class="ut">
                             <thead>
-                                <tr><th>Area</th><th class="numcol">Open stations</th><th>Seat numbers</th></tr>
+                                <tr>
+                                    <th>Area</th>
+                                    <th class="numcol">Open stations</th>
+                                    <th>Seat numbers</th>
+                                </tr>
                             </thead>
                             <tbody id="open-seats-tbody"></tbody>
                         </table>
@@ -746,15 +842,27 @@
                     <section id="shared-seats" class="ucard">
                         <div class="flex items-start justify-between gap-2 mb-4">
                             <h2 style="margin-bottom:0">Shared spaces &amp; double-booked seats</h2>
-                            <button id="csv-shared" class="btn-csv flex-shrink-0" data-tooltip="Download this list as a CSV file">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            <button id="csv-shared" class="btn-csv flex-shrink-0"
+                                data-tooltip="Download this list as a CSV file">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                </svg>
                                 Download CSV
                             </button>
                         </div>
                         <div class="tablewrap">
                             <table class="ut">
                                 <thead>
-                                    <tr><th>Seat</th><th>Area</th><th>Type</th><th class="numcol">Stations</th><th class="numcol">People</th><th>Names</th></tr>
+                                    <tr>
+                                        <th>Seat</th>
+                                        <th>Area</th>
+                                        <th>Type</th>
+                                        <th class="numcol">Stations</th>
+                                        <th class="numcol">People</th>
+                                        <th>Names</th>
+                                    </tr>
                                 </thead>
                                 <tbody id="shared-tbody"></tbody>
                             </table>
@@ -766,7 +874,10 @@
                         <div class="tablewrap">
                             <table class="ut">
                                 <thead>
-                                    <tr><th>Location type</th><th class="numcol">People</th></tr>
+                                    <tr>
+                                        <th>Location type</th>
+                                        <th class="numcol">People</th>
+                                    </tr>
                                 </thead>
                                 <tbody id="staff-tbody"></tbody>
                             </table>
@@ -778,8 +889,13 @@
                 <section id="follow-up" class="ucard">
                     <div class="flex items-start justify-between gap-2 mb-4">
                         <h2 style="margin-bottom:0">Needs a seat or a fix in AQUALocator</h2>
-                        <button id="csv-followup" class="btn-csv flex-shrink-0" data-tooltip="Download this list as a CSV file">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                        <button id="csv-followup" class="btn-csv flex-shrink-0"
+                            data-tooltip="Download this list as a CSV file">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
                             Download CSV
                         </button>
                     </div>
@@ -787,7 +903,13 @@
                     <div class="tablewrap hidden" id="followup-tablewrap">
                         <table class="ut">
                             <thead>
-                                <tr><th>Name</th><th>Department</th><th>Title</th><th>Issue</th><th>AQUALocator value</th></tr>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Title</th>
+                                    <th>Issue</th>
+                                    <th>AQUALocator value</th>
+                                </tr>
                             </thead>
                             <tbody id="followup-tbody"></tbody>
                         </table>
@@ -797,19 +919,43 @@
                 <!-- 8. Conference rooms -->
                 <section id="conference" class="ucard">
                     <h2>Conference rooms (reference)</h2>
-                    <img src="assets/utilization/conference-rooms.png" alt="Aqua-Aerobic Systems conference and meeting room directory" class="w-full h-auto rounded-md">
-                    <p class="text-xs text-slate-500 mt-2">Conference and meeting rooms are not counted as workstations.</p>
+                    <img src="assets/utilization/conference-rooms.png"
+                        alt="Aqua-Aerobic Systems conference and meeting room directory"
+                        class="w-full h-auto rounded-md">
+                    <p class="text-xs text-slate-500 mt-2">Conference and meeting rooms are not counted as workstations.
+                    </p>
                 </section>
 
                 <!-- 9. How the numbers were built -->
                 <details class="ucard">
-                    <summary class="cursor-pointer select-none text-sm font-semibold text-slate-700 hover:text-slate-900">How these numbers were built</summary>
+                    <summary
+                        class="cursor-pointer select-none text-sm font-semibold text-slate-700 hover:text-slate-900">How
+                        these numbers were built</summary>
                     <div class="text-sm text-slate-600 leading-relaxed space-y-2 mt-3">
-                        <p><strong class="text-slate-800">Stations.</strong> A station is one desk. Most seat numbers on the floor plans are one station. The shared cubicle spaces 46, 162, 303a, 304a and 403a hold several stations each — their station counts come from <code>assets/utilization/seat-layout.json</code>, so they can be changed without touching this page.</p>
-                        <p><strong class="text-slate-800">Assigned, open, utilization.</strong> For each seat, <em>assigned</em> counts a station as in-use when someone's home seat is on it (capped at the seat's station count) — even if that person is remote, out, or the desk is physically empty that day. A reserved seat is not a spare one, so it stays counted as assigned. <em>Open</em> means no one's home seat is on it, so it's genuinely available. Utilization is assigned ÷ stations, across all four floor plans.</p>
-                        <p><strong class="text-slate-800">Double-booked.</strong> A seat is double-booked when more people are assigned to it than it has stations. The people count can be higher than the assigned-station count because of these seats.</p>
-                        <p><strong class="text-slate-800">Seat types.</strong> Every numbered seat is classified as an <em>office</em> (single-occupant room), a <em>mini cube</em>, or a <em>cube</em> (open desk) in <code>assets/utilization/seat-layout.json</code> under <code>types</code>. The two bottom seats on the 2nd Floor – Main were mislabeled 174/175 on the drawing; they are really seats <strong>178</strong> and <strong>179</strong> and count as mini cubes. The big 1st-floor suite <strong>46</strong> holds 6 mini cubes, and 169–173, 303a, 304a and 403a are the other mini-cube spaces. Seat 177 is an office.</p>
-                        <p><strong class="text-slate-800">Not numbered stations.</strong> Shop floor, field service, remote, CEO, CEO admin and lobby desk positions do not use a numbered station, so they show up under "Where everyone else is" and not in the floor-plan counts.</p>
+                        <p><strong class="text-slate-800">Stations.</strong> A station is one desk. Most seat numbers on
+                            the floor plans are one station. The shared cubicle spaces 46, 162, 303a, 304a and 403a hold
+                            several stations each — their station counts come from
+                            <code>assets/utilization/seat-layout.json</code>, so they can be changed without touching
+                            this page.</p>
+                        <p><strong class="text-slate-800">Assigned, open, utilization.</strong> For each seat,
+                            <em>assigned</em> counts a station as in-use when someone's home seat is on it (capped at
+                            the seat's station count) — even if that person is remote, out, or the desk is physically
+                            empty that day. A reserved seat is not a spare one, so it stays counted as assigned.
+                            <em>Open</em> means no one's home seat is on it, so it's genuinely available. Utilization is
+                            assigned ÷ stations, across all four floor plans.</p>
+                        <p><strong class="text-slate-800">Double-booked.</strong> A seat is double-booked when more
+                            people are assigned to it than it has stations. The people count can be higher than the
+                            assigned-station count because of these seats.</p>
+                        <p><strong class="text-slate-800">Seat types.</strong> Every numbered seat is classified as an
+                            <em>office</em> (single-occupant room), a <em>mini cube</em>, or a <em>cube</em> (open desk)
+                            in <code>assets/utilization/seat-layout.json</code> under <code>types</code>. The two bottom
+                            seats on the 2nd Floor – Main were mislabeled 174/175 on the drawing; they are really seats
+                            <strong>178</strong> and <strong>179</strong> and count as mini cubes. The big 1st-floor
+                            suite <strong>46</strong> holds 6 mini cubes, and 169–173, 303a, 304a and 403a are the other
+                            mini-cube spaces. Seat 177 is an office.</p>
+                        <p><strong class="text-slate-800">Not numbered stations.</strong> Shop floor, field service,
+                            remote, CEO, CEO admin and lobby desk positions do not use a numbered station, so they show
+                            up under "Where everyone else is" and not in the floor-plan counts.</p>
                     </div>
                 </details>
 
@@ -1364,8 +1510,8 @@
             document.getElementById('cp-chart-caption').textContent =
                 (H > 0
                     ? 'At a net ' + H + '/month, offices + cubes run out after ~' + fmtMonthsPrecise(monthsReg) +
-                      ', then the mini-cube buffer buys ~' + fmtMonthsPrecise(bufferMonths) + ' more (every desk full ~' + fmtMonthsPrecise(monthsAll) + ').'
-                    : 'At a net ' + (H) + '/month there is ' + (H < 0 ? 'shrinking headcount — seats are opening up, not filling.' : 'no net growth, so no capacity crunch at this rate.');
+                    ', then the mini-cube buffer buys ~' + fmtMonthsPrecise(bufferMonths) + ' more (every desk full ~' + fmtMonthsPrecise(monthsAll) + ').'
+                    : 'At a net ' + (H) + '/month there is ' + (H < 0 ? 'shrinking headcount — seats are opening up, not filling.' : 'no net growth, so no capacity crunch at this rate.'));
         }
 
         function setMonthKpi(id, months, free, label) {
