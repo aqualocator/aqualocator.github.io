@@ -1,6 +1,11 @@
 {
  "version": "2026-12-02",
- "notes": "Seat label centers are in image pixels of each plan image. cap = number of stations. countsTowardTotals=false marks the duplicate 174/175 labels.",
+ "notes": "Seat label centers are in image pixels of each plan image. cap = number of stations. Two 2nd-Floor seats mislabeled 174/175 (bottom) were corrected to 178/179 (mini cubes). See 'types' for office/cube/mini-cube split.",
+ "types": {
+  "miniCubes": ["46","169","170","171","172","173","178","179","303a","304a","403a"],
+  "offices": ["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","45","59","60","79","80","81","82","83","84","85","95","131","138","143","151","158","168","177","300","301","302","303","304","305","306","307","400","401","402","403","404","405","406","407"],
+  "note": "type of each seat = office | mini-cube | cube (cube is the default for any seat not in the two lists above). miniCubes = 31 stations (46 = 6 mini cubes; 169-173, 178, 179 = 7 single mini cubes; 303a and 304a = 3 each; 403a = 12). offices = 49 single-occupant rooms, read from the highlighted office floor plans (177 added per request). cubes = everything else (211 stations, including the 162 two-desk bay, which is treated as a cube for now). If a seat's type is wrong, just move it between these two lists."
+ },
  "plans": [
   {
    "id": "main1",
@@ -1581,22 +1586,22 @@
    "countsTowardTotals": true
   },
   {
-   "seat": "174",
+   "seat": "178",
    "plan": "main2",
    "area": "2nd Floor – Main",
    "x": 1195,
    "y": 910,
    "cap": 1,
-   "countsTowardTotals": false
+   "countsTowardTotals": true
   },
   {
-   "seat": "175",
+   "seat": "179",
    "plan": "main2",
    "area": "2nd Floor – Main",
    "x": 1195,
    "y": 938,
    "cap": 1,
-   "countsTowardTotals": false
+   "countsTowardTotals": true
   },
   {
    "seat": "177",
@@ -2072,7 +2077,7 @@
    "area": "2nd Floor – Office Addition",
    "x": 469,
    "y": 63,
-   "cap": 18,
+   "cap": 12,
    "countsTowardTotals": true
   },
   {

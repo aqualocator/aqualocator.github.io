@@ -321,6 +321,206 @@
             opacity: 0.5;
             cursor: not-allowed;
         }
+
+        /* --- Capacity planner --- */
+        .planner-grid {
+            display: grid;
+            gap: 0.75rem;
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (min-width: 640px) {
+            .planner-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .planner-field label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 0.25rem;
+        }
+
+        .planner-field input {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.375rem;
+            padding: 0.5rem 0.625rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0f172a;
+            font-variant-numeric: tabular-nums;
+            background: #fff;
+        }
+
+        .planner-field input:focus {
+            outline: none;
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(41, 170, 226, 0.18);
+        }
+
+        .planner-field .unit {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .cp-kpi {
+            background: #f8fafc;
+            border: 1px solid var(--card-border);
+            border-radius: 0.5rem;
+            padding: 0.75rem 0.875rem;
+        }
+
+        .cp-kpi .n {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+        }
+
+        .cp-kpi .c {
+            font-size: 0.72rem;
+            color: #64748b;
+            margin-top: 0.15rem;
+        }
+
+        .cp-kpi .sub {
+            font-size: 0.68rem;
+            color: #94a3b8;
+            margin-top: 0.1rem;
+        }
+
+        .cp-note {
+            font-size: 0.75rem;
+            line-height: 1.4;
+            color: #92400e;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 0.5rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .fit-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 999px;
+            padding: 0.05rem 0.5rem;
+            white-space: nowrap;
+        }
+
+        /* --- Export toolbar --- */
+        .export-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn-export {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            padding: 0.5rem 0.85rem;
+            background: #fff;
+            cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .btn-export:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        .btn-export.primary {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #fff;
+        }
+
+        .btn-export.primary:hover {
+            background: var(--brand-dark);
+        }
+
+        /* --- Print / PDF --- */
+        .print-only {
+            display: none;
+        }
+
+        @media print {
+            @page {
+                margin: 14mm;
+            }
+
+            body {
+                background: #fff !important;
+            }
+
+            header,
+            #mobile-menu,
+            #mobile-menu-btn,
+            .export-bar,
+            .btn-csv,
+            .btn-export,
+            .planner-grid,
+            .cp-note,
+            #loading-overlay {
+                display: none !important;
+            }
+
+            .print-only {
+                display: block !important;
+            }
+
+            .container {
+                max-width: 100% !important;
+            }
+
+            #report {
+                gap: 0.5rem;
+            }
+
+            .ucard {
+                border-color: #cbd5e1 !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+                padding: 0.6rem 0.4rem;
+            }
+
+            .ucard h2 {
+                border-bottom: 2px solid #e2e8f0;
+                padding-bottom: 0.3rem;
+            }
+
+            a {
+                color: #1e293b !important;
+                text-decoration: none;
+            }
+
+            table.ut {
+                font-size: 0.72rem;
+            }
+
+            #floorplans img {
+                max-height: 110mm;
+            }
+
+            svg {
+                max-width: 100%;
+            }
+        }
     </style>
 </head>
 
@@ -377,6 +577,13 @@
     </header>
 
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 pb-10 max-w-6xl">
+
+        <div id="print-header" class="print-only">
+            <h1 style="font-size:1.5rem;font-weight:700;color:#0f172a;margin:0 0 0.25rem;">Cubicle Utilization Report</h1>
+            <p style="font-size:0.85rem;color:#475569;margin:0;">Aqua-Aerobic Systems — Loves Park HQ</p>
+            <p style="font-size:0.75rem;color:#94a3b8;margin:0.25rem 0 0.75rem;">Live from AQUALocator (employee directory) · Generated <span id="print-date">…</span></p>
+        </div>
+
         <main>
             <div id="loading-overlay" class="hidden flex-col items-center gap-3">
                 <div class="loader"></div>
@@ -384,6 +591,19 @@
             </div>
 
             <div id="report" class="hidden space-y-6">
+
+                <!-- 0. Export -->
+                <div class="export-bar">
+                    <span class="text-sm text-slate-500 mr-1">Export this report</span>
+                    <button id="csv-report" class="btn-export" data-tooltip="Download the whole report as a CSV file">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                        CSV report
+                    </button>
+                    <button id="btn-pdf" class="btn-export primary" data-tooltip="Opens the print dialog — choose “Save as PDF”">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9l-5-5H7a2 2 0 00-2 2v14a2 2 0 002 2zm5-13v5m0 0l-2.5-2.5M12 13l2.5-2.5" /></svg>
+                        PDF report
+                    </button>
+                </div>
 
                 <!-- 1. Summary -->
                 <section id="summary" class="ucard">
@@ -425,6 +645,77 @@
                     </div>
                 </section>
 
+                <!-- 3b. Capacity planner -->
+                <section id="planner" class="ucard">
+                    <div class="mb-4">
+                        <h2 style="margin-bottom:0">Capacity planner — how long until we're full?</h2>
+                        <p class="text-sm text-slate-500 mt-1">Modeled by seat type, using mini cubes as a buffer before we hit capacity. Change the hiring numbers below to compare rates.</p>
+                    </div>
+
+                    <div id="planner-empty" class="text-sm text-slate-500">Waiting for data…</div>
+                    <div id="planner-body" class="hidden">
+                        <!-- inputs -->
+                        <div class="planner-grid mb-4">
+                            <div class="planner-field">
+                                <label for="cp-hires">New hires / month</label>
+                                <input id="cp-hires" type="number" min="0" step="1" value="2" inputmode="numeric">
+                                <span class="unit">people joining per month</span>
+                            </div>
+                            <div class="planner-field">
+                                <label for="cp-depart">Departures / month</label>
+                                <input id="cp-depart" type="number" min="0" step="1" value="1" inputmode="numeric">
+                                <span class="unit">people leaving per month</span>
+                            </div>
+                            <div class="planner-field">
+                                <label>Net adds / month</label>
+                                <div class="kpi" style="padding:0.5rem 0.875rem"><span class="num" id="cp-net" style="font-size:1.5rem">–</span></div>
+                                <span class="unit">hires minus departures</span>
+                            </div>
+                        </div>
+
+                        <div class="cp-note mb-4">The hiring numbers above are an <strong>editable estimate</strong>. Aqua-Aerobics' real 2026 hiring rate &amp; office/cube/mini-cube mix live in the Epicor <em>AquaEmployeeStatus</em> report (intranet), not in this site — set them to your 2026 actuals (worst case = most hires) to see your true runway. <strong>Seat-type rule:</strong> Supervisor &amp; above → office (except Project/Product Managers, who take a cube unless supervising); HR / payroll → office (confidential); Project/Product Managers → cube; interns, contractors &amp; remote → mini-cube; everyone else → cube.</div>
+
+                        <!-- KPIs -->
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                            <div class="cp-kpi"><div class="n" id="cp-open">–</div><div class="c">Open stations today</div></div>
+                            <div class="cp-kpi"><div class="n" id="cp-regular">–</div><div class="c">Months → offices + cubes full</div><div class="sub" id="cp-regular-sub"></div></div>
+                            <div class="cp-kpi"><div class="n" id="cp-all">–</div><div class="c">Months → every desk full</div><div class="sub" id="cp-all-sub"></div></div>
+                            <div class="cp-kpi"><div class="n" id="cp-buffer">–</div><div class="c">Mini-cube buffer</div><div class="sub" id="cp-buffer-sub"></div></div>
+                        </div>
+
+                        <!-- chart -->
+                        <div class="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+                            <span class="font-semibold text-slate-700">Projected seats in use</span>
+                            <span class="inline-flex items-center gap-1.5"><svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#1f5fa8" stroke-width="2.5" /></svg> 2026 rate</span>
+                            <span class="inline-flex items-center gap-1.5"><svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3" /></svg> half rate</span>
+                            <span class="inline-flex items-center gap-1.5"><svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#f08c00" stroke-width="2" stroke-dasharray="2 3" /></svg> double rate</span>
+                        </div>
+                        <div id="cp-chart" class="w-full"></div>
+                        <p class="text-xs text-slate-500 mt-2" id="cp-chart-caption"></p>
+
+                        <!-- per-type pools -->
+                        <div class="tablewrap mt-5">
+                            <table class="ut">
+                                <thead>
+                                    <tr><th>Seat type</th><th class="numcol">Capacity</th><th class="numcol">Assigned</th><th class="numcol">Open</th><th>Seats</th></tr>
+                                </thead>
+                                <tbody id="cp-pools-tbody"></tbody>
+                                <tfoot id="cp-pools-tfoot"></tfoot>
+                            </table>
+                        </div>
+
+                        <!-- seat-type fit review -->
+                        <div class="mt-5">
+                            <div class="flex items-baseline gap-2 flex-wrap">
+                                <h3 class="text-sm font-semibold text-slate-800">Who's in the wrong kind of space?</h3>
+                                <span class="text-xs text-slate-500"><span id="fit-count">0</span> people sit in a seat type their role doesn't call for (per office / cube / mini-cube policy).</span>
+                            </div>
+                            <div id="fit-wrap" class="mt-2"></div>
+                            <div id="fit-list"></div>
+                        </div>
+                    </div>
+                </section>
+
                 <!-- 4. Floor plans -->
                 <section id="floorplans" class="ucard">
                     <h2>Floor plans</h2>
@@ -432,8 +723,7 @@
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span class="lg-dot" style="border-color:#1f3f8f"></span>Assigned</span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span class="lg-dot" style="border-color:#e0218a"></span>Open</span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span class="lg-dot" style="border-color:#f08c00"></span>Double-booked</span>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span class="lg-dot" style="border-color:#9a9a9a; border-style:dashed"></span>Duplicate label</span>
-                        <span class="text-xs text-slate-500 w-full sm:w-auto">Each seat number is circled by its status, so the number stays readable. Point at or tap a circle to see who is assigned. Larger circles are shared cubicle spaces with several stations.</span>
+                        <span class="text-xs text-slate-500 w-full sm:w-auto">Each seat number is circled by its status, so the number stays readable. Point at or tap a circle to see who is assigned. Larger circles are shared cubicle spaces with several stations, and the 169–173 / 178 / 179 / 303a / 304a / 403a spaces are mini cubes.</span>
                     </div>
                     <div id="plans" class="space-y-6"></div>
                 </section>
@@ -516,9 +806,9 @@
                     <summary class="cursor-pointer select-none text-sm font-semibold text-slate-700 hover:text-slate-900">How these numbers were built</summary>
                     <div class="text-sm text-slate-600 leading-relaxed space-y-2 mt-3">
                         <p><strong class="text-slate-800">Stations.</strong> A station is one desk. Most seat numbers on the floor plans are one station. The shared cubicle spaces 46, 162, 303a, 304a and 403a hold several stations each — their station counts come from <code>assets/utilization/seat-layout.json</code>, so they can be changed without touching this page.</p>
-                        <p><strong class="text-slate-800">Assigned, open, utilization.</strong> For each seat, assigned is the number of stations with someone in them (capped at the seat's station count), and open is what's left. Utilization is assigned ÷ stations, across all four floor plans.</p>
+                        <p><strong class="text-slate-800">Assigned, open, utilization.</strong> For each seat, <em>assigned</em> counts a station as in-use when someone's home seat is on it (capped at the seat's station count) — even if that person is remote, out, or the desk is physically empty that day. A reserved seat is not a spare one, so it stays counted as assigned. <em>Open</em> means no one's home seat is on it, so it's genuinely available. Utilization is assigned ÷ stations, across all four floor plans.</p>
                         <p><strong class="text-slate-800">Double-booked.</strong> A seat is double-booked when more people are assigned to it than it has stations. The people count can be higher than the assigned-station count because of these seats.</p>
-                        <p><strong class="text-slate-800">Duplicate labels.</strong> Seat numbers 174 and 175 on the 2nd Floor – Main plan are printed twice on the drawing. The duplicate labels are circled in dashed grey and left out of every count; people are assigned to the label that counts.</p>
+                        <p><strong class="text-slate-800">Seat types.</strong> Every numbered seat is classified as an <em>office</em> (single-occupant room), a <em>mini cube</em>, or a <em>cube</em> (open desk) in <code>assets/utilization/seat-layout.json</code> under <code>types</code>. The two bottom seats on the 2nd Floor – Main were mislabeled 174/175 on the drawing; they are really seats <strong>178</strong> and <strong>179</strong> and count as mini cubes. The big 1st-floor suite <strong>46</strong> holds 6 mini cubes, and 169–173, 303a, 304a and 403a are the other mini-cube spaces. Seat 177 is an office.</p>
                         <p><strong class="text-slate-800">Not numbered stations.</strong> Shop floor, field service, remote, CEO, CEO admin and lobby desk positions do not use a numbered station, so they show up under "Where everyone else is" and not in the floor-plan counts.</p>
                     </div>
                 </details>
@@ -688,8 +978,40 @@
                 .sort((a, b) => (a.emp.name || '').localeCompare(b.emp.name || ''));
             for (const f of followUp) f.name = (f.emp.name || '').trim();
 
+            // Seat-type pools (office / cube / mini-cube) from layout.types — drives the planner
+            const types = (layout && layout.types) || {};
+            const miniSet = new Set((types.miniCubes || []).map(s => s.toLowerCase()));
+            const officeSet = new Set((types.offices || []).map(s => s.toLowerCase()));
+            const pools = {
+                office: { stations: 0, assigned: 0, open: 0, seats: [] },
+                cube: { stations: 0, assigned: 0, open: 0, seats: [] },
+                mini: { stations: 0, assigned: 0, open: 0, seats: [] },
+            };
+            for (const st of seatStats) {
+                const k = st.seat.seat.toLowerCase();
+                const key = miniSet.has(k) ? 'mini' : officeSet.has(k) ? 'office' : 'cube';
+                const p = pools[key];
+                p.stations += st.seat.cap;
+                p.assigned += st.used;
+                p.open += st.open;
+                p.seats.push(st.seat.seat);
+            }
+
+            // Seat-type fit review — who is sitting in the wrong KIND of space vs our policy
+            const fitReview = [];
+            for (const st of seatStats) {
+                if (st.seat.plan === undefined) continue;
+                const k = st.seat.seat.toLowerCase();
+                const type = miniSet.has(k) ? 'mini' : officeSet.has(k) ? 'office' : 'cube';
+                for (const emp of st.people) {
+                    const expected = expectedSeatType(emp);
+                    if (expected !== type) fitReview.push({ emp, type, expected });
+                }
+            }
+            fitReview.sort((a, b) => (a.emp.name || '').localeCompare(b.emp.name || ''));
+
             return {
-                layout, seatStats, byArea, areaOrder,
+                layout, seatStats, byArea, areaOrder, pools, fitReview,
                 totals: { stations, assigned, open, utilization, peopleSeated, doubleSeats },
                 sharedList, staffList, followUp, others, peopleBySeat,
                 layoutFailed,
@@ -971,17 +1293,294 @@
             }
         }
 
+        // =====================================================
+        // Capacity planner (Step 3b)
+        // =====================================================
+        // Role → seat-type policy (from Aqua-Aerobics, 2026):
+        //   office   = Supervisor & above (except Project/Product Managers), or
+        //              roles handling confidential info (HR / payroll)
+        //   cube     = default; Project/Product Managers unless supervising others
+        //   mini     = interns, contractors, remote employees
+        function expectedSeatType(emp) {
+            const t = ' ' + (emp.title || '').toLowerCase() + ' ';
+            const d = ' ' + (emp.dept || '').toLowerCase() + ' ';
+            if (/\b(intern|contractor|contract|temporary|temp)\b/.test(t)) return 'mini';
+            if (/human resources|\bhr\b|payroll|personnel|recruit/.test(d + t)) return 'office';
+            if (/project manager|product manager/.test(t)) return 'cube';
+            if (/supervisor|manager|director|\bvp\b|vice president|president|chief|\bcoo\b|\bcfo\b|\bcto\b|\bceo\b|head of/.test(t)) return 'office';
+            return 'cube';
+        }
+        const TYPE_LABEL = { office: 'office', cube: 'cube', mini: 'mini-cube' };
+
+        function fmtMonths(x) {
+            if (!isFinite(x)) return 'never';
+            if (x < 1) return '<1 mo';
+            return Math.round(x) + ' mo';
+        }
+        function fmtMonthsPrecise(x) {
+            if (!isFinite(x)) return 'never';
+            if (x < 1) return 'under a month';
+            const v = Math.round(x * 10) / 10;
+            return (Number.isInteger(v) ? v : v.toFixed(1)) + (v === 1 ? ' month' : ' months');
+        }
+
+        function renderPlanner(m) {
+            const empty = document.getElementById('planner-empty');
+            const body = document.getElementById('planner-body');
+            if (!m || !m.pools) { empty.classList.remove('hidden'); body.classList.add('hidden'); return; }
+            empty.classList.add('hidden');
+            body.classList.remove('hidden');
+            updatePlanner(m);
+            renderFitReview(m);
+        }
+
+        function updatePlanner(m) {
+            const hires = Math.max(0, parseInt(document.getElementById('cp-hires').value, 10) || 0);
+            const depart = Math.max(0, parseInt(document.getElementById('cp-depart').value, 10) || 0);
+            const H = hires - depart;
+            const netEl = document.getElementById('cp-net');
+            netEl.textContent = (H >= 0 ? '+' : '') + H + '/mo';
+            netEl.style.color = H > 0 ? '' : (H < 0 ? '#2e9e4f' : '');
+
+            const office = m.pools.office, cube = m.pools.cube, mini = m.pools.mini;
+            const regularCap = office.stations + cube.stations;
+            const totalCap = regularCap + mini.stations;
+            const regularFree = office.open + cube.open;
+            const totalFree = m.totals.open;
+            const base = m.totals.assigned;
+
+            const monthsReg = H > 0 ? regularFree / H : Infinity;
+            const monthsAll = H > 0 ? totalFree / H : Infinity;
+            const bufferMonths = H > 0 ? Math.max(0, monthsAll - monthsReg) : Infinity;
+
+            document.getElementById('cp-open').textContent = String(totalFree);
+            setMonthKpi('cp-regular', monthsReg, regularFree, 'open office/cube seats now');
+            setMonthKpi('cp-all', monthsAll, totalFree, 'open seats now (incl. mini-cubes)');
+            document.getElementById('cp-buffer').textContent = fmtMonths(bufferMonths);
+            document.getElementById('cp-buffer-sub').textContent = mini.open + ' of ' + mini.stations + ' mini-cube stations open';
+
+            drawPlannerChart(m, { base, regularCap, totalCap, H, monthsReg, monthsAll, regularFree, totalFree });
+            renderPoolsTable(m);
+            document.getElementById('cp-chart-caption').textContent =
+                (H > 0
+                    ? 'At a net ' + H + '/month, offices + cubes run out after ~' + fmtMonthsPrecise(monthsReg) +
+                      ', then the mini-cube buffer buys ~' + fmtMonthsPrecise(bufferMonths) + ' more (every desk full ~' + fmtMonthsPrecise(monthsAll) + ').'
+                    : 'At a net ' + (H) + '/month there is ' + (H < 0 ? 'shrinking headcount — seats are opening up, not filling.' : 'no net growth, so no capacity crunch at this rate.');
+        }
+
+        function setMonthKpi(id, months, free, label) {
+            document.getElementById(id).textContent = fmtMonths(months);
+            document.getElementById(id + '-sub').textContent = free + ' ' + label;
+        }
+
+        function renderPoolsTable(m) {
+            const tbody = document.getElementById('cp-pools-tbody');
+            const tfoot = document.getElementById('cp-pools-tfoot');
+            tbody.textContent = ''; tfoot.textContent = '';
+            const rows = [
+                ['Offices', m.pools.office, 'single-occupant rooms — Supervisor & above, HR, payroll'],
+                ['Cubes', m.pools.cube, 'open desks — everyone else, Project/Product Managers'],
+                ['Mini-cubes', m.pools.mini, 'shared mini-cube spaces — interns, contractors, remote'],
+            ];
+            for (const [label, p, note] of rows) {
+                const tr = document.createElement('tr');
+                const td0 = el('td', 'font-semibold text-slate-800', label);
+                td0.title = note;
+                tr.appendChild(td0);
+                tr.appendChild(el('td', 'numcol', String(p.stations)));
+                tr.appendChild(el('td', 'numcol', String(p.assigned)));
+                tr.appendChild(el('td', 'numcol', String(p.open)));
+                tr.appendChild(el('td', 'numcol', String(p.seats.length)));
+                tbody.appendChild(tr);
+            }
+            const tr = document.createElement('tr');
+            tr.appendChild(el('td', 'font-bold text-slate-900', 'Total'));
+            tr.appendChild(el('td', 'numcol', String(m.totals.stations)));
+            tr.appendChild(el('td', 'numcol', String(m.totals.assigned)));
+            tr.appendChild(el('td', 'numcol', String(m.totals.open)));
+            tr.appendChild(el('td', 'numcol', String(m.seatStats.length)));
+            tfoot.appendChild(tr);
+        }
+
+        function renderFitReview(m) {
+            const list = document.getElementById('fit-list');
+            const count = document.getElementById('fit-count');
+            const wrap = document.getElementById('fit-wrap');
+            if (!list || !wrap) return;
+            list.textContent = '';
+            const list2 = (m.fitReview || []).slice(0, 40);
+            count.textContent = String((m.fitReview || []).length);
+            if (!list2.length) {
+                const p = el('p', 'text-sm text-slate-500', 'Everyone is sitting in the kind of space their role calls for. ');
+                wrap.appendChild(p);
+                return;
+            }
+            for (const r of list2) {
+                const row = el('div', 'flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm py-1 border-b border-slate-100');
+                row.appendChild(el('span', 'font-medium text-slate-800', r.emp.name || 'Employee'));
+                if (r.emp.title) row.appendChild(el('span', 'text-slate-500', '· ' + r.emp.title));
+                const badge = el('span', 'fit-badge', 'in ' + TYPE_LABEL[r.type]);
+                row.appendChild(badge);
+                row.appendChild(el('span', 'text-slate-400', '→ rule says ' + TYPE_LABEL[r.expected]));
+                list.appendChild(row);
+            }
+            if ((m.fitReview || []).length > list2.length) {
+                list.appendChild(el('p', 'text-xs text-slate-400 mt-1', '…and ' + ((m.fitReview.length) - list2.length) + ' more in the CSV report.'));
+            }
+        }
+
+        // ---- SVG chart helpers (plain SVG, no library) ----
+        function svgEl(tag, attrs) {
+            const e = document.createElementNS(SVG_NS, tag);
+            for (const k in (attrs || {})) e.setAttribute(k, String(attrs[k]));
+            return e;
+        }
+        function svgText(svg, x, y, text, fill, anchor, weight) {
+            const t = svgEl('text', { x, y, 'text-anchor': anchor || 'start', 'font-size': 11, fill, 'font-weight': weight || 600 });
+            t.textContent = text;
+            svg.appendChild(t);
+        }
+        function niceTicks(min, max, n) {
+            const span = max - min;
+            if (span <= 0) return [min];
+            const step0 = span / n;
+            const mag = Math.pow(10, Math.floor(Math.log10(step0)));
+            const norm = step0 / mag;
+            let step;
+            if (norm < 1.5) step = 1; else if (norm < 3) step = 2; else if (norm < 7) step = 5; else step = 10;
+            step *= mag;
+            const start = Math.ceil(min / step) * step;
+            const ticks = [];
+            for (let v = start; v <= max + 1e-9; v += step) ticks.push(Math.round(v * 1000) / 1000);
+            return ticks;
+        }
+
+        function drawPlannerChart(m, d) {
+            const host = document.getElementById('cp-chart');
+            host.textContent = '';
+            host.style.position = 'relative';
+
+            const W = 720, Hh = 300;
+            const M = { l: 46, r: 14, t: 20, b: 34 };
+            const pw = W - M.l - M.r, ph = Hh - M.t - M.b;
+            const base = d.base, regularCap = d.regularCap, totalCap = d.totalCap, H = d.H;
+
+            const horizon = H > 0 ? Math.min(Math.max((d.totalFree / H) * 1.25 + 2, 8), 60) : 24;
+            const yMax = (Math.max(totalCap, base + H * horizon) * 1.06) || 1;
+
+            const xOf = t => M.l + (t / horizon) * pw;
+            const yOf = v => M.t + ph - (v / yMax) * ph;
+
+            const svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + Hh, width: '100%' });
+            svg.style.width = '100%';
+            svg.style.height = 'auto';
+            svg.setAttribute('role', 'img');
+            svg.setAttribute('aria-label', 'Projected seats in use over time against office, cube and mini-cube capacity');
+
+            // gridlines + axes
+            for (const v of niceTicks(0, yMax, 5)) {
+                const y = yOf(v);
+                svg.appendChild(svgEl('line', { x1: M.l, y1: y, x2: M.l + pw, y2: y, stroke: '#eef2f7', 'stroke-width': 1 }));
+                const lab = svgEl('text', { x: M.l - 8, y: y + 3, 'text-anchor': 'end', 'font-size': 11, fill: '#64748b' });
+                lab.textContent = v;
+                svg.appendChild(lab);
+            }
+            for (const t of niceTicks(0, horizon, 6)) {
+                const x = xOf(t);
+                svg.appendChild(svgEl('line', { x1: x, y1: M.t, x2: x, y2: M.t + ph, stroke: '#f6f8fb', 'stroke-width': 1 }));
+                const lab = svgEl('text', { x: x, y: M.t + ph + 16, 'text-anchor': 'middle', 'font-size': 11, fill: '#64748b' });
+                lab.textContent = Math.round(t) + ' mo';
+                svg.appendChild(lab);
+            }
+
+            // mini-cube buffer band (between regular capacity and total capacity)
+            if (totalCap > regularCap) {
+                const yTop = yOf(totalCap), yBot = yOf(regularCap);
+                svg.appendChild(svgEl('rect', { x: M.l, y: yTop, width: pw, height: Math.max(0, yBot - yTop), fill: '#2e9e4f', opacity: 0.13 }));
+            }
+            // capacity reference lines
+            svg.appendChild(svgEl('line', { x1: M.l, y1: yOf(regularCap), x2: M.l + pw, y2: yOf(regularCap), stroke: '#2e9e4f', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }));
+            svg.appendChild(svgEl('line', { x1: M.l, y1: yOf(totalCap), x2: M.l + pw, y2: yOf(totalCap), stroke: '#1d6b39', 'stroke-width': 1.5 }));
+            svgText(svg, M.l + 6, yOf(totalCap) - 6, 'all desks: ' + totalCap, '#1d6b39', 'start', 600);
+            svgText(svg, M.l + 6, yOf(regularCap) - 6, 'offices + cubes: ' + regularCap, '#2e9e4f', 'start', 600);
+
+            // projected seats-in-use line
+            const endVal = base + H * horizon;
+            svg.appendChild(svgEl('line', { x1: xOf(0), y1: yOf(base), x2: xOf(horizon), y2: yOf(Math.min(endVal, yMax)), stroke: '#1f5fa8', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+            // start dot (now)
+            svg.appendChild(svgEl('circle', { cx: xOf(0), cy: yOf(base), r: 4.5, fill: '#1f5fa8', stroke: '#fff', 'stroke-width': 1.5 }));
+
+            // crossover markers + direct labels
+            if (H > 0) {
+                if (d.monthsReg <= horizon) {
+                    svg.appendChild(svgEl('circle', { cx: xOf(d.monthsReg), cy: yOf(regularCap), r: 5, fill: '#fff', stroke: '#1f5fa8', 'stroke-width': 2.5 }));
+                    svgText(svg, xOf(d.monthsReg), yOf(regularCap) - 10, 'full ~' + Math.round(d.monthsReg) + ' mo', '#0f172a', 'middle', 700);
+                }
+                if (d.monthsAll > 0 && d.monthsAll <= horizon) {
+                    svg.appendChild(svgEl('circle', { cx: xOf(d.monthsAll), cy: yOf(totalCap), r: 5, fill: '#fff', stroke: '#1f5fa8', 'stroke-width': 2.5 }));
+                    svgText(svg, xOf(d.monthsAll), yOf(totalCap) + 16, 'full ~' + Math.round(d.monthsAll) + ' mo', '#0f172a', 'middle', 700);
+                }
+            }
+
+            // hover: crosshair + tooltip
+            const cross = svgEl('line', { x1: 0, y1: M.t, x2: 0, y2: M.t + ph, stroke: '#94a3b8', 'stroke-width': 1, 'stroke-dasharray': '4 3', visibility: 'hidden' });
+            svg.appendChild(cross);
+            const capture = svgEl('rect', { x: M.l, y: M.t, width: pw, height: ph, fill: 'transparent', 'pointer-events': 'all' });
+            svg.appendChild(capture);
+
+            const tip = document.createElement('div');
+            tip.style.cssText = 'position:absolute;display:none;pointer-events:none;background:#0f172a;color:#f8fafc;padding:6px 9px;border-radius:8px;font-size:12px;line-height:1.35;box-shadow:0 6px 20px rgba(15,23,42,.28);max-width:220px;white-space:normal;z-index:20';
+            host.appendChild(tip);
+
+            function onMove(evt) {
+                const rect = svg.getBoundingClientRect();
+                const vx = (evt.clientX - rect.left) * (W / rect.width);
+                const t = Math.max(0, Math.min(horizon, ((vx - M.l) / pw) * horizon));
+                const cx = xOf(t);
+                cross.setAttribute('x1', cx); cross.setAttribute('x2', cx);
+                cross.setAttribute('visibility', 'visible');
+                const val = base + H * t;
+                let status = 'under capacity';
+                if (val > totalCap) status = 'over full capacity — need more space';
+                else if (val > regularCap) status = 'using the mini-cube buffer';
+                const l1 = document.createElement('div');
+                l1.style.cssText = 'font-weight:600';
+                l1.textContent = (t < 0.5 ? 'now' : Math.round(t) + ' mo from now') + ' · ' + Math.round(val) + ' seats in use';
+                const l2 = document.createElement('div');
+                l2.style.color = '#cbd5e1';
+                l2.textContent = status;
+                tip.textContent = '';
+                tip.appendChild(l1); tip.appendChild(l2);
+                tip.style.display = 'block';
+                const hostRect = host.getBoundingClientRect();
+                let lx = evt.clientX - hostRect.left + 12;
+                let ly = evt.clientY - hostRect.top + 14;
+                const tw = tip.offsetWidth, th = tip.offsetHeight;
+                if (lx + tw > hostRect.width) lx = evt.clientX - hostRect.left - tw - 12;
+                tip.style.left = Math.max(4, lx) + 'px';
+                tip.style.top = Math.max(4, Math.min(ly, hostRect.height - th - 4)) + 'px';
+            }
+            capture.addEventListener('pointermove', onMove);
+            capture.addEventListener('pointerenter', onMove);
+            capture.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); tip.style.display = 'none'; });
+
+            host.appendChild(svg);
+        }
+
         function renderAll() {
             if (!layoutReady) return;
             model = computeModel();
             renderSummary(model);
             renderKpis(model);
             renderByArea(model);
+            renderPlanner(model);
             renderPlans(model);
             renderOpenSeats(model);
             renderShared(model);
             renderStaff(model);
             renderFollowUp(model);
+            const pd = document.getElementById('print-date');
+            if (pd) pd.textContent = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
             loadingOverlay.classList.add('hidden');
             loadingOverlay.classList.remove('flex', 'flex-col');
             reportEl.classList.remove('hidden');
@@ -1021,6 +1620,86 @@
             downloadCSV('needs-a-seat-or-a-fix.csv',
                 ['name', 'department', 'title', 'issue', 'aqualocator value'],
                 model.followUp.map(f => [f.emp.name || 'Employee', f.emp.dept || '', f.emp.title || '', f.type, f.raw]));
+        }
+
+        // Full multi-section report export (Excel opens each block as its own table)
+        function csvReport() {
+            if (!model) return;
+            const m = model;
+            const L = [];
+            const push = (...cells) => L.push(cells.map(csvEscape).join(','));
+            const blank = () => L.push('');
+            const dt = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+            push('Cubicle Utilization Report');
+            push('Aqua-Aerobic Systems — Loves Park HQ');
+            push('Generated', dt);
+            push('Source', 'AQUALocator (employee directory) · seat-layout.json');
+            blank();
+
+            push('Summary');
+            push('metric', 'value');
+            push('Total stations', m.totals.stations);
+            push('Assigned', m.totals.assigned);
+            push('Open', m.totals.open);
+            push('Utilization %', m.totals.utilization.toFixed(1) + '%');
+            push('Double-booked seats', m.totals.doubleSeats);
+            push('People seated', m.totals.peopleSeated);
+            blank();
+
+            push('Seat types');
+            push('type', 'capacity (stations)', 'assigned', 'open', 'seats');
+            push('Offices', m.pools.office.stations, m.pools.office.assigned, m.pools.office.open, m.pools.office.seats.length);
+            push('Cubes', m.pools.cube.stations, m.pools.cube.assigned, m.pools.cube.open, m.pools.cube.seats.length);
+            push('Mini-cubes', m.pools.mini.stations, m.pools.mini.assigned, m.pools.mini.open, m.pools.mini.seats.length);
+            blank();
+
+            push('By area');
+            push('area', 'stations', 'assigned', 'open', 'utilization %', 'people');
+            for (const a of m.areaOrder) {
+                const i = m.byArea.get(a);
+                const pct = i.stations > 0 ? ((i.assigned / i.stations) * 100).toFixed(1) + '%' : '';
+                push(a, i.stations, i.assigned, i.open, pct, i.people);
+            }
+            push('TOTAL', m.totals.stations, m.totals.assigned, m.totals.open, m.totals.utilization.toFixed(1) + '%', m.totals.peopleSeated);
+            blank();
+
+            push('Open seats by area');
+            push('area', 'open', 'seats');
+            for (const a of m.areaOrder) {
+                const i = m.byArea.get(a);
+                const seats = i.openSeats.map(st => st.seat.cap > 1 ? st.seat.seat + ' (' + st.open + ' of ' + st.seat.cap + ')' : st.seat.seat).join('; ');
+                push(a, i.open, seats);
+            }
+            blank();
+
+            push('Shared & double-booked seats');
+            push('seat', 'area', 'type', 'stations', 'people', 'names');
+            for (const r of m.sharedList) {
+                push(r.st.seat.seat, r.st.seat.area, r.type, r.st.seat.cap, r.st.count, r.st.people.map(p => p.name || 'Employee').join('; '));
+            }
+            blank();
+
+            push('Needs a seat or a fix');
+            push('name', 'department', 'title', 'issue', 'aqualocator value');
+            for (const f of m.followUp) {
+                push(f.emp.name || 'Employee', f.emp.dept || '', f.emp.title || '', f.type, f.raw);
+            }
+            blank();
+
+            push('Seat-type fit (role vs. current seat kind)');
+            push('name', 'title', 'currently in', 'policy says');
+            for (const r of (m.fitReview || [])) {
+                push(r.emp.name || 'Employee', r.emp.title || '', r.type, r.expected);
+            }
+
+            const blob = new Blob([L.join('\n')], { type: 'text/csv;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cubicle-utilization-report.csv';
+            a.click();
+            URL.revokeObjectURL(url);
         }
 
         // =====================================================
@@ -1112,6 +1791,15 @@
         // --- CSV buttons ---
         document.getElementById('csv-shared').addEventListener('click', csvShared);
         document.getElementById('csv-followup').addEventListener('click', csvFollowUp);
+        document.getElementById('csv-report').addEventListener('click', csvReport);
+        document.getElementById('btn-pdf').addEventListener('click', () => window.print());
+
+        // --- Planner inputs (live re-project on change) ---
+        const cpHires = document.getElementById('cp-hires');
+        const cpDepart = document.getElementById('cp-depart');
+        const onPlannerInput = () => { if (model) updatePlanner(model); };
+        cpHires.addEventListener('input', onPlannerInput);
+        cpDepart.addEventListener('input', onPlannerInput);
 
         // --- Boot ---
         loadLayout();
