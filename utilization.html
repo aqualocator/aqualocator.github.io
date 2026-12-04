@@ -874,14 +874,16 @@
                         <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Seat type</span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><svg
                                 width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><rect x="1.5" y="1.5"
-                                    width="12" height="12" rx="2.5" fill="none" stroke="#475569"
+                                    width="12" height="12" rx="2.5" fill="#475569" fill-opacity="0.14" stroke="#475569"
                                     stroke-width="2" /></svg>Office</span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><svg
                                 width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><circle cx="7.5" cy="7.5"
-                                    r="5.5" fill="none" stroke="#475569" stroke-width="2" /></svg>Cubicle</span>
+                                    r="5.5" fill="#475569" fill-opacity="0.14" stroke="#475569"
+                                    stroke-width="2" /></svg>Cubicle</span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><svg
                                 width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><polygon points="7.5,1.5 1.5,13 13.5,13"
-                                    fill="none" stroke="#475569" stroke-width="2" /></svg>Mini cubicle</span>
+                                    fill="#475569" fill-opacity="0.14" stroke="#475569"
+                                    stroke-width="2" /></svg>Mini cubicle</span>
                         <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 sm:ml-2">Status</span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><span
                                 class="lg-dot" style="border-color:#1f3f8f"></span>Assigned</span>
@@ -1467,7 +1469,8 @@
                     if (st.seat.cap > 1 && !dupe) r = r * 1.4;
                     const c = seatShape(type, st.seat.x, st.seat.y, r);
                     if (dupe) c.setAttribute('stroke-dasharray', '6 4');
-                    c.setAttribute('fill', 'none');
+                    c.setAttribute('fill', color);
+                    c.setAttribute('fill-opacity', '0.16');
                     c.setAttribute('stroke', color);
                     c.setAttribute('stroke-width', String(w));
                     c.setAttribute('pointer-events', 'all');
