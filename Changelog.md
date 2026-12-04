@@ -1,9 +1,19 @@
-# Changelog
+commi# Changelog
 
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [3.14] - 2026-12-04
+
+### Added
+- **Live hiring-rate generator** — `data/hiring-2026.json` (the 2026 actuals, monthly breakdown, peak month), `data/seed-hiring.mjs` (writes `data/hiring-<year>.json` docs to the Firestore `artifacts/{app}/public/data/hiring` collection via a service account — anonymous auth can read but not write), and `.github/workflows/update-hiring.yml` (daily at 6 AM Central / 11:00 UTC, plus manual dispatch from the Actions tab). The utilization page now reads live rates from Firestore; add `hiring-2027.json` next year and the newest is picked up automatically.
+- **Source link on live rate** (`utilization.html`) — "Source: Hiring rates & employee status (opens in a new tab)" link to the AquaEmployeeStatus SSRS report now sits under the live hiring-rate line.
+- **Pulsating live indicator** (`utilization.html`) — the green live dot pulses while on live data; the amber fallback dot stays solid.
+
+### Changed
+- **Planner header** (`utilization.html`) — removed the standalone "Hiring rates & employee status" sentence under the Capacity planner header; the source link now lives in the live-rate box instead.
 
 ## [3.13] - 2026-12-04
 
