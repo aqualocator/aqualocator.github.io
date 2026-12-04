@@ -1,0 +1,23 @@
+{
+  "year": 2026,
+  "asOf": "2026-12",
+  "hires": 61,
+  "departures": 25,
+  "months": 12,
+  "peakHires": 12,
+  "peakMonth": "2026-06",
+  "byMonth": [
+    { "month": "2026-01", "hires": 7, "departures": 6 },
+    { "month": "2026-02", "hires": 2, "departures": 1 },
+    { "month": "2026-03", "hires": 6, "departures": 2 },
+    { "month": "2026-04", "hires": 7, "departures": 1 },
+    { "month": "2026-05", "hires": 7, "departures": 2 },
+    { "month": "2026-06", "hires": 12, "departures": 1 },
+    { "month": "2026-07", "hires": 4, "departures": 5 },
+    { "month": "2026-08", "hires": 7, "departures": 4 },
+    { "month": "2026-09", "hires": 1, "departures": 0 },
+    { "month": "2026-10", "hires": 7, "departures": 1 },
+    { "month": "2026-11", "hires": 1, "departures": 2 },
+    { "month": "2026-12", "hires": 0, "departures": 0 }
+  ]
+}

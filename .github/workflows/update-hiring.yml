@@ -1,0 +1,31 @@
+name: Update hiring rate
+
+on:
+  schedule:
+    - cron: '0 7 * * *'   # Daily at 7 AM UTC (2 AM Central)
+  workflow_dispatch:        # Also runnable manually from GitHub Actions tab
+
+jobs:
+  update-hiring:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install firebase-admin
+        run: npm install firebase-admin
+
+      - name: Seed hiring docs into Firestore
+        env:
+          # The service-account JSON key (NOT a base64 string) — Firestore
+          # anonymous auth can read but not write, so writes need this.
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: node data/seed-hiring.mjs
