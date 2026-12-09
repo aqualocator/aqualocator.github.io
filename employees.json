@@ -56,6 +56,15 @@
     "email": "DAnderson@aqua-aerobic.com"
   },
   {
+    "name": "Jordan Anderson ",
+    "First": "Jordan",
+    "Last": "Anderson ",
+    "title": "Field Service Specialist",
+    "ext": "1367",
+    "dept": "Field Services",
+    "email": "janderson@aqua-aerobic.com"
+  },
+  {
     "name": "Andrea Andrew",
     "First": "Andrea",
     "Last": "Andrew",
@@ -511,6 +520,15 @@
     "email": "mdelossantos@aqua-aerobic.com"
   },
   {
+    "name": "Mike Dean",
+    "First": "Mike",
+    "Last": "Dean",
+    "title": "Field Service Specialist",
+    "ext": "1350",
+    "dept": "Field Services",
+    "email": "mdean@aqua-aerobic.com"
+  },
+  {
     "name": "Harry DeBruler",
     "First": "Harry",
     "Last": "DeBruler",
@@ -894,6 +912,15 @@
     "ext": "6204",
     "dept": "Operations",
     "email": "Jhamilton@aqua-aerobic.com"
+  },
+  {
+    "name": "Joshua Hardy",
+    "First": "Joshua",
+    "Last": "Hardy",
+    "title": "Associate Application Engineer",
+    "ext": "6207",
+    "dept": "Applications Engineering",
+    "email": "jhardy@aqua-aerobic.com"
   },
   {
     "name": "Joshuah Harris",
@@ -1721,6 +1748,15 @@
     "email": "MMilligan@aqua-aerobic.com"
   },
   {
+    "name": "Jim Moody ",
+    "First": "Jim",
+    "Last": "Moody ",
+    "title": "Rental Sales Account Manager",
+    "ext": "4489",
+    "dept": "AfterMarket Sales",
+    "email": "jmoody@aqua-aerobic.com"
+  },
+  {
     "name": "Quentin Morehouse",
     "First": "Quentin",
     "Last": "Morehouse",
@@ -2214,6 +2250,15 @@
     "ext": "4497",
     "dept": "Applications Engineering",
     "email": "NSchiavo@aqua-aerobic.com"
+  },
+  {
+    "name": " AJ Schissel ",
+    "First": " AJ",
+    "Last": "Schissel ",
+    "title": "Application Engineer",
+    "ext": "4161",
+    "dept": "AfterMarket Sales",
+    "email": "aschissel@aqua-aerobic.com"
   },
   {
     "name": "Mike Schmitz",
