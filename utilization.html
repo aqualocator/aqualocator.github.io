@@ -2949,9 +2949,46 @@
                         .text('Floor plan - ' + plan.area, M, doc.y);
                     doc.y += 18;
                     doc.font('Helvetica').fontSize(8.5).fillColor(PDFC.muted)
-                        .text(info.assigned + ' assigned · ' + info.open + ' open · shape = seat type (square office, circle cubicle, triangle mini cubicle) · ring color = status',
-                            M, doc.y, { width: contentW });
+                        .text(info.assigned + ' assigned · ' + info.open + ' open', M, doc.y, { width: contentW });
                     doc.y += 16;
+                    // Legend row, same encodings as the on-page legend: slate shapes
+                    // carry the seat type, hollow colored rings carry the status.
+                    const lgY = doc.y;
+                    let lx = M;
+                    const lgLabel = (text) => {
+                        doc.font('Helvetica-Bold').fontSize(7).fillColor('#64748b')
+                            .text(text.toUpperCase(), lx, lgY + 3, { lineBreak: false });
+                        lx += doc.widthOfString(text.toUpperCase()) + 8;
+                    };
+                    const lgItem = (label) => {
+                        doc.font('Helvetica').fontSize(8).fillColor('#475569')
+                            .text(label, lx, lgY + 3, { lineBreak: false });
+                        lx += doc.widthOfString(label) + 14;
+                    };
+                    const lgGlyph = (type) => {
+                        const cx = lx + 7, cy = lgY + 7;
+                        seatRingPath(type, cx, cy, 5.5);
+                        doc.fillOpacity(0.14).fillColor('#475569').fill();
+                        doc.fillOpacity(1);
+                        seatRingPath(type, cx, cy, 5.5);
+                        doc.lineWidth(1.4).strokeColor('#475569').stroke();
+                        lx += 19;
+                    };
+                    const lgRing = (color, label) => {
+                        doc.circle(lx + 7, lgY + 7, 5.5);
+                        doc.lineWidth(2.4).strokeColor(color).stroke();
+                        lx += 19;
+                        lgItem(label);
+                    };
+                    lgLabel('Seat type');
+                    lgGlyph('office'); lgItem('Office');
+                    lgGlyph('cube'); lgItem('Cubicle');
+                    lgGlyph('mini'); lgItem('Mini cubicle');
+                    lgLabel('Status');
+                    lgRing(RING_COLORS.assigned, 'Assigned');
+                    lgRing(RING_COLORS.open, 'Open');
+                    lgRing(RING_COLORS.double, 'Double-booked');
+                    doc.y = lgY + 20;
                     const ratio = (plan.height || 3) / (plan.width || 4);
                     let w = contentW, hh = w * ratio;
                     const maxH = pageBottom() - doc.y - 8;

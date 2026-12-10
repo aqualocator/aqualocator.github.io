@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.15.4] - 2026-12-10
+
+### Added
+- **Legend on each PDF floor-plan page** (`utilization.html`) - Every floor plan page now carries the same legend row as the on-page legend: a "Seat type" group with slate shape glyphs (rounded square office, circle cubicle, triangle mini cubicle) and a "Status" group with hollow colored rings (assigned, open, double-booked), drawn above the map in pdfkit vectors.
+
+### Changed
+- **Floor-plan stat line** (`utilization.html`) - The stat line under each map title now shows only "N assigned · M open"; the "shape = seat type ... ring color = status" sentence is gone because the new legend explains both encodings.
+
 ## [3.15.3] - 2026-12-10
 
 ### Fixed
