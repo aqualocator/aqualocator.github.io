@@ -1,9 +1,20 @@
-commi# Changelog
+# Changelog
 
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [3.15] - 2026-12-10
+
+### Added
+- **In-browser PDF report** (`utilization.html`) - the "PDF report" button in the export bar now builds `cubicle-utilization-report.pdf` entirely in the browser with PDFKit (browser build, loaded from CDN): letter-size pages with a repeating header (logo, title, generated stamp, data source), KPI tiles, section rules, zebra-striped tables, callout boxes, assigned-vs-open area bars, the capacity planner chart, and one page per floor plan, with "Page X of Y" stamped on every page. If generation fails for any reason, it falls back to the browser's print dialog.
+
+### Changed
+- **Punctuation cleanup** (repo-wide) - all em dashes replaced with plain hyphens in user-facing text, code comments, and documentation.
+
+### Fixed
+- **PDF report crash** (`utilization.html`) - clicking "PDF report" threw `RangeError: Maximum call stack size exceeded` before any PDF was produced. pdfkit's line wrapper paginates text drawn below the bottom page margin, which re-fired the `pageAdded` event, redrew the header, and looped forever on the footer and page-number lines. Those fixed-position footer lines now draw without the `width`/`align` options (measured with `widthOfString` for right alignment), so no pagination check runs at the page bottom.
 
 ## [3.14] - 2026-12-04
 
