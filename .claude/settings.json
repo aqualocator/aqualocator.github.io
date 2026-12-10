@@ -8,7 +8,10 @@
       "Bash(node data/seed-hiring.mjs)",
       "Bash(echo \"exit: $?\")",
       "Bash(git version *)",
-      "Bash(curl -sI \"https://cdn.jsdelivr.net/npm/pdfkit@0.15.1/js/pdfkit.standalone.min.js\")"
+      "Bash(curl -sI \"https://cdn.jsdelivr.net/npm/pdfkit@0.15.1/js/pdfkit.standalone.min.js\")",
+      "Read(//tmp/pdfkit-inspect/**)",
+      "Read(//c/tmp/pdfkit-inspect/**)",
+      "Read(//c/Users/CKonkol/AppData/Local/Temp/pdfkit-inspect/**)"
     ],
     "additionalDirectories": [
       "C:\\Users\\CKonkol\\AppData\\Local\\Temp\\pdfkit-repro"

@@ -2495,7 +2495,11 @@
             try {
                 const r = await fetch(url, { cache: 'no-store' });
                 if (!r.ok) return null;
-                return new Uint8Array(await r.arrayBuffer());
+                // Return the raw ArrayBuffer, not a Uint8Array wrapper: pdfkit's
+                // PDFImage.open accepts a Buffer, an ArrayBuffer, or a data URL, but
+                // a bare Uint8Array falls through to a file-path read and throws,
+                // which the callers below silently swallow (blank images).
+                return await r.arrayBuffer();
             } catch { return null; }
         }
 

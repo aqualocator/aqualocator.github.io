@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.15.2] - 2026-12-10
+
+### Fixed
+- **Floor plan images and header logo missing from the PDF** (`utilization.html`) - pages 5-8 rendered the title and stat line but a blank map area, and the header carried no logo. `fetchBytes` returned a `Uint8Array`, but pdfkit's image loader only accepts a `Buffer`, an `ArrayBuffer`, or a data URL; a bare `Uint8Array` fell through to a file-path read and threw, which the callers silently swallowed. `fetchBytes` now returns the raw `ArrayBuffer` from the fetch response. Verified in the Node harness: image XObjects embed, 8 pages, no crash.
+
 ## [3.15.1] - 2026-12-10
 
 ### Fixed
