@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.15.3] - 2026-12-10
+
+### Fixed
+- **PDF floor maps no longer match the webpage render** (`utilization.html`) - The PDF embedded only the bare base PNG (baked-in green seat numbers, no status information) while the webpage draws an SVG overlay on top of the same map. The PDF now draws the same overlay as pdfkit vectors on top of each embedded map: shape = seat type (rounded square office, circle cubicle, triangle mini cubicle), ring color = status (assigned, open, double-booked, duplicate seat), with the light tinted fill and per-plan radii/stroke widths scaled from the plan's viewBox pixels into the image, so rings sit exactly on the baked-in seat numbers. The stat line under each map title explains the encodings. Note: pdfkit has no dash API, so the duplicate-seat ring (dashed gray on the webpage) draws solid gray in the PDF. Verified in a Node harness against the real `floor1-main.png`: rings align with the seat numbers across all three colors and shapes.
+
 ## [3.15.2] - 2026-12-10
 
 ### Fixed

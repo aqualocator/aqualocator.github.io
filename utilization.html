@@ -2924,6 +2924,22 @@
                 }
 
                 // ================= Floor plans (one per page) =================
+                // Same marker geometry as the on-page SVG (seatShape): square with
+                // rounded corners = office, circle = cubicle, triangle = mini cubicle.
+                const seatRingPath = (type, cx, cy, r) => {
+                    if (type === 'office') {
+                        const q = r * 0.92;
+                        doc.roundedRect(cx - q, cy - q, q * 2, q * 2, Math.min(6, q * 0.35));
+                    } else if (type === 'mini') {
+                        const R = r * 1.12;
+                        doc.moveTo(cx, cy - R)
+                            .lineTo(cx - R * 0.92, cy + R * 0.62)
+                            .lineTo(cx + R * 0.92, cy + R * 0.62)
+                            .closePath();
+                    } else {
+                        doc.circle(cx, cy, r);
+                    }
+                };
                 for (const plan of (m.layout ? m.layout.plans : [])) {
                     const img = await fetchBytes(plan.image);
                     if (!img) continue;
@@ -2940,7 +2956,34 @@
                     let w = contentW, hh = w * ratio;
                     const maxH = pageBottom() - doc.y - 8;
                     if (hh > maxH) { hh = maxH; w = hh / ratio; }
-                    try { doc.image(img, M + (contentW - w) / 2, doc.y, { width: w, height: hh }); } catch { /* skip unreadable image */ }
+                    const ix = M + (contentW - w) / 2;
+                    const iy = doc.y;
+                    try { doc.image(img, ix, iy, { width: w, height: hh }); } catch { /* skip unreadable image */ }
+                    // Seat rings on top of the base image, mirroring the webpage's
+                    // SVG overlay: shape = seat type, ring color = status, tinted fill.
+                    // Radii and stroke widths scale from viewBox pixels into the image.
+                    // pdfkit has no dash API, so double-booked-by-two rings draw solid.
+                    const spec = RING_SPECS[plan.id] || { r: 22, w: 4 };
+                    const sc = w / (plan.width || 1);
+                    for (const st of m.seatStats) {
+                        if (st.seat.plan !== plan.id) continue;
+                        const type = (m.seatType && m.seatType.get(st.seat.seat.toLowerCase())) || 'cube';
+                        const dupe = st.status === 'dupe';
+                        let color = RING_COLORS.assigned;
+                        if (st.status === 'open') color = RING_COLORS.open;
+                        else if (st.status === 'double') color = RING_COLORS.double;
+                        else if (dupe) color = RING_COLORS.dupe;
+                        let r = spec.r;
+                        if (st.seat.cap > 1 && !dupe) r = r * 1.4;
+                        const cx = ix + st.seat.x * sc;
+                        const cy = iy + st.seat.y * sc;
+                        const rr = r * sc;
+                        seatRingPath(type, cx, cy, rr);
+                        doc.fillOpacity(0.16).fillColor(color).fill();
+                        doc.fillOpacity(1);
+                        seatRingPath(type, cx, cy, rr);
+                        doc.lineWidth(spec.w * sc).strokeColor(color).stroke();
+                    }
                     doc.y += hh + 12;
                 }
 
