@@ -7,7 +7,8 @@
       "Read(//c/Users/CKonkol/AppData/Local/Temp/claude/bundled-skills/2.1.334/1a70e49b21709dc3b5be8b0d85b772d6/dataviz/references/**)",
       "Bash(node data/seed-hiring.mjs)",
       "Bash(echo \"exit: $?\")",
-      "Bash(git version *)"
+      "Bash(git version *)",
+      "Bash(curl -sI \"https://cdn.jsdelivr.net/npm/pdfkit@0.15.1/js/pdfkit.standalone.min.js\")"
     ]
   }
 }

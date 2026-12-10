@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cubicle Utilization — AQUALocator</title>
+    <title>Cubicle Utilization - AQUALocator</title>
     <link rel="icon" href="favicon.ico">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -710,7 +710,7 @@
                     <div class="text-sm text-slate-600 leading-relaxed space-y-2 mt-3">
                         <p><strong class="text-slate-800">Stations.</strong> A station is one desk. Most seat numbers on
                             the floor plans are one station. The shared cubicle spaces 46, 162, 303a, 304a and 403a hold
-                            several stations each — their station counts come from
+                            several stations each - their station counts come from
                             <code>assets/utilization/seat-layout.json</code>, so they can be changed without touching
                             this page.</p>
                         <p><strong class="text-slate-800">Assigned, open, utilization.</strong> For each seat, assigned
@@ -1122,7 +1122,7 @@
                 const seats = info.openSeats
                     .map(st => st.seat.cap > 1 ? st.seat.seat + ' (' + st.open + ' of ' + st.seat.cap + ')' : st.seat.seat)
                     .join(',  ');
-                const td = el('td', '', seats || '—');
+                const td = el('td', '', seats || '-');
                 td.style.whiteSpace = 'normal';
                 tr.appendChild(td);
                 tbody.appendChild(tr);
@@ -1140,7 +1140,7 @@
                 tr.appendChild(el('td', '', row.type));
                 tr.appendChild(el('td', 'numcol', String(st.seat.cap)));
                 tr.appendChild(el('td', 'numcol', String(st.count)));
-                tr.appendChild(el('td', '', st.people.map(p => p.name || 'Employee').join(',  ') || '—'));
+                tr.appendChild(el('td', '', st.people.map(p => p.name || 'Employee').join(',  ') || '-'));
                 tbody.appendChild(tr);
             }
         }
@@ -1166,8 +1166,8 @@
             for (const f of m.followUp) {
                 const tr = document.createElement('tr');
                 tr.appendChild(el('td', 'font-semibold text-slate-800', f.emp.name || 'Employee'));
-                tr.appendChild(el('td', '', f.emp.dept || '—'));
-                tr.appendChild(el('td', '', f.emp.title || '—'));
+                tr.appendChild(el('td', '', f.emp.dept || '-'));
+                tr.appendChild(el('td', '', f.emp.title || '-'));
                 tr.appendChild(el('td', '', f.type));
                 tr.appendChild(el('td', '', f.raw === '' ? '(blank)' : f.raw));
                 tbody.appendChild(tr);
@@ -1295,7 +1295,7 @@
                 if (firstSnapshot) renderAll();
             } catch (e) {
                 layoutFailed = true;
-                layoutReady = true; // layout stage is done (failed) — proceed with what we can show
+                layoutReady = true; // layout stage is done (failed) - proceed with what we can show
                 if (firstSnapshot) renderAll();
             }
         }

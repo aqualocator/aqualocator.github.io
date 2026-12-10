@@ -8,57 +8,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [3.14] - 2026-12-04
 
 ### Added
-- **Live hiring-rate generator** — `data/hiring-2026.json` (the 2026 actuals, monthly breakdown, peak month), `data/seed-hiring.mjs` (writes `data/hiring-<year>.json` docs to the Firestore `artifacts/{app}/public/data/hiring` collection via a service account — anonymous auth can read but not write), and `.github/workflows/update-hiring.yml` (daily at 6 AM Central / 11:00 UTC, plus manual dispatch from the Actions tab). The utilization page now reads live rates from Firestore; add `hiring-2027.json` next year and the newest is picked up automatically.
-- **Source link on live rate** (`utilization.html`) — "Source: Hiring rates & employee status (opens in a new tab)" link to the AquaEmployeeStatus SSRS report now sits under the live hiring-rate line.
-- **Pulsating live indicator** (`utilization.html`) — the green live dot pulses while on live data; the amber fallback dot stays solid.
+- **Live hiring-rate generator** - `data/hiring-2026.json` (the 2026 actuals, monthly breakdown, peak month), `data/seed-hiring.mjs` (writes `data/hiring-<year>.json` docs to the Firestore `artifacts/{app}/public/data/hiring` collection via a service account - anonymous auth can read but not write), and `.github/workflows/update-hiring.yml` (daily at 6 AM Central / 11:00 UTC, plus manual dispatch from the Actions tab). The utilization page now reads live rates from Firestore; add `hiring-2027.json` next year and the newest is picked up automatically.
+- **Source link on live rate** (`utilization.html`) - "Source: Hiring rates & employee status (opens in a new tab)" link to the AquaEmployeeStatus SSRS report now sits under the live hiring-rate line.
+- **Pulsating live indicator** (`utilization.html`) - the green live dot pulses while on live data; the amber fallback dot stays solid.
 
 ### Changed
-- **Planner header** (`utilization.html`) — removed the standalone "Hiring rates & employee status" sentence under the Capacity planner header; the source link now lives in the live-rate box instead.
+- **Planner header** (`utilization.html`) - removed the standalone "Hiring rates & employee status" sentence under the Capacity planner header; the source link now lives in the live-rate box instead.
 
 ## [3.13] - 2026-12-04
 
 ### Added
-- **AquaEmployeeStatus report link** (`utilization.html`) — Under the Capacity Planner header: "Hiring rates & employee status" links to the SSRS report (`aquaerprep/ReportServer … /ITReports/AquaEmployeeStatus`) the planner's hiring numbers come from; opens in a new tab.
+- **AquaEmployeeStatus report link** (`utilization.html`) - Under the Capacity Planner header: "Hiring rates & employee status" links to the SSRS report (`aquaerprep/ReportServer … /ITReports/AquaEmployeeStatus`) the planner's hiring numbers come from; opens in a new tab.
 
 ### Changed
-- **CSV report export** (`utilization.html`) — The full "CSV report" download now ends with a **Capacity planner — how long until we are full?** section (scenario, hiring rate, seat mix, spillover, plan month, per-type full-by runway, out-of-space date, max hires/mo that fits, and the monthly hiring breakdown) instead of the old "Seat-type fit (role vs. current seat kind)" section. It reuses the planner's live inputs, so it matches what is on screen.
+- **CSV report export** (`utilization.html`) - The full "CSV report" download now ends with a **Capacity planner - how long until we are full?** section (scenario, hiring rate, seat mix, spillover, plan month, per-type full-by runway, out-of-space date, max hires/mo that fits, and the monthly hiring breakdown) instead of the old "Seat-type fit (role vs. current seat kind)" section. It reuses the planner's live inputs, so it matches what is on screen.
 
 ## [3.12] - 2026-12-04
 
 ### Added
-- **Capacity planner — full simulation** (`utilization.html`) — Interactive "how fast do we run out of space?" planner that simulates, month by month, when **offices**, **cubicles**, and **mini cubicles** fill and when the building runs out of seats entirely, with optional spillover into mini cubicles as the last resort:
-  - **Five scenario presets** — 2026 actuals, worst case (peak hiring month), steady (hires ≈ departures), hire freeze, and "max that fits" — plus free sliders for monthly hires, monthly departures, and the office / cubicle / mini cubicle **seat mix** (defaults to the actual mix, with a "reset to actual" button) and a plan-through month.
-  - **Worked-backwards answer** — the maximum hiring rate (per month and per year) that still has a seat for every new hire through the chosen plan month, shown as over/under vs. the rate set.
-  - **Runway KPIs** — open seats today, each seat type's "full by" month, and "out of space by" (red when within the plan horizon).
-  - **Open-seats-left chart** — three series (offices, cubicles, mini cubicles) in a colorblind-safe blue/orange/aqua palette, with below-zero shortfall shading, a plan-month marker, crossing dots, and a hover crosshair + per-series tooltip.
-  - **Pools table** — capacity / assigned / open / mix / full-by per seat type with a total row.
-- **Live hiring-rate feed** (`utilization.html`) — the planner reads the newest yearly hiring doc (hires, departures, monthly breakdown, peak month) from the Firestore collection `artifacts/{app}/public/data/hiring` (read-only; written by an internal generator job), with a live/fallback source indicator. Falls back to baked-in 2026 actuals (61 hires / 25 departures, Jan–Dec monthly) when the collection is empty or unavailable.
+- **Capacity planner - full simulation** (`utilization.html`) - Interactive "how fast do we run out of space?" planner that simulates, month by month, when **offices**, **cubicles**, and **mini cubicles** fill and when the building runs out of seats entirely, with optional spillover into mini cubicles as the last resort:
+  - **Five scenario presets** - 2026 actuals, worst case (peak hiring month), steady (hires ≈ departures), hire freeze, and "max that fits" - plus free sliders for monthly hires, monthly departures, and the office / cubicle / mini cubicle **seat mix** (defaults to the actual mix, with a "reset to actual" button) and a plan-through month.
+  - **Worked-backwards answer** - the maximum hiring rate (per month and per year) that still has a seat for every new hire through the chosen plan month, shown as over/under vs. the rate set.
+  - **Runway KPIs** - open seats today, each seat type's "full by" month, and "out of space by" (red when within the plan horizon).
+  - **Open-seats-left chart** - three series (offices, cubicles, mini cubicles) in a colorblind-safe blue/orange/aqua palette, with below-zero shortfall shading, a plan-month marker, crossing dots, and a hover crosshair + per-series tooltip.
+  - **Pools table** - capacity / assigned / open / mix / full-by per seat type with a total row.
+- **Live hiring-rate feed** (`utilization.html`) - the planner reads the newest yearly hiring doc (hires, departures, monthly breakdown, peak month) from the Firestore collection `artifacts/{app}/public/data/hiring` (read-only; written by an internal generator job), with a live/fallback source indicator. Falls back to baked-in 2026 actuals (61 hires / 25 departures, Jan–Dec monthly) when the collection is empty or unavailable.
 
 ### Changed
-- **Planner section rebuilt** (`utilization.html`) — the earlier static duration-KPI layout (months-to-full, mini-cubicle buffer) is now the interactive simulation above; the previous KPIs fold into the new runway cards.
+- **Planner section rebuilt** (`utilization.html`) - the earlier static duration-KPI layout (months-to-full, mini-cubicle buffer) is now the interactive simulation above; the previous KPIs fold into the new runway cards.
 - Cleaned up now-unused helper functions from the page.
 
 ## [3.11] - 2026-12-04
 
 ### Added
-- **Capacity planner utilization KPIs** (`utilization.html`) — Three new KPI cards showing the current utilization percentage of **offices**, **cubicles**, and **mini cubicles** (each with an "N of M assigned" sub-line), computed from the per-seat type pools.
-- **End-date on duration KPIs** (`utilization.html`) — The "Months → offices + cubicles full", "Months → every desk full", and "Mini cubicles buffer" KPIs now include a projected **month/year** the crunch hits (e.g. "by Mar 2027"); degrades to "no crunch — seats are opening up" when net growth is ≤ 0.
-- **Floor-plan seat-type legend** (`utilization.html`) — The floor-plan maps now encode seat **type by shape** (square = office, circle = cubicle, triangle = mini cubicle) with the existing **ring color** encoding status (assigned / open / double-booked), so the seat number stays readable. A legend explains both encodings, and the seat tooltip names the seat type.
+- **Capacity planner utilization KPIs** (`utilization.html`) - Three new KPI cards showing the current utilization percentage of **offices**, **cubicles**, and **mini cubicles** (each with an "N of M assigned" sub-line), computed from the per-seat type pools.
+- **End-date on duration KPIs** (`utilization.html`) - The "Months → offices + cubicles full", "Months → every desk full", and "Mini cubicles buffer" KPIs now include a projected **month/year** the crunch hits (e.g. "by Mar 2027"); degrades to "no crunch - seats are opening up" when net growth is ≤ 0.
+- **Floor-plan seat-type legend** (`utilization.html`) - The floor-plan maps now encode seat **type by shape** (square = office, circle = cubicle, triangle = mini cubicle) with the existing **ring color** encoding status (assigned / open / double-booked), so the seat number stays readable. A legend explains both encodings, and the seat tooltip names the seat type.
 
 ### Changed
-- **Terminology** (`utilization.html`) — Renamed "cubes" to "cubicles" and "mini-cube" to "mini cubicle(s)" throughout the user-facing text (KPI captions, planner notes, chart/tooltip labels, and CSV export).
-- **Font theme block** (`index.html`) — Removed the inline `<style type="text/tailwindcss">` `@theme` block (the `--font-sans` / `--font-display` token overrides).
+- **Terminology** (`utilization.html`) - Renamed "cubes" to "cubicles" and "mini-cube" to "mini cubicle(s)" throughout the user-facing text (KPI captions, planner notes, chart/tooltip labels, and CSV export).
+- **Font theme block** (`index.html`) - Removed the inline `<style type="text/tailwindcss">` `@theme` block (the `--font-sans` / `--font-display` token overrides).
 
 ## [3.10] - 2026-12-02
 
 ### Added
-- **Cubicle Utilization page** (`utilization.html`) — Added Cubicle Utilization page (utilization.html), live from AQUALocator. Reports stations on the four floor plans, assigned vs. open by area, double-booked seats, shared cubicle spaces, and floor plans with every seat circled by status. Includes "Utilization" nav links in the header (desktop and mobile).
+- **Cubicle Utilization page** (`utilization.html`) - Added Cubicle Utilization page (utilization.html), live from AQUALocator. Reports stations on the four floor plans, assigned vs. open by area, double-booked seats, shared cubicle spaces, and floor plans with every seat circled by status. Includes "Utilization" nav links in the header (desktop and mobile).
 
 ## [3.9] - 2026-09-14
 
 ### Added
-- **Out of Office Report link** (`index.html`) — Highlighted card at the bottom of the "Find an employee" sidebar panel linking to the daily-updated report at `https://aquadashboard.github.io/`. Placed there so it stays visible on desktop (sticky panel) and appears at the top of the page on mobile. Opens in a new tab, shows an "Updated daily" note, and includes a tooltip.
-- **Conference Room Directory & Locations link** (`index.html`) — New header navigation link (between Help and Set Up Webex) pointing to the facility floorplan PDF at `http://www.aqua-aerobic.net/files/aasi_facility_floorplan.pdf`. Opens in a new tab and includes a tooltip: "View the facility floorplan (PDF) with conference room locations."
+- **Out of Office Report link** (`index.html`) - Highlighted card at the bottom of the "Find an employee" sidebar panel linking to the daily-updated report at `https://aquadashboard.github.io/`. Placed there so it stays visible on desktop (sticky panel) and appears at the top of the page on mobile. Opens in a new tab, shows an "Updated daily" note, and includes a tooltip.
+- **Conference Room Directory & Locations link** (`index.html`) - New header navigation link (between Help and Set Up Webex) pointing to the facility floorplan PDF at `http://www.aqua-aerobic.net/files/aasi_facility_floorplan.pdf`. Opens in a new tab and includes a tooltip: "View the facility floorplan (PDF) with conference room locations."
 
 ### Changed
 - Shortened the new nav link's visible text from "Conference Room Directory & Locations" to "Conference Rooms" to fit the header; the full description remains in the hover tooltip.
@@ -66,15 +66,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [3.8] - 2026-07-10
 
 ### Added
-- **URL search parameter support** (`index.html`) — Visiting `https://aqualocator.github.io/?search=konkol` now pre-fills the search box and automatically shows matching results on page load. Supports any search term (names, titles, departments, etc.). The clear (✕) button also appears correctly when a term is passed via URL.
+- **URL search parameter support** (`index.html`) - Visiting `https://aqualocator.github.io/?search=konkol` now pre-fills the search box and automatically shows matching results on page load. Supports any search term (names, titles, departments, etc.). The clear (✕) button also appears correctly when a term is passed via URL.
 
 ## [3.7] - 2026-07-10
 
 ### Added
-- **`employees.json`** — Static JSON export of the Firestore employee database served at `https://aqualocator.github.io/employees.json`. Fields: `name`, `First`, `Last`, `title`, `initials`, `ext`, `dept`, `email`, `responsibilities`. Employees flagged `responsibilities === 'XXX'` or `name === 'N/A'` are excluded. Results sorted by last name.
-- **GitHub Actions auto-update** — `.github/workflows/update-employees.yml` refreshes `employees.json` daily at 2:00 AM Central (7:00 AM UTC) by pulling fresh data from Firestore and auto-committing. Can also be triggered manually from the Actions tab at any time.
-- **Claude MCP integration** — `lookup_employee` tool added to the `aqua-sql-mcp` MCP server (`\\aqua94\mcp\src\index.js`), allowing Claude to search employees by name, department, or extension using the cached `employees.json`. Cache TTL: 10 minutes.
-- **`UpdateAqualocatorJson.md`** — Step-by-step guide for manually refreshing `employees.json` between scheduled runs, either via GitHub Actions (no local tools needed) or by running the Node.js extraction script locally.
+- **`employees.json`** - Static JSON export of the Firestore employee database served at `https://aqualocator.github.io/employees.json`. Fields: `name`, `First`, `Last`, `title`, `initials`, `ext`, `dept`, `email`, `responsibilities`. Employees flagged `responsibilities === 'XXX'` or `name === 'N/A'` are excluded. Results sorted by last name.
+- **GitHub Actions auto-update** - `.github/workflows/update-employees.yml` refreshes `employees.json` daily at 2:00 AM Central (7:00 AM UTC) by pulling fresh data from Firestore and auto-committing. Can also be triggered manually from the Actions tab at any time.
+- **Claude MCP integration** - `lookup_employee` tool added to the `aqua-sql-mcp` MCP server (`\\aqua94\mcp\src\index.js`), allowing Claude to search employees by name, department, or extension using the cached `employees.json`. Cache TTL: 10 minutes.
+- **`UpdateAqualocatorJson.md`** - Step-by-step guide for manually refreshing `employees.json` between scheduled runs, either via GitHub Actions (no local tools needed) or by running the Node.js extraction script locally.
 
 ## [3.6] - 2026-06-22
 

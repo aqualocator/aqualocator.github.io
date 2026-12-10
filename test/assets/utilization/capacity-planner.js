@@ -1,5 +1,5 @@
 // =====================================================================
-// Capacity planner — how fast hiring fills offices, cubes and mini cubes
+// Capacity planner - how fast hiring fills offices, cubes and mini cubes
 // Used by utilization.html. Call updateCapacityPlanner(model) after each
 // render; it reads live seat use from the model and keeps the user's inputs.
 //

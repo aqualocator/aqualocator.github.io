@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cubicle Utilization — AQUALocator</title>
+    <title>Cubicle Utilization - AQUALocator</title>
     <link rel="icon" href="favicon.ico">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfkit@0.15.1/js/pdfkit.standalone.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -842,7 +843,7 @@
         <div id="print-header" class="print-only">
             <h1 style="font-size:1.5rem;font-weight:700;color:#0f172a;margin:0 0 0.25rem;">Cubicle Utilization Report
             </h1>
-            <p style="font-size:0.85rem;color:#475569;margin:0;">Aqua-Aerobic Systems — Loves Park HQ</p>
+            <p style="font-size:0.85rem;color:#475569;margin:0;">Aqua-Aerobic Systems - Loves Park HQ</p>
             <p style="font-size:0.75rem;color:#94a3b8;margin:0.25rem 0 0.75rem;">Live from AQUALocator (employee
                 directory) · Generated <span id="print-date">…</span></p>
         </div>
@@ -867,7 +868,7 @@
                         CSV report
                     </button>
                     <button id="btn-pdf" class="btn-export primary"
-                        data-tooltip="Opens the print dialog — choose “Save as PDF”">
+                        data-tooltip="Downloads a formatted PDF of this report (generated in your browser)">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -901,13 +902,13 @@
                     <div class="text-sm text-slate-600 leading-relaxed space-y-2 mt-3">
                         <p><strong class="text-slate-800">Stations.</strong> A station is one desk. Most seat numbers on
                             the floor plans are one station. The shared cubicle spaces 46, 162, 303a, 304a and 403a hold
-                            several stations each — their station counts come from
+                            several stations each - their station counts come from
                             <code>assets/utilization/seat-layout.json</code>, so they can be changed without touching
                             this page.
                         </p>
                         <p><strong class="text-slate-800">Assigned, open, utilization.</strong> For each seat,
                             <em>assigned</em> counts a station as in-use when someone's home seat is on it (capped at
-                            the seat's station count) — even if that person is remote, out, or the desk is physically
+                            the seat's station count) - even if that person is remote, out, or the desk is physically
                             empty that day. A reserved seat is not a spare one, so it stays counted as assigned.
                             <em>Open</em> means no one's home seat is on it, so it's genuinely available. Utilization is
                             assigned ÷ stations, across all four floor plans.
@@ -975,7 +976,7 @@
                 <!-- 3b. Capacity planner -->
                 <section id="planner" class="ucard">
                     <div class="mb-4">
-                        <h2 style="margin-bottom:0">Capacity planner — how long until we're full?</h2>
+                        <h2 style="margin-bottom:0">Capacity planner - how long until we're full?</h2>
                         <p class="text-sm text-slate-500 mt-1">Modeled by seat type, using mini cubicles as a buffer
                             before
                             we hit capacity. Change the hiring numbers below to compare rates.</p>
@@ -1001,12 +1002,12 @@
                             <button type="button" class="cp-scenario" data-preset="2026"
                                 title="Average 2026 hires and departures per month">2026 rate</button>
                             <button type="button" class="cp-scenario" data-preset="worst"
-                                title="The busiest 2026 month (most hires) sustained — the worst case">Worst
+                                title="The busiest 2026 month (most hires) sustained - the worst case">Worst
                                 case</button>
                             <button type="button" class="cp-scenario" data-preset="steady"
-                                title="Hire only to replace departures — no net growth">Steady state</button>
+                                title="Hire only to replace departures - no net growth">Steady state</button>
                             <button type="button" class="cp-scenario" data-preset="freeze"
-                                title="No hiring, attrition only — seats open up">Hiring freeze</button>
+                                title="No hiring, attrition only - seats open up">Hiring freeze</button>
                             <button type="button" class="cp-scenario" data-preset="max"
                                 title="Work backwards: the most hires that still fit by the target month">Max that
                                 fits</button>
@@ -1043,7 +1044,7 @@
                         <!-- new-hire mix (who takes which seat type) -->
                         <div class="mb-4">
                             <div class="cp-mix-head">
-                                <span>New-hire mix — what share of new hires take each seat type</span>
+                                <span>New-hire mix - what share of new hires take each seat type</span>
                                 <button type="button" id="cp-reset-mix" class="cp-reset"
                                     title="Reset the mix to the actual share of current hires by seat type">Reset to
                                     actual mix</button>
@@ -1087,7 +1088,7 @@
 
                         <div class="cp-note mb-4">The hiring rate loads <strong>live from the shared data
                                 source</strong>
-                            (falling back to the baked-in 2026 actuals if it isn't there) — you can still drag the
+                            (falling back to the baked-in 2026 actuals if it isn't there) - you can still drag the
                             sliders to
                             model any other rate. The mix defaults to the <strong>actual share of current hires by seat
                                 type</strong>; adjust it to change the assumptions. <strong>Seat-type rule:</strong>
@@ -1474,7 +1475,7 @@
                 .sort((a, b) => (a.emp.name || '').localeCompare(b.emp.name || ''));
             for (const f of followUp) f.name = (f.emp.name || '').trim();
 
-            // Seat-type pools (office / cube / mini-cube) from layout.types — drives the planner
+            // Seat-type pools (office / cube / mini-cube) from layout.types - drives the planner
             const types = (layout && layout.types) || {};
             const miniSet = new Set((types.miniCubes || []).map(s => s.toLowerCase()));
             const officeSet = new Set((types.offices || []).map(s => s.toLowerCase()));
@@ -1502,7 +1503,7 @@
                 }
             }
 
-            // Seat-type fit review — who is sitting in the wrong KIND of space vs our policy
+            // Seat-type fit review - who is sitting in the wrong KIND of space vs our policy
             const fitReview = [];
             for (const st of seatStats) {
                 if (st.seat.plan === undefined) continue;
@@ -1717,7 +1718,7 @@
                 svg.style.height = 'auto';
                 svg.setAttribute('class', 'plan-svg block');
                 svg.setAttribute('role', 'img');
-                svg.setAttribute('aria-label', 'Floor plan of ' + plan.area + ' — shape is seat type (square office, circle cubicle, triangle mini cubicle), ring color is status');
+                svg.setAttribute('aria-label', 'Floor plan of ' + plan.area + ' - shape is seat type (square office, circle cubicle, triangle mini cubicle), ring color is status');
 
                 const img = document.createElementNS(SVG_NS, 'image');
                 img.setAttribute('href', plan.image);
@@ -1782,7 +1783,7 @@
                 const seats = info.openSeats
                     .map(st => st.seat.cap > 1 ? st.seat.seat + ' (' + st.open + ' of ' + st.seat.cap + ')' : st.seat.seat)
                     .join(',  ');
-                const td = el('td', '', seats || '—');
+                const td = el('td', '', seats || '-');
                 td.style.whiteSpace = 'normal';
                 tr.appendChild(td);
                 tbody.appendChild(tr);
@@ -1800,7 +1801,7 @@
                 tr.appendChild(el('td', '', row.type));
                 tr.appendChild(el('td', 'numcol', String(st.seat.cap)));
                 tr.appendChild(el('td', 'numcol', String(st.count)));
-                tr.appendChild(el('td', '', st.people.map(p => p.name || 'Employee').join(',  ') || '—'));
+                tr.appendChild(el('td', '', st.people.map(p => p.name || 'Employee').join(',  ') || '-'));
                 tbody.appendChild(tr);
             }
         }
@@ -1826,8 +1827,8 @@
             for (const f of m.followUp) {
                 const tr = document.createElement('tr');
                 tr.appendChild(el('td', 'font-semibold text-slate-800', f.emp.name || 'Employee'));
-                tr.appendChild(el('td', '', f.emp.dept || '—'));
-                tr.appendChild(el('td', '', f.emp.title || '—'));
+                tr.appendChild(el('td', '', f.emp.dept || '-'));
+                tr.appendChild(el('td', '', f.emp.title || '-'));
                 tr.appendChild(el('td', '', f.type));
                 tr.appendChild(el('td', '', f.raw === '' ? '(blank)' : f.raw));
                 tbody.appendChild(tr);
@@ -1860,7 +1861,7 @@
             { key: 'mini', label: 'Mini cubicles', color: '#00b894' },
         ];
         const round1 = (x) => Math.round(x * 10) / 10;
-        // Baked-in 2026 actuals (Jan–Dec, from the HiringRates report) — used if the
+        // Baked-in 2026 actuals (Jan–Dec, from the HiringRates report) - used if the
         // live hiring data source is empty or absent.
         const HIRING_FALLBACK = {
             year: 2026, asOf: '2026-12', hires: 61, departures: 25, net: 36, months: 12,
@@ -1936,7 +1937,7 @@
             if (!dot || !txt) return;
             if (h.source === 'fallback') {
                 dot.classList.add('fallback');
-                txt.textContent = 'Hiring rate: baked-in 2026 actuals (' + h.hires + ' hires / ' + h.departures + ' departures). No live data yet — the sliders below are editable.';
+                txt.textContent = 'Hiring rate: baked-in 2026 actuals (' + h.hires + ' hires / ' + h.departures + ' departures). No live data yet - the sliders below are editable.';
             } else {
                 dot.classList.remove('fallback');
                 const asOf = h.asOf ? ' · as of ' + h.asOf : '';
@@ -2100,9 +2101,9 @@
                 row.appendChild(el('strong', '', maxH.toFixed(1) + '/mo (' + Math.round(maxH * 12) + '/yr)'));
                 const diff = inp.hires - maxH;
                 const over = diff > 0.05;
-                row.appendChild(document.createTextNode(' — the rate above is '));
+                row.appendChild(document.createTextNode(' - the rate above is '));
                 row.appendChild(el('strong', over ? 'over' : 'under', Math.abs(diff).toFixed(1) + (over ? ' over that limit' : ' under it')));
-                row.appendChild(document.createTextNode(over ? ' — expect a crunch before ' + monthLabel(targetIdx) + '.' : ' — everyone gets a seat by ' + monthLabel(targetIdx) + '.'));
+                row.appendChild(document.createTextNode(over ? ' - expect a crunch before ' + monthLabel(targetIdx) + '.' : ' - everyone gets a seat by ' + monthLabel(targetIdx) + '.'));
             }
             box.appendChild(row);
         }
@@ -2110,7 +2111,7 @@
             const tbody = document.getElementById('cp-pools-tbody');
             const tfoot = document.getElementById('cp-pools-tfoot');
             tbody.textContent = ''; tfoot.textContent = '';
-            const notes = { office: 'single-occupant rooms — Supervisor & above, HR, payroll', cube: 'open desks — everyone else, Project/Product Managers', mini: 'shared mini cubicle spaces — interns, contractors, remote' };
+            const notes = { office: 'single-occupant rooms - Supervisor & above, HR, payroll', cube: 'open desks - everyone else, Project/Product Managers', mini: 'shared mini cubicle spaces - interns, contractors, remote' };
             for (const t of CP_TYPES) {
                 const tr = document.createElement('tr');
                 const td0 = el('td', 'font-semibold text-slate-800', t.label);
@@ -2139,11 +2140,11 @@
         }
         function chartCaption(inp, sim, targetIdx, months) {
             const cap = document.getElementById('cp-chart-caption');
-            if (sim.net <= 0) { cap.textContent = 'At ' + inp.hires.toFixed(1) + ' hires and ' + inp.depart.toFixed(1) + ' departures a month, headcount is ' + (sim.net < 0 ? 'shrinking' : 'flat') + ' — seats are opening up, not filling.'; return; }
+            if (sim.net <= 0) { cap.textContent = 'At ' + inp.hires.toFixed(1) + ' hires and ' + inp.depart.toFixed(1) + ' departures a month, headcount is ' + (sim.net < 0 ? 'shrinking' : 'flat') + ' - seats are opening up, not filling.'; return; }
             const parts = [];
             for (const t of CP_TYPES) { const fi = sim.fullAt[t.key]; if (fi != null) parts.push(t.label.toLowerCase() + ' run out ~' + monthLabel(fi)); }
             const ft = sim.total;
-            let s = parts.length ? parts.join(', ') + (ft != null ? ' — and every seat is taken ~' + monthLabel(ft) : '') + '.' : 'No seat type runs out within ' + monthLabel(months) + ' at this rate.';
+            let s = parts.length ? parts.join(', ') + (ft != null ? ' - and every seat is taken ~' + monthLabel(ft) : '') + '.' : 'No seat type runs out within ' + monthLabel(months) + ' at this rate.';
             if (targetIdx > 0 && ft != null) s += ' That ' + (ft <= targetIdx ? 'is before' : 'is after') + ' your plan-through month (' + monthLabel(targetIdx) + ').';
             cap.textContent = s;
         }
@@ -2381,7 +2382,7 @@
             const dt = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 
             push('Cubicle Utilization Report');
-            push('Aqua-Aerobic Systems — Loves Park HQ');
+            push('Aqua-Aerobic Systems - Loves Park HQ');
             push('Generated', dt);
             push('Source', 'AQUALocator (employee directory) · seat-layout.json');
             blank();
@@ -2436,7 +2437,7 @@
             }
             blank();
 
-            push('Capacity planner — how long until we are full?');
+            push('Capacity planner - how long until we are full?');
             const h = hiring || HIRING_FALLBACK;
             push('hiring data', h.source === 'fallback'
                 ? 'baked-in 2026 actuals (' + h.hires + ' hires / ' + h.departures + ' departures)'
@@ -2462,7 +2463,7 @@
                 const mh = maxHiresPerMonth(inp);
                 if (mh != null) push('Max hires/mo that still fits through plan month', round1(mh), 'at ' + round1(inp.depart) + ' departures/mo');
                 blank();
-                push('Monthly hiring — ' + h.year);
+                push('Monthly hiring - ' + h.year);
                 push('month', 'hires', 'departures');
                 for (const bm of (h.byMonth || [])) push(bm.month, bm.hires, bm.departures);
                 push('TOTAL', h.hires, h.departures);
@@ -2475,6 +2476,487 @@
             a.download = 'cubicle-utilization-report.csv';
             a.click();
             URL.revokeObjectURL(url);
+        }
+
+        // =====================================================
+        // PDF report - built entirely in-browser with PDFKit
+        // (letter-size, repeating header/footer, KPI tiles, native
+        // tables + chart, embedded floor plans). Falls back to the
+        // print dialog if PDFKit can't be used.
+        // =====================================================
+        const PDFC = {
+            brand: '#29aae2', ink: '#0f172a', slate: '#334155', muted: '#64748b',
+            faint: '#94a3b8', border: '#e2e8f0', rowAlt: '#f8fafc', headBg: '#f1f5f9',
+            track: '#eef2f7', grid: '#eef2f7', red: '#b91c1c', deficitBg: '#fecaca',
+            barAssigned: '#1f5fa8', barOpen: '#2e9e4f', blueBg: '#eef7fc', calloutInk: '#0b3d5c',
+        };
+
+        async function fetchBytes(url) {
+            try {
+                const r = await fetch(url, { cache: 'no-store' });
+                if (!r.ok) return null;
+                return new Uint8Array(await r.arrayBuffer());
+            } catch { return null; }
+        }
+
+        function monthName(ym) {
+            const p = (ym || '').split('-').map(Number);
+            if (!p[0] || !p[1]) return ym || '';
+            return new Date(p[0], p[1] - 1, 1).toLocaleString('en-US', { month: 'short', year: 'numeric' });
+        }
+
+        async function buildPdf() {
+            if (!model) return;
+            const m = model;
+            if (typeof PDFDocument === 'undefined') { window.print(); return; }
+
+            const btn = document.getElementById('btn-pdf');
+            const originalBtn = btn.innerHTML;
+            btn.disabled = true;
+            btn.textContent = 'Generating PDF…';
+
+            try {
+                const M = 54;                       // 0.75" margins
+                const contentW = 612 - M * 2;       // LETTER: 612 x 792
+                const PAGE_H = 792;
+                const HEADER_Y = 96;                // content starts below the header band
+
+                const logo = await fetchBytes('aqua-aerobics-logo.png');
+                const stamp = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+                const doc = new PDFDocument({
+                    size: 'LETTER',
+                    bufferPages: true,
+                    margin: 54,
+                    info: {
+                        Title: 'Cubicle Utilization Report',
+                        Author: 'AQUALocator',
+                        Subject: 'Aqua-Aerobic Systems - Loves Park HQ',
+                        Creator: 'AQUALocator',
+                    },
+                });
+                const chunks = [];
+                const done = new Promise((resolve, reject) => {
+                    doc.on('data', (c) => chunks.push(c));
+                    doc.on('end', resolve);
+                    doc.on('error', reject);
+                });
+                done.catch(() => {});   // avoid unhandled rejection if drawing throws first
+
+                // --- Repeating header + footer (fixed coordinates, so drawing
+                //     twice on page 1 is harmless if 'pageAdded' also fires) ---
+                const drawHeader = () => {
+                    if (logo) { try { doc.image(logo, M, 34, { fit: [132, 42] }); } catch { /* skip logo */ } }
+                    const tx = logo ? M + 144 : M;
+                    doc.font('Helvetica-Bold').fontSize(15).fillColor(PDFC.ink)
+                        .text('Cubicle Utilization Report', tx, 36, { width: 612 - M - tx - 172 });
+                    doc.font('Helvetica').fontSize(9).fillColor(PDFC.muted)
+                        .text('Aqua-Aerobic Systems - Loves Park HQ', tx, 55);
+                    const rx = 612 - M - 190;
+                    doc.font('Helvetica').fontSize(8).fillColor(PDFC.muted)
+                        .text('Generated ' + stamp, rx, 40, { width: 190, align: 'right' });
+                    doc.font('Helvetica').fontSize(7.5).fillColor(PDFC.faint)
+                        .text('AQUALocator · seat-layout.json', rx, 52, { width: 190, align: 'right' });
+                    doc.lineWidth(2).strokeColor(PDFC.brand)
+                        .moveTo(M, 80).lineTo(M + contentW, 80).stroke();
+                    doc.lineWidth(0.75).strokeColor(PDFC.border)
+                        .moveTo(M, PAGE_H - 52).lineTo(M + contentW, PAGE_H - 52).stroke();
+                    doc.font('Helvetica').fontSize(7.5).fillColor(PDFC.faint)
+                        .text('Cubicle Utilization Report - generated by AQUALocator', M, PAGE_H - 46, { width: contentW - 100 });
+                    doc.y = HEADER_Y;
+                };
+                doc.on('pageAdded', drawHeader);
+                drawHeader();
+
+                // --- Layout helpers ---
+                const pageBottom = () => doc.page.height - doc.page.margins.bottom;
+                const need = (h) => { if (doc.y + h > pageBottom()) doc.addPage(); };
+
+                const section = (title, sub) => {
+                    need(42);
+                    const y = doc.y + 8;
+                    let subW = 0;
+                    if (sub) {
+                        doc.font('Helvetica').fontSize(8).fillColor(PDFC.muted);
+                        subW = doc.widthOfString(sub);
+                        doc.text(sub, M + contentW - subW, y + 4, { width: subW });
+                    }
+                    doc.font('Helvetica-Bold').fontSize(12).fillColor(PDFC.ink)
+                        .text(title, M, y, { width: contentW - subW - 12 });
+                    doc.lineWidth(1).strokeColor(PDFC.brand)
+                        .moveTo(M, y + 17).lineTo(M + contentW, y + 17).stroke();
+                    doc.y = y + 25;
+                };
+
+                const tiles = (items) => {
+                    const gap = 10, n = items.length;
+                    const w = (contentW - gap * (n - 1)) / n, h = 56;
+                    need(h + 6);
+                    const y = doc.y;
+                    items.forEach((t, i) => {
+                        const x = M + i * (w + gap);
+                        doc.roundedRect(x, y, w, h, 6).fillAndStroke('#f8fafc', PDFC.border);
+                        doc.font('Helvetica-Bold').fontSize(15).fillColor(t.color || PDFC.ink)
+                            .text(String(t.num), x + 4, y + 9, { width: w - 8, align: 'center' });
+                        doc.font('Helvetica').fontSize(6.8).fillColor(PDFC.muted)
+                            .text(String(t.cap).toUpperCase(), x + 4, y + 29, { width: w - 8, align: 'center' });
+                        if (t.sub) {
+                            doc.font('Helvetica').fontSize(6.2).fillColor(PDFC.faint)
+                                .text(String(t.sub), x + 4, y + 41, { width: w - 8, align: 'center' });
+                        }
+                    });
+                    doc.y = y + h + 10;
+                };
+
+                // cols: [{label, width, align}] · rows: string[][] · opts: {total, header, fontSize}
+                const table = (cols, rows, opts) => {
+                    opts = opts || {};
+                    const fs = opts.fontSize || 8.5;
+                    const padX = 6, padY = 4.5, headH = 16;
+                    const widths = cols.map((c) => c.width);
+                    if (opts.header !== false) {
+                        need(headH + 8);
+                        const y = doc.y;
+                        doc.rect(M, y, contentW, headH).fill(PDFC.headBg);
+                        doc.font('Helvetica-Bold').fontSize(7).fillColor(PDFC.muted);
+                        let x = M;
+                        cols.forEach((c, i) => {
+                            doc.text(c.label.toUpperCase(), x + padX, y + 4.5, { width: widths[i] - padX * 2, align: c.align || 'left' });
+                            x += widths[i];
+                        });
+                        doc.lineWidth(1.25).strokeColor(PDFC.brand)
+                            .moveTo(M, y + headH).lineTo(M + contentW, y + headH).stroke();
+                        doc.y = y + headH;
+                    }
+                    rows.forEach((row, ri) => {
+                        const isTotal = !!opts.total && ri === rows.length - 1;
+                        let h = 16;
+                        doc.font(isTotal ? 'Helvetica-Bold' : 'Helvetica').fontSize(fs);
+                        row.forEach((cell, i) => {
+                            const hh = doc.heightOfString(cell == null ? '' : String(cell), { width: widths[i] - padX * 2 });
+                            if (hh + padY * 2 > h) h = hh + padY * 2;
+                        });
+                        need(h + 4);
+                        const y = doc.y;
+                        if (isTotal) doc.lineWidth(1).strokeColor(PDFC.border).moveTo(M, y).lineTo(M + contentW, y).stroke();
+                        else if (ri % 2 === 1) doc.rect(M, y, contentW, h).fill(PDFC.rowAlt);
+                        doc.font(isTotal ? 'Helvetica-Bold' : 'Helvetica').fontSize(fs).fillColor(isTotal ? PDFC.ink : PDFC.slate);
+                        let x = M;
+                        row.forEach((cell, i) => {
+                            doc.text(cell == null ? '' : String(cell), x + padX, y + padY, { width: widths[i] - padX * 2, align: cols[i].align || 'left' });
+                            x += widths[i];
+                        });
+                        doc.lineWidth(0.5).strokeColor('#eef2f7').moveTo(M, y + h).lineTo(M + contentW, y + h).stroke();
+                        doc.y = y + h;
+                    });
+                    doc.y += 6;
+                };
+
+                const callout = (title, body) => {
+                    doc.font('Helvetica').fontSize(9);
+                    const bodyH = doc.heightOfString(body, { width: contentW - 32 });
+                    const bh = bodyH + 36;
+                    need(bh + 6);
+                    const y = doc.y;
+                    doc.roundedRect(M, y, contentW, bh, 6).fill(PDFC.blueBg);
+                    doc.rect(M, y + 4, 4, bh - 8).fill(PDFC.brand);
+                    doc.font('Helvetica-Bold').fontSize(9.5).fillColor(PDFC.calloutInk)
+                        .text(title, M + 16, y + 8, { width: contentW - 32 });
+                    doc.font('Helvetica').fontSize(9).fillColor(PDFC.slate)
+                        .text(body, M + 16, doc.y + 3, { width: contentW - 32, lineGap: 1.5 });
+                    doc.y = y + bh + 10;
+                };
+
+                const areaBars = () => {
+                    const labelW = 130, pctW = 46;
+                    const trackX = M + labelW, trackW = contentW - labelW - pctW;
+                    for (const a of m.areaOrder) {
+                        const info = m.byArea.get(a);
+                        const pct = info.stations > 0 ? (info.assigned / info.stations) * 100 : 0;
+                        need(20);
+                        const y = doc.y + 2;
+                        doc.font('Helvetica').fontSize(8.5).fillColor(PDFC.slate)
+                            .text(a, M, y + 1.5, { width: labelW - 10 });
+                        doc.rect(trackX, y, trackW, 13).fill(PDFC.track);
+                        const aw = Math.max(0, Math.min(trackW, trackW * pct / 100));
+                        if (aw > 0) doc.rect(trackX, y, aw, 13).fill(PDFC.barAssigned);
+                        const ow = trackW - aw;
+                        if (ow > 0) doc.rect(trackX + aw, y, ow, 13).fill(PDFC.barOpen);
+                        doc.font('Helvetica-Bold').fontSize(7).fillColor('#ffffff');
+                        if (aw > 28) doc.text(String(info.assigned), trackX + 5, y + 3, { width: aw - 10 });
+                        if (ow > 28) doc.text(String(info.open), trackX + aw + 5, y + 3, { width: ow - 10 });
+                        doc.font('Helvetica-Bold').fontSize(8.5).fillColor(PDFC.ink)
+                            .text(pct.toFixed(1) + '%', M + contentW - pctW, y + 1.5, { width: pctW, align: 'right' });
+                        doc.y = y + 18;
+                    }
+                    need(16);
+                    doc.font('Helvetica-Bold').fontSize(8.5).fillColor(PDFC.ink)
+                        .text('Total - ' + m.totals.stations + ' stations · ' + m.totals.assigned + ' assigned · ' + m.totals.open +
+                            ' open · ' + m.totals.peopleSeated + ' people seated · ' + m.totals.doubleSeats + ' double-booked',
+                            M, doc.y + 6, { width: contentW });
+                    doc.y += 20;
+                };
+
+                // Vector re-draw of the planner's "open seats left" chart
+                const chart = (sim, months, targetIdx, H) => {
+                    need(H + 12);
+                    const top = doc.y;
+                    const CM = { l: 32, r: 6, t: 20, b: 18 };
+                    const pw = contentW - CM.l - CM.r, ph = H - CM.t - CM.b;
+                    const all = sim.series.office.concat(sim.series.cube, sim.series.mini);
+                    const yMax = Math.max(10, Math.ceil(Math.max.apply(null, all) / 10) * 10);
+                    let yMin = Math.min(0, Math.floor(Math.min.apply(null, all) / 10) * 10);
+                    yMin = Math.max(yMin, -Math.max(20, Math.round(yMax / 3 / 10) * 10));
+                    const xAbs = (i) => M + CM.l + (i / months) * pw;
+                    const yAbs = (v) => top + CM.t + (1 - (v - yMin) / (yMax - yMin)) * ph;
+                    // Legend
+                    let lx = M + CM.l;
+                    for (const t of CP_TYPES) {
+                        doc.lineWidth(2).strokeColor(t.color).moveTo(lx, top + 9).lineTo(lx + 14, top + 9).stroke();
+                        doc.font('Helvetica').fontSize(7.5).fillColor(PDFC.muted).text(t.label, lx + 18, top + 5);
+                        lx += 18 + doc.widthOfString(t.label) + 16;
+                    }
+                    // Gridlines + y labels
+                    for (const v of niceTicks(yMin, yMax, 5)) {
+                        const yy = yAbs(v);
+                        doc.lineWidth(v === 0 ? 1 : 0.5).strokeColor(v === 0 ? '#94a3b8' : PDFC.grid)
+                            .moveTo(M + CM.l, yy).lineTo(M + CM.l + pw, yy).stroke();
+                        doc.font('Helvetica').fontSize(7).fillColor(PDFC.muted)
+                            .text(String(v), M, yy - 3.5, { width: CM.l - 6, align: 'right' });
+                    }
+                    // Below-zero shortfall band
+                    if (yMin < 0) {
+                        doc.fillColor(PDFC.deficitBg).rect(M + CM.l, yAbs(0), pw, yAbs(yMin) - yAbs(0)).fill();
+                        doc.font('Helvetica').fontSize(6.5).fillColor(PDFC.red)
+                            .text('Below zero = short of that seat type', M + CM.l + 6, yAbs(0) + 3, { width: pw - 12 });
+                    }
+                    // X labels (Now + each January)
+                    for (let i = 0; i <= months; i++) {
+                        const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + i);
+                        if (i === 0 || (d.getMonth() === 0 && i >= 2)) {
+                            doc.font('Helvetica').fontSize(7).fillColor(PDFC.muted)
+                                .text(i === 0 ? 'Now' : String(d.getFullYear()), xAbs(i) - 22, top + CM.t + ph + 5, { width: 44, align: 'center' });
+                        }
+                    }
+                    // Plan-through marker (dashed vertical)
+                    if (targetIdx > 0 && targetIdx <= months) {
+                        const tx = xAbs(targetIdx);
+                        doc.lineWidth(0.75).strokeColor('#64748b');
+                        for (let yy = top + CM.t; yy < top + CM.t + ph; yy += 7) {
+                            doc.moveTo(tx, yy).lineTo(tx, Math.min(yy + 4, top + CM.t + ph)).stroke();
+                        }
+                        doc.font('Helvetica-Bold').fontSize(7).fillColor('#475569')
+                            .text('plan through ' + monthLabel(targetIdx), Math.min(tx + 4, M + contentW - 100), top + CM.t + 1, { width: 110 });
+                    }
+                    // Series lines + dots where each type runs out
+                    for (const t of CP_TYPES) {
+                        const s = sim.series[t.key];
+                        doc.lineWidth(1.6).strokeColor(t.color);
+                        for (let i = 1; i < s.length; i++) {
+                            doc.moveTo(xAbs(i - 1), yAbs(s[i - 1])).lineTo(xAbs(i), yAbs(s[i])).stroke();
+                        }
+                        const fi = sim.fullAt[t.key];
+                        if (fi != null) {
+                            doc.lineWidth(1.5).circle(xAbs(fi), yAbs(s[fi]), 3).fillAndStroke('#ffffff', t.color);
+                        }
+                    }
+                    doc.y = top + H + 10;
+                };
+
+                // ================= Page 1: summary + KPIs + area bars =================
+                doc.font('Helvetica').fontSize(10).fillColor(PDFC.slate)
+                    .text('Of the ' + m.totals.stations + ' stations on the four floor plans, ' + m.totals.assigned +
+                        ' have someone assigned and ' + m.totals.open + ' are open, so ' +
+                        m.totals.utilization.toFixed(1) + '% of stations are in use.', M, doc.y, { width: contentW, lineGap: 2 });
+                doc.y += 12;
+                tiles([
+                    { num: m.totals.stations, cap: 'Stations' },
+                    { num: m.totals.assigned, cap: 'Assigned' },
+                    { num: m.totals.open, cap: 'Open' },
+                    { num: m.totals.utilization.toFixed(1) + '%', cap: 'Utilization' },
+                    { num: m.totals.doubleSeats, cap: 'Double-booked' },
+                ]);
+                section('Assigned vs. open by floor area');
+                areaBars();
+                doc.font('Helvetica').fontSize(7.5).fillColor(PDFC.muted)
+                    .text('Methodology - a station is one desk. Shared spaces (such as 46, 162, 303a, 304a and 403a) hold several stations each, per seat-layout.json. ' +
+                        'A station counts as assigned when an employee\'s home seat is on it, even if they work remotely or are out; reserved seats stay assigned. ' +
+                        'A seat is double-booked when more people are assigned to it than it has stations. Seat types: office (single-occupant room), cubicle (open desk), mini cubicle.',
+                        M, doc.y + 4, { width: contentW, lineGap: 1.5 });
+                doc.y += 18;
+
+                // ================= Capacity planner =================
+                section('Capacity planner - how long until we are full?');
+                const h = hiring || HIRING_FALLBACK;
+                doc.font('Helvetica').fontSize(8.5).fillColor(PDFC.slate)
+                    .text(h.source === 'fallback'
+                        ? 'Hiring rate: baked-in 2026 actuals (' + h.hires + ' hires / ' + h.departures + ' departures).'
+                        : 'Live hiring rate - ' + h.year + ': ' + h.hires + ' hires / ' + h.departures + ' departures (' +
+                          (h.net >= 0 ? '+' : '') + h.net + ' net), avg ' + h.avgHires.toFixed(1) + '/mo' + (h.asOf ? ' · as of ' + h.asOf : '') + '.',
+                        M, doc.y, { width: contentW });
+                doc.y += 4;
+
+                if (live) {
+                    const inp = readInputs();
+                    const targetIdx = monthsAhead(inp.target);
+                    const months = Math.min(120, Math.max(48, targetIdx + 12));
+                    const sim = simulate(inp, months);
+                    const scenName = preset === 'custom' ? 'Custom sliders'
+                        : ({ '2026': '2026 rate', worst: 'Worst case', steady: 'Steady state', freeze: 'Hiring freeze', max: 'Max that fits' }[preset] || preset);
+                    doc.font('Helvetica').fontSize(8.5).fillColor(PDFC.slate)
+                        .text('Scenario: ' + scenName + '  ·  Hires ' + inp.hires.toFixed(1) + '/mo  ·  Departures ' + inp.depart.toFixed(1) +
+                            '/mo  ·  Net ' + (sim.net >= 0 ? '+' : '') + round1(sim.net) + '/mo  ·  Mix: offices ' + Math.round(inp.mix.office * 100) +
+                            '% / cubicles ' + Math.round(inp.mix.cube * 100) + '% / mini cubicles ' + Math.round(inp.mix.mini * 100) +
+                            '%  ·  Spillover: ' + (inp.overflow ? 'on' : 'off') +
+                            (inp.target ? '  ·  Plan through ' + monthName(inp.target) : ''),
+                            M, doc.y, { width: contentW, lineGap: 2 });
+                    doc.y += 10;
+
+                    const red = (fi) => (fi != null && targetIdx > 0 && fi <= targetIdx) ? PDFC.red : PDFC.ink;
+                    tiles(CP_TYPES.map((t) => {
+                        const fi = sim.fullAt[t.key];
+                        return {
+                            num: fi != null ? monthLabel(fi) : (sim.net > 0 ? 'Later' : 'Not filling'),
+                            cap: t.label + ' full by',
+                            sub: fi != null ? Math.round(live.open[t.key]) + ' of ' + live.cap[t.key] + ' open today' : (sim.net > 0 ? 'fills past window' : 'seats opening up'),
+                            color: red(fi),
+                        };
+                    }).concat([{
+                        num: sim.total != null ? monthLabel(sim.total) : (sim.net > 0 ? 'Later' : 'Not filling'),
+                        cap: 'Out of space by',
+                        sub: sim.net > 0 ? 'all seat types full' : 'seats are opening up',
+                        color: red(sim.total),
+                    }]));
+
+                    const mh = maxHiresPerMonth(inp);
+                    if (targetIdx > 0 && mh != null) {
+                        const diff = inp.hires - mh;
+                        callout('Max that fits through ' + monthLabel(targetIdx),
+                            'At ' + inp.depart.toFixed(1) + ' departures/mo, hiring can run at most ' + mh.toFixed(1) + ' hires/mo (' + Math.round(mh * 12) +
+                            '/yr) and still seat every new hire. The scenario above is ' + Math.abs(diff).toFixed(1) + '/mo ' +
+                            (diff > 0.05
+                                ? 'over that limit - expect a crunch before ' + monthLabel(targetIdx) + '.'
+                                : 'under that limit - everyone gets a seat by ' + monthLabel(targetIdx) + '.'));
+                    }
+
+                    chart(sim, months, targetIdx, 195);
+
+                    const cSum = CP_TYPES.reduce((s, t) => s + live.cap[t.key], 0);
+                    const uSum = CP_TYPES.reduce((s, t) => s + live.used[t.key], 0);
+                    const oSum = CP_TYPES.reduce((s, t) => s + live.open[t.key], 0);
+                    table(
+                        [{ label: 'Seat type', width: 112 }, { label: 'Capacity', width: 74, align: 'right' },
+                         { label: 'Assigned', width: 74, align: 'right' }, { label: 'Open', width: 60, align: 'right' },
+                         { label: 'Mix', width: 52, align: 'right' }, { label: 'Full by', width: contentW - 372 }],
+                        CP_TYPES.map((t) => [
+                            t.label, live.cap[t.key], live.used[t.key], live.open[t.key], Math.round(inp.mix[t.key] * 100) + '%',
+                            sim.fullAt[t.key] != null ? monthLabel(sim.fullAt[t.key]) : 'not filling',
+                        ]).concat([['Total', cSum, uSum, oSum, '100%', sim.total != null ? monthLabel(sim.total) : 'not filling']]),
+                        { total: true },
+                    );
+                }
+
+                // ================= Monthly hiring =================
+                section('Monthly hiring - ' + h.year);
+                table(
+                    [{ label: 'Month', width: 168 }, { label: 'Hires', width: 168, align: 'right' }, { label: 'Departures', width: 168, align: 'right' }],
+                    (h.byMonth || []).map((bm) => [monthName(bm.month), bm.hires, bm.departures])
+                        .concat([['Total', h.hires, h.departures]]),
+                    { total: true },
+                );
+
+                // ================= Open seats by area =================
+                section('Open seats by area');
+                table(
+                    [{ label: 'Area', width: 128 }, { label: 'Open', width: 64, align: 'right' }, { label: 'Seat numbers', width: contentW - 192 }],
+                    m.areaOrder.map((a) => {
+                        const i = m.byArea.get(a);
+                        const seats = i.openSeats.map((st) => st.seat.cap > 1 ? st.seat.seat + ' (' + st.open + ' of ' + st.seat.cap + ')' : st.seat.seat).join('; ');
+                        return [a, i.open, seats || '-'];
+                    }),
+                );
+
+                // ================= Shared & double-booked =================
+                section('Shared spaces & double-booked seats');
+                if (m.sharedList.length) {
+                    table(
+                        [{ label: 'Seat', width: 52 }, { label: 'Area', width: 116 }, { label: 'Type', width: 96 },
+                         { label: 'Stations', width: 56, align: 'right' }, { label: 'People', width: 52, align: 'right' },
+                         { label: 'Names', width: contentW - 372 }],
+                        m.sharedList.map((r) => [r.st.seat.seat, r.st.seat.area, r.type, r.st.seat.cap, r.st.count, r.st.people.map((p) => p.name || 'Employee').join('; ')]),
+                    );
+                } else {
+                    doc.font('Helvetica').fontSize(8.5).fillColor(PDFC.muted).text('None right now.', M, doc.y);
+                    doc.y += 16;
+                }
+
+                // ================= Needs a seat or a fix =================
+                section('Needs a seat or a fix in AQUALocator');
+                if (m.followUp.length) {
+                    table(
+                        [{ label: 'Name', width: 108 }, { label: 'Department', width: 104 }, { label: 'Title', width: 128 },
+                         { label: 'Issue', width: 92 }, { label: 'Value', width: contentW - 432 }],
+                        m.followUp.map((f) => [f.emp.name || 'Employee', f.emp.dept || '', f.emp.title || '', f.type, f.raw]),
+                    );
+                } else {
+                    doc.font('Helvetica').fontSize(8.5).fillColor(PDFC.muted).text('None right now.', M, doc.y);
+                    doc.y += 16;
+                }
+
+                // ================= Where everyone else is =================
+                if (m.staffList.length) {
+                    section('Where everyone else is');
+                    table(
+                        [{ label: 'Location type', width: contentW - 96 }, { label: 'People', width: 96, align: 'right' }],
+                        m.staffList.map((pair) => [pair[0], pair[1]]),
+                    );
+                }
+
+                // ================= Floor plans (one per page) =================
+                for (const plan of (m.layout ? m.layout.plans : [])) {
+                    const img = await fetchBytes(plan.image);
+                    if (!img) continue;
+                    doc.addPage();
+                    const info = m.byArea.get(plan.area) || { assigned: 0, open: 0 };
+                    doc.font('Helvetica-Bold').fontSize(12).fillColor(PDFC.ink)
+                        .text('Floor plan - ' + plan.area, M, doc.y);
+                    doc.y += 18;
+                    doc.font('Helvetica').fontSize(8.5).fillColor(PDFC.muted)
+                        .text(info.assigned + ' assigned · ' + info.open + ' open · shape = seat type (square office, circle cubicle, triangle mini cubicle) · ring color = status',
+                            M, doc.y, { width: contentW });
+                    doc.y += 16;
+                    const ratio = (plan.height || 3) / (plan.width || 4);
+                    let w = contentW, hh = w * ratio;
+                    const maxH = pageBottom() - doc.y - 8;
+                    if (hh > maxH) { hh = maxH; w = hh / ratio; }
+                    try { doc.image(img, M + (contentW - w) / 2, doc.y, { width: w, height: hh }); } catch { /* skip unreadable image */ }
+                    doc.y += hh + 12;
+                }
+
+                // ================= Page numbers + download =================
+                const range = doc.bufferedPageRange();
+                for (let i = 0; i < range.count; i++) {
+                    doc.switchToPage(range.start + i);
+                    doc.font('Helvetica').fontSize(7.5).fillColor(PDFC.faint)
+                        .text('Page ' + (i + 1) + ' of ' + range.count, M, PAGE_H - 46, { width: contentW - 100, align: 'right' });
+                }
+                doc.end();
+                await done;
+
+                const blob = new Blob(chunks, { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'cubicle-utilization-report.pdf';
+                a.click();
+                URL.revokeObjectURL(url);
+            } catch (err) {
+                console.error('PDF generation failed - falling back to the print dialog.', err);
+                window.print();
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalBtn;
+            }
         }
 
         // =====================================================
@@ -2548,7 +3030,7 @@
                 if (firstSnapshot) renderAll();
             } catch (e) {
                 layoutFailed = true;
-                layoutReady = true; // layout stage is done (failed) — proceed with what we can show
+                layoutReady = true; // layout stage is done (failed) - proceed with what we can show
                 if (firstSnapshot) renderAll();
             }
         }
@@ -2570,7 +3052,7 @@
         document.getElementById('csv-shared').addEventListener('click', csvShared);
         document.getElementById('csv-followup').addEventListener('click', csvFollowUp);
         document.getElementById('csv-report').addEventListener('click', csvReport);
-        document.getElementById('btn-pdf').addEventListener('click', () => window.print());
+        document.getElementById('btn-pdf').addEventListener('click', () => { if (model) buildPdf(); });
 
         // --- Planner inputs (live re-project on change) ---
         const onPlannerInput = () => { if (model && cpInited) { preset = 'custom'; updatePresetButtons(); recalc(); } };

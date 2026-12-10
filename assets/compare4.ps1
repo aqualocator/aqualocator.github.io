@@ -59,8 +59,8 @@ Write-Host "Firebase raw rows        : $($fb.Count)"
 Write-Host "Firebase renderable      : $($fbRenderable.Count)  <-- AquaLocator displays this"
 Write-Host "Gap (ERP - AquaLocator)  : $($es.Count - $fbRenderable.Count)"
 Write-Host ""
-Write-Host "=== IN ERP BUT NOT IN FIREBASE ($($esNoMatch.Count)) — need to ADD ==="
+Write-Host "=== IN ERP BUT NOT IN FIREBASE ($($esNoMatch.Count)) - need to ADD ==="
 $esNoMatch | Sort-Object LASTNM,FIRSTNM | ForEach-Object { Write-Host "  $($_.FIRSTNM) $($_.LASTNM)  [$($_.Department1)]" }
 Write-Host ""
-Write-Host "=== IN FIREBASE BUT NOT IN ERP ($($fbNoMatch.Count)) — review/remove ==="
+Write-Host "=== IN FIREBASE BUT NOT IN ERP ($($fbNoMatch.Count)) - review/remove ==="
 $fbNoMatch | Sort-Object Last,First | ForEach-Object { Write-Host "  '$($_.name)'  [dept=$($_.dept)]" }

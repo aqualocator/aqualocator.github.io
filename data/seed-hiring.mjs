@@ -4,7 +4,7 @@
 // Auth: anonymous credentials can READ this project's Firestore but not write,
 // so a service account is required. Export the downloaded service-account JSON
 // as FIREBASE_SERVICE_ACCOUNT_JSON (in GitHub Actions, a repo secret of the
-// same name — see .github/workflows/update-hiring.yml).
+// same name - see .github/workflows/update-hiring.yml).
 //
 // Usage (from the repo root):
 //   npm install firebase-admin
@@ -41,7 +41,7 @@ const files = readdirSync(DIR)
   .sort((a, b) => b.year - a.year);
 
 if (!files.length) {
-  console.error('No data/hiring-<year>.json files found — nothing to do.');
+  console.error('No data/hiring-<year>.json files found - nothing to do.');
   process.exit(1);
 }
 
@@ -68,5 +68,5 @@ if (!wrote) {
   console.error('No docs written.');
   process.exit(1);
 }
-console.log(`Done — ${wrote} hiring doc(s) in ${COLLECTION}. utilization.html will pick up the newest year.`);
+console.log(`Done - ${wrote} hiring doc(s) in ${COLLECTION}. utilization.html will pick up the newest year.`);
 process.exit(0);

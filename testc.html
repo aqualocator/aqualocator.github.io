@@ -294,7 +294,7 @@
        ========================= */
     function openLocate(emp) {
       const src = extractSrc(emp.url);
-      modalTitle.textContent = emp.name ? `Locate — ${emp.name}` : 'Locate';
+      modalTitle.textContent = emp.name ? `Locate - ${emp.name}` : 'Locate';
       document.body.classList.add('modal-open');
       modalLoader.classList.remove('hidden');
       modalIframe.src = 'about:blank';

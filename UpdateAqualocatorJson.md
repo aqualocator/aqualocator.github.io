@@ -1,4 +1,4 @@
-# Updating employees.json — AQUALocator
+# Updating employees.json - AQUALocator
 
 `employees.json` is the static data file served at  
 `https://aqualocator.github.io/employees.json`  
@@ -16,16 +16,16 @@ A workflow at `.github/workflows/update-employees.yml` runs every day at
 **2:00 AM Central (7:00 AM UTC)** and commits a fresh `employees.json`  
 automatically if anything changed.
 
-No manual steps are needed under normal circumstances — just keep the  
+No manual steps are needed under normal circumstances - just keep the  
 workflow enabled in the GitHub Actions tab.
 
 You can also trigger it manually at any time (see below).
 
 ---
 
-## Manual Update — Trigger GitHub Actions
+## Manual Update - Trigger GitHub Actions
 
-To force a refresh between scheduled runs — no Node.js or local setup required.
+To force a refresh between scheduled runs - no Node.js or local setup required.
 
 1. Go to the repository on GitHub:  
    `https://github.com/aqualocator/aqualocator.github.io`
@@ -84,7 +84,7 @@ for **10 minutes** in memory. Claude can then answer questions like:
 
 The MCP server is running on the aquagit server under PM2 as the  
 `aqua-sql-mcp` service. No changes to Claude Desktop are needed after  
-updating `employees.json` — the next tool call fetches the refreshed file  
+updating `employees.json` - the next tool call fetches the refreshed file  
 automatically.
 
 ---
