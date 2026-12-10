@@ -9,6 +9,9 @@
       "Bash(echo \"exit: $?\")",
       "Bash(git version *)",
       "Bash(curl -sI \"https://cdn.jsdelivr.net/npm/pdfkit@0.15.1/js/pdfkit.standalone.min.js\")"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\CKonkol\\AppData\\Local\\Temp\\pdfkit-repro"
     ]
   }
 }

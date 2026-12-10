@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.15.1] - 2026-12-10
+
+### Fixed
+- **PDF report crash, for real this time** (`utilization.html`) - The 3.15 fix did not work: pdfkit auto-fills `width` on every `.text()` call that does not pass one (unless `lineBreak: false` is given), so the footer and page-number lines were still routed through the line wrapper and still recursed via `pageAdded`. Those lines now pass `lineBreak: false`, which makes pdfkit skip the width auto-fill and draw them directly with no pagination check. Verified against real pdfkit 0.15.1 in a Node harness reproducing the crash: 7 pages, no stack overflow.
+
 ## [3.15] - 2026-12-10
 
 ### Added
@@ -14,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Punctuation cleanup** (repo-wide) - all em dashes replaced with plain hyphens in user-facing text, code comments, and documentation.
 
 ### Fixed
-- **PDF report crash** (`utilization.html`) - clicking "PDF report" threw `RangeError: Maximum call stack size exceeded` before any PDF was produced. pdfkit's line wrapper paginates text drawn below the bottom page margin, which re-fired the `pageAdded` event, redrew the header, and looped forever on the footer and page-number lines. Those fixed-position footer lines now draw without the `width`/`align` options (measured with `widthOfString` for right alignment), so no pagination check runs at the page bottom.
+- **PDF report crash** (`utilization.html`) - clicking "PDF report" threw `RangeError: Maximum call stack size exceeded` before any PDF was produced. pdfkit's line wrapper paginates text drawn below the bottom page margin, which re-fired the `pageAdded` event, redrew the header, and looped forever on the footer and page-number lines. Those fixed-position footer lines now draw without the `width`/`align` options (measured with `widthOfString` for right alignment). This attempt was insufficient; see 3.15.1 for the fix that works.
 
 ## [3.14] - 2026-12-04
 
